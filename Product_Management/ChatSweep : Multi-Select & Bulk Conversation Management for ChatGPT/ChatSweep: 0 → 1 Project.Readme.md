@@ -33,3 +33,25 @@ I'm treating this as a hands-on learning exercise—from talking to users and ch
 **Goal:** Understand how people actually manage their ChatGPT conversations right now, what gets frustrating, and whether this bulk-action problem is genuinely worth solving.
 
 ### 1.1 Research Objectives
+
+Before jumping into any solution, I want to make sure the annoyance I felt isn't just a "me" problem. The main goals of this research are to:
+
+- **Understand current habits:** See how people actually manage, find, organize, and clean up their ChatGPT conversation history right now.
+- **Identify real pain points:** Find out what frustrates them the most—whether it's deleting old chats one by one, finding past threads, organizing things into Projects, or something else I haven't thought of yet.
+- **Check cleanup behavior & workarounds:** Learn how often users clean up their sidebar (if at all) and what workarounds they currently use (like ignoring clutter, deleting everything at once, or using browser extensions).
+- **Validate the actual need:** Figure out whether multi-select and bulk actions (bulk delete, move to existing Project, create a new Project) are genuinely worth solving—and stay open to adjusting the scope if research points to a bigger problem.
+
+### 1.2 Target Users
+
+I'm focusing on people who use ChatGPT regularly enough to have built up a noticeable chat history, since newer or very rare users usually don't run into sidebar clutter yet. I'll look at both **who they are** and **how they manage their chats**:
+
+- **Students:** Use ChatGPT for assignments, exam prep, coding doubts, and quick questions—often ending up with a mix of one-off chats and important study threads.
+- **Working professionals:** Use it for daily work tasks, writing, brainstorming, and research—usually juggling multiple topics where keeping useful threads separate actually matters.
+- **Frequent / everyday users:** Use ChatGPT for almost everything and have accumulated a large number of conversations, making them the most likely to hit clutter issues or use features like Projects.
+
+Within these groups, I also want to notice the difference between **three organization behaviors**:
+- *Keepers / Ignorers* — People who rarely delete or organize old chats and just leave them piling up.
+- *Cleaners / Organizers* — People who actively try to keep their sidebar tidy, delete unused threads, or group related chats into Projects.
+- *Temporary-chat users (Preventers)* — People who use the Temporary Chat option for quick, one-off questions so their main sidebar doesn't get cluttered in the first place.
+
+*Out of scope for research:* First-time or very occasional ChatGPT users with only a handful of conversations, since they haven't had enough history build up to experience conversation-management friction.
