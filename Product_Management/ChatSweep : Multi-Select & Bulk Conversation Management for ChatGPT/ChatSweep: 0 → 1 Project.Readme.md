@@ -55,3 +55,15 @@ Within these groups, I also want to notice the difference between **three organi
 - *Temporary-chat users (Preventers)* — People who use the Temporary Chat option for quick, one-off questions so their main sidebar doesn't get cluttered in the first place.
 
 *Out of scope for research:* First-time or very occasional ChatGPT users with only a handful of conversations, since they haven't had enough history build up to experience conversation-management friction.
+
+### 1.3 Research Questions (Interviews & Survey)
+
+To keep things simple and easy for people to actually finish, I kept the survey short (under 2 minutes) and 100% click-only. I also avoided asking leading questions like *"Would you use a bulk-delete feature?"* since people usually say yes to free hypothetical features.
+
+Instead, the questions focus on three things:
+- **Context:** Who they are, how often they use ChatGPT, and roughly how many chats they've built up.
+- **Current habits & workarounds:** How they handle old chats, whether they use Temporary Chat to avoid clutter, and how often they clean up.
+- **Actual friction:** What bothers them most right now, how frustrating it feels overall (1–5 scale), and whether they've noticed other AI tools handling this better.
+
+- **Survey Form:** [Fill out / View the Google Form](https://forms.gle/SWAhin9jLSojLzCB7)
+- **Qualitative Interviews:** Planning a few quick, casual 10–15 minute chats alongside the survey to dig into the *why* behind people's habits (since most people skip open-ended text boxes on forms).
