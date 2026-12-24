@@ -72,7 +72,7 @@ To keep completion high, I kept the survey short (under 2 minutes) and 100% clic
 - **Current habits & workarounds:** How they handle old chats, Temporary Chat usage, and cleanup frequency.
 - **Actual friction:** Biggest annoyance, overall frustration (1–5 scale), and whether they've noticed other AI tools handling this better.
 
-- **Survey Form:** [Fill out / View the Google Form](PASTE_YOUR_GOOGLE_FORM_LINK_HERE)
+- **Survey Form:** [Fill out / View the Google Form](https://forms.gle/uDsv9J9NTsULqaS29)
 - **Survey Responses Dataset (`n = 27`):** [ChatSweep PM project (Responses) - Form Responses 1.csv](https://github.com/ShreyanshiJaiswal/Practice_Project_Log/blob/main/Product_Management/ChatSweep%20%3A%20Multi-Select%20%26%20Bulk%20Conversation%20Management%20for%20ChatGPT/ChatSweep%20PM%20project%20(Responses)%20-%20Form%20Responses%201.csv)
 
 ---
@@ -82,7 +82,7 @@ To keep completion high, I kept the survey short (under 2 minutes) and 100% clic
 To validate whether bulk-management friction shows up unprompted outside my personal network, I analyzed public discussions from **Reddit** and the **OpenAI Developer Community**.
 
 #### A. Reddit Data Collection & Cleaning Funnel (`671 → 139`)
-- **Tool used:** Apify **Reddit Scraper Search Fast** (`dataset_reddit-scraper-search-fast_2026-12-23_15-27-32-896.csv`), searching across `r/ChatGPT`, `r/OpenAI`, and `r/ChatGPTPro` for terms around bulk delete, archive, multi-select, folders, and Projects.
+- **Tool used:** Apify **Reddit Scraper Search Fast**, searching across `r/ChatGPT`, `r/OpenAI`, and `r/ChatGPTPro` for terms around bulk delete, archive, multi-select, folders, and Projects.
 - **Final locked-in dataset:** [ChatSweep_Reddit_Cleaned_Final_139.csv](https://github.com/ShreyanshiJaiswal/Practice_Project_Log/blob/main/Product_Management/ChatSweep%20%3A%20Multi-Select%20%26%20Bulk%20Conversation%20Management%20for%20ChatGPT/ChatSweep_Reddit_Cleaned_Final_139.csv) — **139 unique records** (**66 posts**, **73 comments**; `r/ChatGPT`: 110, `r/OpenAI`: 17, `r/ChatGPTPro`: 12).
 
 | Cleaning Step | Records Remaining | What Was Removed & Why |
