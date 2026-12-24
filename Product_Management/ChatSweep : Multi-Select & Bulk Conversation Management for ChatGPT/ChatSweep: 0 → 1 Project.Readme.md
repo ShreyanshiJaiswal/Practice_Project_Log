@@ -152,6 +152,7 @@ Combining all three sources—Survey (`n = 27`), Reddit (`n = 139`), and OpenAI 
    - Even with passive users included, **48.1% (13/27)** rated frustration **3 or higher**, validating that this is a meaningful segmented opportunity worth solving.
 2. **Organization & bulk deletion are two halves of the same problem:**
    - On Reddit, **Folders / Projects / Organization (60.4%)** leads **Bulk / Multi-Select Delete (42.4%)**, while in the survey **29.6% (8/27)** struggle to find old chats and **11.1% (3/27)** find moving chats into Projects tedious.
+   - **Manual renaming as a workaround:** Heavy users also manually rename important chats in the sidebar so they are easier to spot and search later, since auto-generated titles often blend together over time.
    - Users don't just want bulk delete—they want **multi-select actions** (delete, archive, or move into a Project) in one pass.
 3. **All-or-nothing options push users toward risky workarounds:**
    - **45.3%** of Reddit records highlight the missing middle ground between deleting one by one and wiping/archiving everything.
@@ -165,10 +166,10 @@ Combining all three sources—Survey (`n = 27`), Reddit (`n = 139`), and OpenAI 
 
 Based on the survey segmentation (`n = 27`) and Reddit patterns (`n = 139`), three distinct user types emerged:
 
-| Persona | Who They Are | Current Behavior | Core Pain Point | Frustration (Survey) |
+Persona | Who They Are | Current Behavior | Core Pain Point | Frustration (Survey) |
 | :--- | :--- | :--- | :--- | :---: |
 | **1. The Active Cleaner** *(Primary Target)* | Daily working professional or student with 50–150+ chats; wants a tidy workspace | Periodically deletes old one-off chats one by one; occasionally tries browser extensions | Tedious 3-click-per-chat deletion, fear of *"Delete all"*, and *"Too many requests"* rate limits | **3.44 / 5** |
-| **2. The Project Organizer** *(Secondary Target)* | Power user juggling multiple clients, courses, or research topics | Groups key chats into Projects and renames threads manually | Moving chats into Projects one at a time is slow; Project chats still clutter Recents | **2.75 / 5** |
+| **2. The Project Organizer** *(Secondary Target)* | Power user juggling multiple clients, courses, or research topics | Groups key chats into Projects and **manually renames important chats** for quick access | Moving chats into Projects one at a time is slow; auto-generated titles blend together; Project chats still clutter Recents | **2.75 / 5** |
 | **3. The Passive Ignorer** *(Out of Scope)* | Casual or busy user who never cleans up the sidebar | Leaves old chats untouched and relies on starting new threads | Low active irritation, though old chats occasionally get hard to find | **1.33 / 5** |
 
 #### Existing Journey (Active Cleaner Trying to Tidy Up)
