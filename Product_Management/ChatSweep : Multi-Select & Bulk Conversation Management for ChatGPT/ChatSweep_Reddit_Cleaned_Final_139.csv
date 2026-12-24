@@ -1,0 +1,900 @@
+﻿id,kind,subreddit,created_utc,score,num_comments,sentiment_label,title,body,best_url,query,matched_themes,theme_folders_projects_org,theme_all_or_nothing_archive_safety,theme_bulk_multiselect_delete,theme_extensions_workarounds,theme_memory_clutter_perf,theme_library_files_search,theme_cross_platform,theme_temp_chat_privacy
+1pqi3fr,post,OpenAI,2025-12-19T10:44:43.000Z,13,12.0,negative,Why is there still no bulk delete chats option?,It’s been 3 bloody years I have so many chats and they break the memory ,https://www.reddit.com/r/OpenAI/comments/1pqi3fr/why_is_there_still_no_bulk_delete_chats_option/,"https://www.reddit.com/r/OpenAI/search/?q=""bulk+delete""+OR+""multi-select""+OR+""delete+multiple""+chats&restrict_sr=1&sort=relevance","bulk_multiselect_delete, memory_clutter_perf",False,False,True,False,True,False,False,False
+1tfiydx,post,OpenAI,2026-05-17T07:51:31.000Z,5,12.0,positive,ChatGPT only lets you delete chats one at a time!! So I built a bulk delete dashboard!!,"About a year ago I tried to clean up my ChatGPT chat list. I had something like 800 conversations, two years deep, mostly auto-titled ""Untitled chat"" garbage that I couldn't tell apart without opening. I sat down to delete the dead ones.
+
+Click chat. Click three-dot menu. Click Delete. Confirm. Click the next chat. Same thing. Repeat.
+
+After an hour I had deleted maybe 40 chats. Forty!! Out of 800!! That's the rate of clearing a 2-year history in something like three full workdays of just sitting there clicking confirm.
+
+I looked for a native bulk option. There isn't one inside ChatGPT itself. The closest is ""Delete all chats"" in Settings > Data Controls, which is the nuclear all-or-nothing button. There's no ""delete the oldest 300"" or ""archive everything from before March"". That's the entire native API.
+
+This seemed insane to me given how trivial ""Select All plus Delete"" is in literally every other product I've used since 2008! So I built the missing piece.
+
+**What I built**
+
+It's a Manage Chats modal inside a Chrome extension I ship called ChatGPT Toolbox (also runs on Edge, Brave, Opera, Arc). The modal lists every conversation in your account with checkboxes. Tick what you want gone, click Delete or Archive, and it runs through them in batches of 10 with a progress bar.
+
+![img](097kho42ln1h1 ""ChatGPT Toolbox Manage Chats Feature"")
+
+A few details that came out of dogfooding it:
+
+* **Color-coded age badges** on every chat. Green for the last week, blue for the last month, amber for the last 6 months, red for older than 6 months. The first thing I realized was that picking what to delete was the hard part, not the deletion itself, and age was the strongest signal for ""I will never look at this again"".
+* **Active vs Archived tabs.** Archive ended up getting more use than Delete in my own usage, because I was rarely 100% sure I wouldn't want a chat back. So I made archive a first-class action, not a second-tier option.
+* **Live progress bar** (""Deleting 23/50"") on bulk operations. I tried it without and kept refreshing the page mid-operation thinking it was stuck. Adding the indicator stopped that completely.
+* **Search by title** to filter the list before you start ticking. Surprisingly useful even on the auto-generated nonsense titles because there's usually some keyword in there.
+* **Bulk export** to text, markdown, JSON, or PDF. Less critical for cleanup itself, but a few testers asked for it so they could save a chat outside ChatGPT before deleting it.
+
+I went from 800 chats to about 60 in 5 minutes using it. Most of those 5 minutes was deciding what to keep, not the deleting itself.
+
+**How does the workflow look?**
+
+Open the modal. List loads sorted by recency. Search to narrow it down if you want. Tick checkboxes. Hit Delete or Archive. Confirm. Progress bar runs through them. Done!
+
+If you've cleaned up a big ChatGPT history (with or without my tool, or with some clever workflow I haven't seen), would genuinely love to compare approaches in the comments.",https://www.reddit.com/r/OpenAI/comments/1tfiydx/chatgpt_only_lets_you_delete_chats_one_at_a_time/,"https://www.reddit.com/r/OpenAI/search/?q=""bulk+delete""+OR+""multi-select""+OR+""delete+multiple""+chats&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, bulk_multiselect_delete, extensions_workarounds, library_files_search",False,True,True,True,False,True,False,False
+1mmkat7,post,OpenAI,2025-08-10T14:41:16.000Z,5,2.0,positive,Can we please get a bulk delete option for chat history?,"Right now, deleting old chats in ChatGPT is painfully slow — you have to remove them one by one. It would be way more efficient if we could:
+
+Long-press a chat to enter “selection mode”
+
+Select multiple chats at once (like call history on a phone)
+
+Tap “Delete” and remove them all in one go
+
+
+This would save time, make cleanup easier, and improve user control over our history. It’s a small change but would make a big difference for people who use ChatGPT daily.
+
+",https://www.reddit.com/r/OpenAI/comments/1mmkat7/can_we_please_get_a_bulk_delete_option_for_chat/,"https://www.reddit.com/r/OpenAI/search/?q=""bulk+delete""+OR+""multi-select""+OR+""delete+multiple""+chats&restrict_sr=1&sort=relevance","bulk_multiselect_delete, memory_clutter_perf, cross_platform",False,False,True,False,True,False,True,False
+1jv9egz,post,OpenAI,2025-04-09T16:02:37.000Z,101,85.0,mixed,I got tired of deleting ChatGPT chats one by one—so I built a free chrome extension to bulk delete & archive them in seconds!,"[DeclutterGPT](https://chromewebstore.google.com/detail/decluttergpt-bulk-delete/dafbchgkaocboigoolfdhabmfiimidlo?authuser=2&hl=en) lets you bulk delete & archive conversations in just a few clicks. Here’s what makes it useful:
+
+✅ **Preview chats before deleting** (so you don’t delete anything important!). Unlike other extensions, this extension lets you check your conversations before you delete/archive them.  
+✅ Bulk delete/archive in seconds (I just deleted 200+ chats in 2 minutes!)  
+✅ Lightweight, free & easy to use
+
+**Note:**
+
+The extension doesn’t store any of your personal data or chats anywhere. The only place your chat info goes is directly to OpenAI’s servers, since the extension uses their official APIs to delete or archive your conversations. Nothing is sent to me or any third-party server.
+
+Get it here: [https://chromewebstore.google.com/detail/decluttergpt-bulk-delete/dafbchgkaocboigoolfdhabmfiimidlo](https://chromewebstore.google.com/detail/decluttergpt-bulk-delete/dafbchgkaocboigoolfdhabmfiimidlo)
+
+![video](uuktxw4fqgoe1 ""DeclutterGPT Demo"")
+
+",https://www.reddit.com/r/OpenAI/comments/1jv9egz/i_got_tired_of_deleting_chatgpt_chats_one_by/,"https://www.reddit.com/r/OpenAI/search/?q=""bulk+delete""+OR+""multi-select""+OR+""delete+multiple""+chats&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, bulk_multiselect_delete, extensions_workarounds, memory_clutter_perf",False,True,True,True,True,False,False,False
+1s8jdpi,post,OpenAI,2026-03-31T10:14:18.000Z,1,2.0,mixed,How long will I be rate limited for?,"I'm on the Pro plan. I have several hundred chats from earlier, and I used a Chrome addon called ""ChatGPT Bulk Delete"" to delete about 100 while leaving behind just the ones I actually need. Suddenly I'm rate limited. It said it will be for a few minutes, but now it keeps popping up saying I'm rate limited. I have since deleted the addon so it doesn't make more of those delete requests.
+
+Update: Resolved.",https://www.reddit.com/r/OpenAI/comments/1s8jdpi/how_long_will_i_be_rate_limited_for/,"https://www.reddit.com/r/OpenAI/search/?q=""bulk+delete""+OR+""multi-select""+OR+""delete+multiple""+chats&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, bulk_multiselect_delete, extensions_workarounds",False,True,True,True,False,False,False,False
+142qpra,post,OpenAI,2023-06-06T19:28:20.000Z,261,48.0,positive,ChatGPT Folders - A folders system in ChatGPT,"I’ve created an extension that lets you effortlessly organize, manage, and search through your ChatGPT conversations with folders and sub-folders. It’s free to use, is actively maintained and more features are coming!
+
+Features:
+
+\- 📂 Create folders and sub-folders for your conversations
+
+\- 🔍 Perform ultra-fast searches on your conversation history
+
+\- 📍 Pin your most important folders and conversations
+
+\- 🔗 Share conversation links
+
+\- ☑️ Bulk delete up to 50 conversations at a time
+
+​
+
+Link:
+
+[https://chromewebstore.google.com/detail/chatgpt-easy-folders-chat/gdocioajfidpnaejbgmbnkflgmppibfe](https://chromewebstore.google.com/detail/chatgpt-easy-folders-chat/gdocioajfidpnaejbgmbnkflgmppibfe)",https://www.reddit.com/r/OpenAI/comments/142qpra/chatgpt_folders_a_folders_system_in_chatgpt/,"https://www.reddit.com/r/OpenAI/search/?q=""bulk+delete""+OR+""multi-select""+OR+""delete+multiple""+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, bulk_multiselect_delete, extensions_workarounds, library_files_search",True,True,True,True,False,True,False,False
+odhe55f,comment,OpenAI,2026-03-31T11:31:52.000Z,1,,mixed,,Happened in less than a minute after I did the mass delete and I panicked and deleted the Chrome plugin. I checked it 5 minutes later and it was still giving me those rate limited popups so I closed all ChatGPT tabs. It's resolved now.,https://www.reddit.com/r/OpenAI/comments/1s8jdpi/how_long_will_i_be_rate_limited_for/,"https://www.reddit.com/r/OpenAI/search/?q=""bulk+delete""+OR+""multi-select""+OR+""delete+multiple""+chats&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, bulk_multiselect_delete, extensions_workarounds",False,True,True,True,False,False,False,False
+jndv2dl,comment,OpenAI,2023-06-08T12:15:26.000Z,1,,neutral,,Can you add Tag functionality to Conversations + Smart Folders that are automatically updare from Tags?,https://www.reddit.com/r/OpenAI/comments/142qpra/chatgpt_folders_a_folders_system_in_chatgpt/,"https://www.reddit.com/r/OpenAI/search/?q=""bulk+delete""+OR+""multi-select""+OR+""delete+multiple""+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+jn9gh4m,comment,OpenAI,2023-06-07T14:56:46.000Z,2,,positive,,"Yes script injection too. His extension can run any JavaScript package.
+
+They have access to your state & session cookies. They can make API calls on your behalf.  If openAI did not implement anti forgery to ensure calls are coming from their app, they can make API calls on your behalf.
+
+In this instance  since the subscription is a monthly charge and not by usage,  It's all right.  But I have a hard time trusting anything that has access to content I am viewing. They can read your name and any personal information that the website has about you. Including your chat history!
+
+Open sourcing it would ensure he's not collecting  any additional information than what he has disclosed.",https://www.reddit.com/r/OpenAI/comments/142qpra/chatgpt_folders_a_folders_system_in_chatgpt/,"https://www.reddit.com/r/OpenAI/search/?q=""bulk+delete""+OR+""multi-select""+OR+""delete+multiple""+chats&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, extensions_workarounds, cross_platform",False,True,False,True,False,False,True,False
+jn740pe,comment,OpenAI,2023-06-07T01:10:48.000Z,5,,positive,,"folder structures is the EXACT thing I've been hoping for for a while.
+
+do you have a firefox version by any chance?
+
+gonna have to give this a go either way. thanks for making it public :)",https://www.reddit.com/r/OpenAI/comments/142qpra/chatgpt_folders_a_folders_system_in_chatgpt/,"https://www.reddit.com/r/OpenAI/search/?q=""bulk+delete""+OR+""multi-select""+OR+""delete+multiple""+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+nuul1xh,comment,OpenAI,2025-12-19T11:59:51.000Z,3,,negative,,"I agree, we need bulk actions ASAP! Moving chats one by one between projects is not fun.",https://www.reddit.com/r/OpenAI/comments/1pqi3fr/why_is_there_still_no_bulk_delete_chats_option/,"https://www.reddit.com/r/OpenAI/search/?q=""bulk+delete""+OR+""multi-select""+OR+""delete+multiple""+chats&restrict_sr=1&sort=relevance","folders_projects_org, bulk_multiselect_delete",True,False,True,False,False,False,False,False
+nv03nm3,comment,OpenAI,2025-12-20T08:09:22.000Z,0,,neutral,,"i think they just want to keep the data. every chat is potential training data for them. if they make it too easy to mass delete, they lose millions of tokens of human feedback.",https://www.reddit.com/r/OpenAI/comments/1pqi3fr/why_is_there_still_no_bulk_delete_chats_option/,"https://www.reddit.com/r/OpenAI/search/?q=""bulk+delete""+OR+""multi-select""+OR+""delete+multiple""+chats&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, bulk_multiselect_delete",False,True,True,False,False,False,False,False
+nuug4c5,comment,OpenAI,2025-12-19T11:19:10.000Z,2,,uncertain,,It’s literally a 5 minute job to implement that’s the thing. It’s almost like they just don’t want you to be able to easily delete your chats,https://www.reddit.com/r/OpenAI/comments/1pqi3fr/why_is_there_still_no_bulk_delete_chats_option/,"https://www.reddit.com/r/OpenAI/search/?q=""bulk+delete""+OR+""multi-select""+OR+""delete+multiple""+chats&restrict_sr=1&sort=relevance",,False,False,False,False,False,False,False,False
+ouiypd5,comment,OpenAI,2026-06-29T16:06:50.000Z,1,,mixed,,"I was just using a bulk deletion plugin and i got a pop up saying they're temporarily restricting access to my chats for my protection because I'm making too many requests. I just wanted to clean up a bit before work but now I can't even begin.  
+  
+Have you experienced this? I have nowhere near 800 chats. It was maybe 100 at most. I'm using a chrome plugin called 'ChatGPT Bulk Delete'. Maybe I should try yours next time.",https://www.reddit.com/r/OpenAI/comments/1tfiydx/chatgpt_only_lets_you_delete_chats_one_at_a_time/,"https://www.reddit.com/r/OpenAI/search/?q=""bulk+delete""+OR+""multi-select""+OR+""delete+multiple""+chats&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, bulk_multiselect_delete, extensions_workarounds",False,True,True,True,False,False,False,False
+mm8qgb3,comment,OpenAI,2025-04-09T17:08:56.000Z,10,,neutral,,A good option for those of us who are too lazy to activate temporary chat and in the end we end up with too much junk chat. I'll try it ✌🏼,https://www.reddit.com/r/OpenAI/comments/1jv9egz/i_got_tired_of_deleting_chatgpt_chats_one_by/,"https://www.reddit.com/r/OpenAI/search/?q=""bulk+delete""+OR+""multi-select""+OR+""delete+multiple""+chats&restrict_sr=1&sort=relevance",temp_chat_privacy,False,False,False,False,False,False,False,True
+mm8r9pb,comment,OpenAI,2025-04-09T17:12:52.000Z,5,,positive,,Pretty cool. There definitely should be a multi-select option to help manage chats in bulk.,https://www.reddit.com/r/OpenAI/comments/1jv9egz/i_got_tired_of_deleting_chatgpt_chats_one_by/,"https://www.reddit.com/r/OpenAI/search/?q=""bulk+delete""+OR+""multi-select""+OR+""delete+multiple""+chats&restrict_sr=1&sort=relevance",bulk_multiselect_delete,False,False,True,False,False,False,False,False
+mnbdwgd,comment,OpenAI,2025-04-15T22:54:48.000Z,2,,positive,,"big fan  
+edit: ok but for a bulk delete it is odd there isn't a 'select all' button.",https://www.reddit.com/r/OpenAI/comments/1jv9egz/i_got_tired_of_deleting_chatgpt_chats_one_by/,"https://www.reddit.com/r/OpenAI/search/?q=""bulk+delete""+OR+""multi-select""+OR+""delete+multiple""+chats&restrict_sr=1&sort=relevance",bulk_multiselect_delete,False,False,True,False,False,False,False,False
+1xg21ob,post,ChatGPT,2026-10-26T16:41:18.000Z,9,17.0,mixed,Accidentally archived ALL my ChatGPT chats. Please tell me there’s a way to bulk unarchive them,"I accidentally hit “Archive all chats” and now basically my entire ChatGPT history is sitting in Archived Chats.
+
+The problem is that ChatGPT apparently gives you a convenient Archive All button, but no Unarchive All button, because apparently symmetry was too much to ask.
+
+I have a huge number of conversations, so manually opening Archived Chats and clicking Unarchive one by one would be insane.
+
+I’m genuinely begging for help here. Has anyone found a safe way to bulk unarchive every chat?
+
+I’m open to:
+
+\- Browser automation
+
+\- A script
+
+\- DevTools / console method
+
+\- ChatGPT API or some internal endpoint, if one exists
+
+\- Any other reliable workaround
+
+My only requirement is that it must not delete or modify the actual conversations. I only want to change their status from archived back to normal.
+
+If anyone has successfully done this, especially with hundreds or thousands of chats, please explain exactly how you did it.
+
+And if there really is no bulk-unarchive option: OpenAI, please add one. Having Archive All without Unarchive All is genuinely ridiculous.",https://www.reddit.com/r/ChatGPT/comments/1xg21ob/accidentally_archived_all_my_chatgpt_chats_please/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, bulk_multiselect_delete, extensions_workarounds, memory_clutter_perf",False,True,True,True,True,False,False,False
+1vhxjzm,post,ChatGPT,2026-08-07T11:05:35.000Z,1,13.0,positive,How can I efficiently delete old ChatGPT chats without deleting everything?,"I’m trying to clean up a lot of old ChatGPT conversations, but I **don’t want to delete all of my chats**.
+
+When I manually delete a bunch of conversations one after another, I eventually get this error:
+
+>Too many requests:  
+You’re making requests too quickly. We’ve temporarily limited access to your conversations to protect your data.  
+Please wait a few minutes before trying again.
+
+Is there a more efficient way to selectively delete a large number of old chats?
+
+Ideally, I’m looking for something like bulk selection / multi-select, deleting chats by date, or another method that doesn’t trigger the rate limit.
+
+“Delete all chats” isn’t an option because there are conversations I want to keep.",https://www.reddit.com/r/ChatGPT/comments/1vhxjzm/how_can_i_efficiently_delete_old_chatgpt_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, bulk_multiselect_delete",False,True,True,False,False,False,False,False
+1k9qx3v,post,ChatGPT,2025-04-28T08:54:09.000Z,7,13.0,mixed,ChatGPT needs a bulk delete option for chats,"**Edit**: I do NOT want to 'delete all'. I want to manually delete mulitple chats at one go.
+
+It’s actually insane that you still can’t bulk delete chats in ChatGPT. Claude lets you just hold Shift, pick a bunch, and wipe them all at once. Done. Easy.
+
+Here, you have to delete one by one, clicking through two menus each time like it’s some kind of punishment. Who has time for that? I’m not trying to spend half an hour managing my chat history because someone at OpenAI forgot Shift-select exists.
+
+It’s such a basic feature. They’re rolling out better image making, memory, custom instructions, all this complicated stuff — but *bulk select delete*? Nah.
+
+Just copy what Claude does. No one’s asking for rocket science here.",https://www.reddit.com/r/ChatGPT/comments/1k9qx3v/chatgpt_needs_a_bulk_delete_option_for_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, bulk_multiselect_delete, memory_clutter_perf",False,True,True,False,True,False,False,False
+1qwvy16,post,ChatGPT,2026-02-05T20:04:42.000Z,1,2.0,neutral,Bulk deletion/archiving of GPT conversations,"I got tired of deleting/archiving ChatGPT conversations one-by-one… so last night, in a couple of hours, I tortured a Chrome extension out of GPT-5.2.     
+  
+Now ,its as free as it gets, no ads, no donations, nothing.  
+[https://github.com/yurtools/gpt-conv-manager-chrome/](https://github.com/yurtools/gpt-conv-manager-chrome/)  
+  
+The goal was pure code generation, because I fully expect the ChatGPT UI/DOM to change often.  
+  
+So:  
+0 hand-written code changes   
+It scrapes the DOM and (where needed) hits backend endpoints using your existing session.   
+It also produced a long rebuild prompt, so when it breaks, regenerating should be much faster.   
+Feel free to use it, or, if you don’t trust random extensions (you shouldn’t), use the prompt to try to generate your own version. 
+
+",https://www.reddit.com/r/ChatGPT/comments/1qwvy16/bulk_deletionarchiving_of_gpt_conversations/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","bulk_multiselect_delete, extensions_workarounds, memory_clutter_perf",False,False,True,True,True,False,False,False
+1yqvavg,post,ChatGPT,2026-12-22T08:32:20.000Z,0,8.0,positive,"I built a free, open source Firefox extension to bulk delete ChatGPT conversations. I'd love your help testing it!","Hey everyone!
+
+I'm a student and independent developer, and I've been working on a small project called **ChatGPT Cleaner**.
+
+I use ChatGPT pretty regularly, and over time, my conversation history became a mess. I had hundreds of old chats, and deleting them individually was getting annoying.
+
+So I decided to build a Firefox extension to make the process easier.
+
+It's free, open source, and available on Firefox Add-ons.
+
+**Here's what it can do:**
+
+* Scan your ChatGPT conversation history.
+* Search, filter, and sort your chats.
+* Select multiple conversations and delete them together.
+* Delete all conversations matching your filters.
+* Pause, resume, or stop a deletion job.
+* Retry failed deletions and see the progress as it runs.
+
+**A quick note about privacy**
+
+The extension doesn't collect personal data, track your activity, or use analytics. I don't run any servers that receive your conversations.
+
+It communicates with ChatGPT to perform the actions you choose, and the source code is available for anyone who wants to check how it works.
+
+**I'd really appreciate some feedback.**
+
+The extension is still a small project, and I'm trying to improve it based on how people actually use it.
+
+If you're willing to test it, you could create a few temporary chats and try deleting them. I'd especially like to know whether scanning works properly with large chat histories, whether deletion feels reliable, and if anything in the interface is confusing.
+
+If you run into a bug, please tell me. Even small issues are worth reporting.
+
+**Links**
+
+🦊 [Install on Firefox](https://addons.mozilla.org/en-US/firefox/addon/chatgpt-cleaner/)
+
+💻 [GitHub repository](https://github.com/prabhakarxd/ChatGPT-Cleaner)
+
+🐛 [Report an issue](https://github.com/prabhakarxd/ChatGPT-Cleaner/issues)
+
+If you try it and find it useful, I'd appreciate an honest review on Firefox Add-ons or a star on GitHub.
+
+I'm maintaining it myself and plan to keep it free and open source. I'll be around in the comments to answer questions and hear suggestions.
+
+Thanks for checking it out!
+
+**Note:** Deleting conversations is permanent, so please test with chats you don't need.",https://www.reddit.com/r/ChatGPT/comments/1yqvavg/i_built_a_free_open_source_firefox_extension_to/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, bulk_multiselect_delete, extensions_workarounds, memory_clutter_perf, library_files_search, temp_chat_privacy",True,True,True,True,True,True,False,True
+1tf258t,post,ChatGPT,2026-05-16T18:49:56.000Z,1,8.0,neutral,OpenAI: PLEASE have single-click (or bulk) delete options on chats in the web interface,"Rather than have to click on the menu, then having to click ""delete"", then having to confirm it... please just have a little ""bin"" icon next to the chat title. Please do the same for the ""library"" functionality for quick-delete (bulk delete) of files in the library.",https://www.reddit.com/r/ChatGPT/comments/1tf258t/openai_please_have_singleclick_or_bulk_delete/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, bulk_multiselect_delete, library_files_search",False,True,True,False,False,True,False,False
+1q72a94,post,ChatGPT,2026-01-08T04:33:21.000Z,3,2.0,uncertain,is there a way to bulk delete archived chats?,"Seems weird that there's an option to delete all the active chats, but not the archived ones?",https://www.reddit.com/r/ChatGPT/comments/1q72a94/is_there_a_way_to_bulk_delete_archived_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, bulk_multiselect_delete",False,True,True,False,False,False,False,False
+1jgp0gd,post,ChatGPT,2025-03-21T19:18:02.000Z,2,3.0,positive,Bulk delete all chats,"Hi, just made a console script to delete all your chats at once. [https://github.com/DiogoPCastelos/chatGPT-bulkdelete](https://github.com/DiogoPCastelos/chatGPT-bulkdelete)
+
+Instructions are in ""README.md"" inside the link.
+
+Stop using browser extensions, you have no clue what their code actually is and what data they are accessing. Anyone who knows IT can verify in the comments that this code is safe to run. If you need any help using it, comment, but it is pretty self explanatory . ",https://www.reddit.com/r/ChatGPT/comments/1jgp0gd/bulk_delete_all_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, bulk_multiselect_delete, extensions_workarounds",False,True,True,True,False,False,False,False
+1nbcych,post,ChatGPT,2025-09-08T03:16:18.000Z,5,3.0,neutral,Why do they make it so difficult to delete multiple chats? (Chat GPT & Microsoft Copilot),"I don't know, just curious. Why do they make it so hard to delete multiple chats? ",https://www.reddit.com/r/ChatGPT/comments/1nbcych/why_do_they_make_it_so_difficult_to_delete/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance",bulk_multiselect_delete,False,False,True,False,False,False,False,False
+1mlrzo7,post,ChatGPT,2025-08-09T15:20:32.000Z,8,3.0,positive,ChatGPT really needs a Pin Chat + Bulk Delete feature,"My chat list in ChatGPT is turning into a graveyard of old, random, half-finished conversations.
+
+A simple “Pin Chat” feature 🧷 to keep important threads at the top would be a lifesaver — and pairing that with a “Bulk Delete All Unpinned” option would make it super easy to keep things tidy without manually deleting hundreds of chats.
+
+I feel like this would massively improve organization and usability.
+
+What do you all think — essential quality-of-life update, or not a big deal?",https://www.reddit.com/r/ChatGPT/comments/1mlrzo7/chatgpt_really_needs_a_pin_chat_bulk_delete/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, bulk_multiselect_delete, memory_clutter_perf",False,True,True,False,True,False,False,False
+1ozevf3,post,ChatGPT,2025-11-17T12:23:25.000Z,4,17.0,neutral,DELETE CHATS,"Is there any way in ChatGPT to delete multiple chats at once?
+
+Right now it only lets me delete them one by one, which feels absurd at this stage. Am I missing something, or is there really no option to select several chats and delete them together?
+
+",https://www.reddit.com/r/ChatGPT/comments/1ozevf3/delete_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance",bulk_multiselect_delete,False,False,True,False,False,False,False,False
+1pi4ec0,post,ChatGPT,2025-12-09T10:46:48.000Z,36,27.0,positive,"AI this, AI that, but I have to delete every chat manually?","You just started 20 new chats? Well, have fun deleting them manually. Wow.
+
+  
+Jesus they are building incredible things but can't add a stupid select checkbox and delete multiple chats? Same with Gemini. Hell, you can't even group chats there.
+
+  
+What about we stop the crazy greedy rush towards the best goddamn LLM and we think of simple things for a while?
+
+That's it, my rent is over. Thanks for listening.
+
+",https://www.reddit.com/r/ChatGPT/comments/1pi4ec0/ai_this_ai_that_but_i_have_to_delete_every_chat/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance",bulk_multiselect_delete,False,False,True,False,False,False,False,False
+1mkvpl0,post,ChatGPT,2025-08-08T13:48:31.000Z,3,2.0,positive,Dear OpenAI: Please give us the ability to select multiple chats at once to delete!,"I’m sure I’m not the only one frustrated by this. I use Chat for work and personal. Ideally, I would like to have two separate instances and personalities but that’s an idea for another day..
+
+Can we PLEASE have the ability to multi-select chats to delete? lt seems like I have hundreds of chats over the past 2 years and I’d like a faster way to cull and delete. Currently, **deleting one chat takes THREE button clicks** (first click the 3 dot menu button on the chat, then click Delete, then click Delete again). **THAT’S ASININE** considering the usage they see. 
+
+PLEASE FIX THIS!! ",https://www.reddit.com/r/ChatGPT/comments/1mkvpl0/dear_openai_please_give_us_the_ability_to_select/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","bulk_multiselect_delete, memory_clutter_perf",False,False,True,False,True,False,False,False
+1i5dxhu,post,ChatGPT,2025-01-20T00:44:21.000Z,0,12.0,positive,Easy method to Delete all chats except a small selection,"Basically I want to fully Delete (not Archive) all but a handful of specific chats in bulk.
+
+I probably have 200-300 new chats per month and like to clean up my history.
+
+Is there a hacky method to do this easily?
+
+I’m sure OpenAI knows this is a problem but wants people to keep their chats in Archive rather then to fully Delete them. ",https://www.reddit.com/r/ChatGPT/comments/1i5dxhu/easy_method_to_delete_all_chats_except_a_small/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, bulk_multiselect_delete",False,True,True,False,False,False,False,False
+15creqp,post,ChatGPT,2023-07-29T12:43:06.000Z,0,3.0,positive,"Can't delete chats in bulk, option is not there on mobile on PC, what to do?",I will be on my phone the majority of the day so a solution for mobile is appreciated,https://www.reddit.com/r/ChatGPT/comments/15creqp/cant_delete_chats_in_bulk_option_is_not_there_on/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","bulk_multiselect_delete, cross_platform",False,False,True,False,False,False,True,False
+1yclpt5,post,ChatGPT,2026-12-04T11:17:37.000Z,5,5.0,mixed,Project Chats showing up in normal chat history? Found a workaround.,"I honestly hate the new layout, but it would've been somewhat bearable had they decided NOT to clutter the standard side bar chat history with all the project chats as well. For the most part, I do most of my stuff in projects, however I shouldnt have to scroll through several chats just to get to a non-project chat thread I need.
+
+So, I've found a way to get it back. Unfortunately, it does mean rolling back the app. However, for the moment 1.2026.300 for ChatGPT Android has the old layout.
+
+I understanding wanting to make things better, but can someone explain how cluttering up the recent chat history with all the different projects is ""better""?",https://www.reddit.com/r/ChatGPT/comments/1yclpt5/project_chats_showing_up_in_normal_chat_history/,"https://www.reddit.com/r/ChatGPT/search/?q=""chat+history""+clutter+OR+cleanup+OR+""temporary+chat""+clutter&restrict_sr=1&sort=relevance","folders_projects_org, memory_clutter_perf, cross_platform",True,False,False,False,True,False,True,False
+1xwykzn,post,ChatGPT,2026-11-15T15:41:29.000Z,2,4.0,positive,"""Archive all chats"" looks like the safe way to clean up your ChatGPT sidebar. OpenAI's help page says it can take your project chats too, and archived chats only come back through Settings","archive feels like the safe cleanup button since nothing gets deleted. a few lines on openai's delete and archive page (updated 3 days ago) are worth reading before you use it on everything though:
+
+* ""Archive all chats"" in Settings > Data controls can affect chats in projects too, not just the loose ones in your sidebar
+* archiving a single chat has no confirmation. one misclick and it's out of the sidebar
+* archived chats don't show anywhere in the sidebar. to bring one back it's Settings > Data controls > Archived chats, then Unarchive. they do still come up in search, which helps
+* archiving doesn't change retention at all. if the chat pulled stuff from a connected app like gmail or drive, that data stays inside the archived chat
+* archiving a chat that a scheduled task posts into can pause the task on a later run
+
+so archive is really ""hide from sidebar"", not ""organize"". fine for chats you're done with. awkward for the ones you still open every week, because now they're behind a settings menu.
+
+for those i'd rather file than hide. i build AI Toolbox, a browser extension that adds folders to the chatgpt sidebar, and there's a setting in it (Settings > Folders, ""Hide chats that are already in a folder"") that takes filed chats out of the recents list while they stay one click away in their folder. nothing gets archived, and turning it off brings them all back.
+
+![img](iekk8y0uqs1i1)
+
+free plan gets 2 top level folders with unlimited subfolders, Premium is unlimited.
+
+does anyone actually use archive for stuff they plan to come back to?",https://www.reddit.com/r/ChatGPT/comments/1xwykzn/archive_all_chats_looks_like_the_safe_way_to/,"https://www.reddit.com/r/ChatGPT/search/?q=""chat+history""+clutter+OR+cleanup+OR+""temporary+chat""+clutter&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, extensions_workarounds, library_files_search, cross_platform",True,True,False,True,False,True,True,False
+1y5xwfj,post,ChatGPT,2026-11-26T10:22:47.000Z,22,4.0,positive,"ChatGPT really needs a way to select a few chats and delete them. Right now it's one at a time, or every chat you've ever had","my sidebar is mostly one-off questions and test chats, and cleaning it up is the most annoying thing in ChatGPT.
+
+checked OpenAI's help page on deleting chats (updated a few days ago) to make sure i wasn't missing a button. you get two options. open the ••• menu on one chat, Delete, confirm, then do the next one. or Settings > Data controls > Delete all chats, which takes everything, chats inside your projects too, and can't be undone. nothing in between. no checkboxes, no select, no ""delete everything older than a year"".
+
+there's no undo for either. the page says support can't restore a deleted chat either.
+
+Claude has had this for a while. on its chats page you hit Select, tick the ones you want and delete them together. Gemini at least lets you delete by time range. and ChatGPT is the one most of us have the most chats in.
+
+archive all chats is there too but that just moves the mess somewhere else.
+
+i build AI Toolbox, a browser extension, and it has a Manage Chats window where you tick the chats you want and delete or archive them in one go. free plan does 5 chats per action, fine for a cleanup now and then, not for wiping 500.
+
+still think this should just be built into ChatGPT by now. is there some reason it isn't?",https://www.reddit.com/r/ChatGPT/comments/1y5xwfj/chatgpt_really_needs_a_way_to_select_a_few_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=""chat+history""+clutter+OR+cleanup+OR+""temporary+chat""+clutter&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, extensions_workarounds",True,True,False,True,False,False,False,False
+1ww7d5f,post,ChatGPT,2026-10-02T22:39:31.000Z,7,3.0,mixed,"I kept getting ""Too many requests"" while deleting old chats, so I built a free tool that deletes them slowly and waits when ChatGPT says so","I had hundreds of old chats to clean up. ChatGPT only deletes one at a time, and before long it locked me out: ""Too many requests. We've temporarily limited access to your conversations.""
+
+So I made Triage (disclosure: it's mine, free and open source). It adds a cleanup panel to chatgpt.com:
+
+- Read each chat before deciding, right next to the list
+- Mark chats to delete, archive, rename or protect, with a click or one key
+- Press Run Queue: it makes one change every 8 seconds, and if ChatGPT still says ""too many requests"", it waits exactly as long as ChatGPT asks and carries on by itself
+- It can save a Markdown backup of chats before deleting them, and it checks at the end that everything actually went
+- Chats inside Projects are left out of the main list, so you can't wipe a project by accident
+
+Try it on a fake account first, nothing to install: https://nasircissistic.github.io/chatgpt-triage/demo/
+
+To use it for real you need a userscript manager (Tampermonkey), then install from Greasy Fork: https://greasyfork.org/en/scripts/597323-triage
+
+Everything runs in your browser and only talks to chatgpt.com. No accounts, no analytics, and the code is one file you can read: https://github.com/NASIRCISSISTIC/chatgpt-triage
+
+Heads-up: deleted chats can't be recovered (that's OpenAI's rule, not mine), so archive if you're unsure. It's unofficial and uses ChatGPT's own web API, which OpenAI can change.",https://www.reddit.com/r/ChatGPT/comments/1ww7d5f/i_kept_getting_too_many_requests_while_deleting/,"https://www.reddit.com/r/ChatGPT/search/?q=""chat+history""+clutter+OR+cleanup+OR+""temporary+chat""+clutter&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, extensions_workarounds, memory_clutter_perf",True,True,False,True,True,False,False,False
+1wszgt2,post,ChatGPT,2026-09-29T03:29:15.000Z,2,4.0,mixed,"All my Project chats are showing in my main/general chat list on desktop, but not on mobile - how do I fix this?","On desktop, **all of the chats inside my ChatGPT Projects are also showing up in my main/general chat history**, which makes everything really cluttered.
+
+I’m paying for ChatGPT partly so I can keep conversations organised inside Projects, so I don’t understand why all of those chats are also appearing in my main chat list.
+
+The weird part is that **this doesn’t happen on my phone**. On mobile, the chats seem to stay inside their Projects like they’re supposed to.
+
+Is this a desktop bug, a setting I’m missing, or normal behaviour? And does anyone know how to make the desktop version work like mobile so Project chats stay in their Projects?",https://www.reddit.com/r/ChatGPT/comments/1wszgt2/all_my_project_chats_are_showing_in_my/,"https://www.reddit.com/r/ChatGPT/search/?q=""chat+history""+clutter+OR+cleanup+OR+""temporary+chat""+clutter&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, memory_clutter_perf, cross_platform",True,True,False,False,True,False,True,False
+1w8ogkm,post,ChatGPT,2026-09-06T06:36:32.000Z,0,3.0,uncertain,"I made this for personal use, which auto delete images, doc, chat, everything etc .","![img](up9uj6p4hunh1)
+
+It delete manually + automatically too, i know we can manually delete but selecting all still dont give option to select all until fully loaded but this extension will delete all without u have to wait, available in both chrome and firefox, and it use session of ur logged in browser it dont need extra login and it dont share anything , it dont have connection to server or inter browser. But im not sure i must make it open source or directly publush ?",https://www.reddit.com/r/ChatGPT/comments/1w8ogkm/i_made_this_for_personal_use_which_auto_delete/,"https://www.reddit.com/r/ChatGPT/search/?q=""chat+history""+clutter+OR+cleanup+OR+""temporary+chat""+clutter&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, extensions_workarounds",False,True,False,True,False,False,False,False
+1yesmyr,post,ChatGPT,2026-12-07T03:19:14.000Z,2,3.0,positive,How do I stop ChatGPT Project chats from appearing in my main chat history on Android?,"Hi everyone,
+
+On my laptop, all my Project chats are neatly organised within their respective Projects and don't appear in my main chat history.
+
+However, on my Android phone, all my Project chats seem to appear in my main chat list as well, making it quite cluttered and difficult to navigate.
+
+Is there a way to change this on Android so that my Project chats are only visible within their respective Projects, just like on my laptop?
+
+Is anyone else experiencing this, or is there a setting I'm missing?
+
+Any help would be greatly appreciated. Thank you!",https://www.reddit.com/r/ChatGPT/comments/1yesmyr/how_do_i_stop_chatgpt_project_chats_from/,"https://www.reddit.com/r/ChatGPT/search/?q=""chat+history""+clutter+OR+cleanup+OR+""temporary+chat""+clutter&restrict_sr=1&sort=relevance","folders_projects_org, memory_clutter_perf, cross_platform",True,False,False,False,True,False,True,False
+1jdh1sl,post,ChatGPT,2025-03-17T16:36:16.000Z,4,12.0,neutral,"Do you guys use Temporary Chat, and do you archive chats?","I have both of these features in chat gpt on iOS, and I don’t know for what they are useful for.
+
+Do you guys use both, or one of these? Why?
+
+I can’t find a use for archiving chats.
+
+Why does chat gpt may retain a copy of a chat for up to 30 days?",https://www.reddit.com/r/ChatGPT/comments/1jdh1sl/do_you_guys_use_temporary_chat_and_do_you_archive/,"https://www.reddit.com/r/ChatGPT/search/?q=""chat+history""+clutter+OR+cleanup+OR+""temporary+chat""+clutter&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, cross_platform, temp_chat_privacy",False,True,False,False,False,False,True,True
+1xjmsi4,post,ChatGPT,2026-10-30T18:08:53.000Z,0,1.0,neutral,Built a Chrome extension to clean up my messy ChatGPT sidebar,"I use ChatGPT a lot, along with Gemini and Claude, and every time I open it the sidebar is full of ""New chat"", ""test"", ""hi"" and random one-off questions I'll never look at again. Deleting them one by one gets old fast, so I built a Chrome extension for myself that does it in bulk.
+
+It goes through your chats and sorts them into cleanup, needs review and keep, and tells you why for each one. You can do a dry run first to see what would get deleted before anything actually happens, and chats with words like tax or legal in the title (or whatever words you add) never get touched. On ChatGPT you can archive instead of delete if you prefer.
+
+It runs completely locally, there's no server or account, and nothing from your chats gets sent anywhere. It works on Gemini and Claude too.
+
+Download it from the store if you want to try it, and do leave a review: [https://chromewebstore.google.com/detail/ahpinfminjjjmcbhebnohbokhcpmlfgk](https://chromewebstore.google.com/detail/ahpinfminjjjmcbhebnohbokhcpmlfgk)",https://www.reddit.com/r/ChatGPT/comments/1xjmsi4/built_a_chrome_extension_to_clean_up_my_messy/,"https://www.reddit.com/r/ChatGPT/search/?q=""chat+history""+clutter+OR+cleanup+OR+""temporary+chat""+clutter&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, bulk_multiselect_delete, extensions_workarounds, memory_clutter_perf",True,True,True,True,True,False,False,False
+1wlrt62,post,ChatGPT,2026-09-20T20:22:49.000Z,7,19.0,uncertain,How do you organize all your chat,I understand projects and things but I just have so many random chats and it will take forever to manually delete/archive them. My new chats are more organized now but it's the old ones..also I wish we could make folders within folders. ,https://www.reddit.com/r/ChatGPT/comments/1wlrt62/how_do_you_organize_all_your_chat/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety",True,True,False,False,False,False,False,False
+1t32k36,post,ChatGPT,2026-05-04T00:39:06.000Z,35,63.0,mixed,Did ChatGPT suddenly move Project chats into Recents for anyone else?,"Is anyone else seeing this?
+
+I had a bunch of chats organized into specific Projects for a reason, but now a lot of those chats are showing up in my Recents too. When I click the three dots, it still says the chat is in the Project, so it does not look like they were removed from the Project. But my Recents are now cluttered with old Project chats.
+
+This is really frustrating because I use Recents for chats I actively open every day, while Projects are for organized long term stuff. Before, this was way cleaner. Now it feels like everything is mixed together and I am losing track of what is actually current.
+
+Is this a bug, a UI change, or something permanent? Is there any way to hide Project chats from Recents again?
+
+I really hope this gets reverted or at least becomes a setting, because it defeats the whole point of organizing chats into Projects.",https://www.reddit.com/r/ChatGPT/comments/1t32k36/did_chatgpt_suddenly_move_project_chats_into/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, bulk_multiselect_delete, memory_clutter_perf",True,False,True,False,True,False,False,False
+1yf5ucg,post,ChatGPT,2026-12-07T15:22:04.000Z,27,28.0,mixed,"How are you all keeping organized? Dots, projects, codex, chat, work, api, cli, wtf","The app is a mess. I can't keep up. My dot made a joke about me creating a dashboard for all my dashboards.
+
+Are you all using any third party clients or anything else? These are the things I regularly do and am having trouble keeping a handle on:
+
+* Software development projects (Codex, CLI)
+* Troubleshooting (Chat, Work)
+* Personal
+   * Buying a new car
+   * Planning events
+   * Finances
+* And more...
+
+For a while I tried using my dot for everything, but one of the HUGE issues is that it cannot create chats within a project. Also, the more I use my dot for, the more impossible it is to find something we worked on and then I just have to use it MORE to ask it questions (IE, what was the price of that car I test drove).
+
+I had really hoped Spaces could help this, but after evaluating it for a while, it just doesn't.
+
+So what is everyone doing? How do you keep up with SO many different chats across different disciplines and contexts?",https://www.reddit.com/r/ChatGPT/comments/1yf5ucg/how_are_you_all_keeping_organized_dots_projects/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, cross_platform",True,True,False,False,False,False,True,False
+1r9uk8s,post,ChatGPT,2026-02-20T12:53:08.000Z,4,5.0,positive,I tried using ChatGPT Projects to organize 400+ conversations. Here's why I switched to actual folders.,"When OpenAI launched Projects, I was excited. Finally, native organization!
+
+Then I actually tried it with my workflow:
+
+**What Projects does well:**
+
+* Groups files and chats together
+* Colors and icons look nice
+* Works within ChatGPT's native UI
+
+**Where it falls apart:**
+
+* No subfolder hierarchy. I manage 6 clients, each with multiple workstreams. I need folders INSIDE folders.
+* Can't add GPTs to Projects. My coding GPT should live next to my coding conversations.
+* No cross-chat context. Chats in the same Project don't share knowledge.
+* It's just visual grouping. No advanced search within a Project, no selective export of a Project's contents.
+* File limits depending on your plan (5/25/40)
+
+For light organization, Projects work. But if you're a power user managing hundreds of conversations across multiple clients/projects - it's not enough.
+
+I use ChatGPT Toolbox for actual folders + subfolders + GPTs in folders + selective bulk export per folder. It fills the gaps Projects leaves.
+
+Not trashing Projects - it's a good start. Just not a complete solution yet.",https://www.reddit.com/r/ChatGPT/comments/1r9uk8s/i_tried_using_chatgpt_projects_to_organize_400/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, bulk_multiselect_delete, extensions_workarounds, memory_clutter_perf, library_files_search",True,True,True,True,True,True,False,False
+1xbn8iy,post,ChatGPT,2026-10-21T13:30:52.000Z,5,13.0,positive,Chat organization - i wish!,"As someone who uses chats for several things.. i wish chatgpt offered 
+
+\- spaces (to keep chats in different spaces)  
+\- categories, tags and custom fields (like status)  
+\- sorting filtering by date  
+\- keeping chats sorted by date started rather than brining old chat on top. 
+
+at least  
+\- ability to export chats in bulk within a date range! 
+
+  
+right now, this whole CHATGPT interface feels so ""beta"" and wonder why it does nt have these very basic features inbuilt. 
+
+there are some third party chrome ext that can help organizing these. but i am not sure how good   
+  
+are they?",https://www.reddit.com/r/ChatGPT/comments/1xbn8iy/chat_organization_i_wish/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, bulk_multiselect_delete, extensions_workarounds",True,True,True,True,False,False,False,False
+1td24o7,post,ChatGPT,2026-05-14T15:46:02.000Z,2,1.0,mixed,How do I move an existing ChatGPT conversation to Project?,"I read the [Projects in ChatGPT | OpenAI Help Center](https://help.openai.com/en/articles/10169521-projects-in-chatgpt?utm_source=chatgpt.com)
+
+ instructions to move existing chats to a Project. Dragging chats does not work.
+
+
+
+The ""move to project"" is not available in the ellipses (...) in the chat. Does anyone have suggestions or know why the option to move to a project isn't available?",https://www.reddit.com/r/ChatGPT/comments/1td24o7/how_do_i_move_an_existing_chatgpt_conversation_to/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+1hrp590,post,ChatGPT,2025-01-02T08:21:34.000Z,5,15.0,positive,"""Move to project"" how to use?","How to use this feature?  I would like to save chats that are important to me separately, like a bookmark. But when I choose ""Move to project"" - there is only an option to add to an already existing project. But I have none of them. How to create a new project?",https://www.reddit.com/r/ChatGPT/comments/1hrp590/move_to_project_how_to_use/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety",True,True,False,False,False,False,False,False
+1t2wpe0,post,ChatGPT,2026-05-03T20:33:13.000Z,4,16.0,mixed,Chat copying to projects instead of moving?,"On the latest version of the iOS app, and I'm experiencing an issue where any chat I try to move into a project folder, it just sends a duplicate to the project folder, but the original stays in the sidebar (or, I guess the inverse could also be true; it is moving to the project directory, but keeping a copy in the sidebar).
+
+Is anyone else experiencing this? If so, has anyone found a fix? I'm sure it's a bug that'll probably be patched in the next update, but it's driving my OCD insane, because I like to keep my chats fairly organized. Weirdly, if I hard-press one of the chats I have sent to a project, it will immediately disappear from the sidebar, but once I go in the project folder and back out to the main menu again, it returns to the sidebar.",https://www.reddit.com/r/ChatGPT/comments/1t2wpe0/chat_copying_to_projects_instead_of_moving/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, cross_platform",True,True,False,False,False,False,True,False
+1ybqyfj,post,ChatGPT,2026-12-03T10:39:10.000Z,2,2.0,positive,"Make ChatGPT Projects easier to organize: suggested filing, Recent filters, and more icons","I use ChatGPT Projects to organize chats, but filing older conversations is still mostly manual. Three changes would make Projects much easier to use.
+
+
+
+1. Suggest a project when filing a chat
+
+
+
+A workflow like Pinterest’s suggested boards would be useful here. When I look at a chat in Recents or choose Move to project, suggest one or a few existing projects based on the chat’s title or topic and the names of my projects. A plus icon could offer a quick add, and a dropdown could show several matches and the full project list. Suggestions should be optional, and the chat should move only after I choose a destination.
+
+
+
+2. Show project membership in Recents and let me filter it
+
+
+
+On desktop, Recents includes both standalone chats and chats already in projects. I have to open chats individually to tell which ones still need filing. Show a small folder icon or project badge on the row, with the project name on hover or focus, similar to the clock icon for chats with scheduled tasks. Add a filter for All chats, Not in a project, and In a project. That lets me keep the full history visible or temporarily hide filed chats while organizing. A suggestion icon should look distinct from the badge for an actual project membership.
+
+
+
+3. Expand the project icon and color picker
+
+
+
+The current selection feels too small to distinguish the kinds of projects I use. I’d especially like these icons:
+
+
+
+\- Apple or fruit for food
+
+\- Wi-Fi, antenna, or transmitter for networking and connections
+
+\- Play button and a film clapperboard for movies and video editing
+
+\- Plain square and a 3D cube
+
+\- Checklist or bulleted list with horizontal lines
+
+\- Phone, monitor, and desktop computer
+
+\- Shopping cart or basket
+
+\- Clock
+
+\- Message bubble
+
+\- Rounded-square app icon
+
+
+
+Please expand the overall icon library and offer more project colors and shades. The icons and colors should help identify projects at a glance wherever projects are listed, on desktop and iPhone.",https://www.reddit.com/r/ChatGPT/comments/1ybqyfj/make_chatgpt_projects_easier_to_organize/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, bulk_multiselect_delete, library_files_search, cross_platform",True,True,True,False,False,True,True,False
+1rqldcj,post,ChatGPT,2026-03-11T05:39:27.000Z,29,75.0,positive,How do you organize your ChatGPT conversations?,"I use ChatGPT a lot for work, research, and random ideas.
+
+After a while my chat history became a huge list of conversations and it's getting harder to find things.
+
+Sometimes I remember that ChatGPT gave me a great answer before but I can't find the chat anymore.
+
+How do you guys deal with this?
+
+Do you just scroll through history or use some kind of system?
+
+Curious how people manage their ChatGPT knowledge.",https://www.reddit.com/r/ChatGPT/comments/1rqldcj/how_do_you_organize_your_chatgpt_conversations/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, library_files_search",True,False,False,False,False,True,False,False
+1t4se4c,post,ChatGPT,2026-05-05T21:03:41.000Z,3,13.0,positive,How do you organize your chats,"Is there any chance that we will get folders or a tree structure to organize chats? I never paid any attention to it until lately and I've been going through all my chats and deleting or renaming them. Actually I did so much that I need to cooldown, it would be great to see how much token usage I used just deleting chats! The fact that is uses them at all when DELETING is absurd, but it is what it is. 
+
+Right now I just organized by top level (all caps) then subject, then series:
+
+WORK subject #1",https://www.reddit.com/r/ChatGPT/comments/1t4se4c/how_do_you_organize_your_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+1ojl29e,post,ChatGPT,2025-10-30T00:08:00.000Z,1,3.0,positive,Move to Project,"Why is the ""move to project"" option gone for a thread - I waited a few days - still not back - I have like 30 posts a day for different projects building up in the side nav like chicago traffic",https://www.reddit.com/r/ChatGPT/comments/1ojl29e/move_to_project/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+1wuk4t3,post,ChatGPT,2026-09-30T23:29:50.000Z,2,2.0,positive,Projects and Recent Chats,"A while back, ChatGPT started showing project chats alongside recent chats, which created an absolute nightmare for keeping things organized if you use a lot of projects. I’ve seen plenty of complaints about it, and I think I remember OpenAI acknowledging the issue at some point, but as far as I know, nothing has changed.
+
+So I came up with a temporary organizational fix that I figured I’d share.
+
+I created a project specifically called **“**00 - Inbox.**”** The “00” keeps it at the top of my project list.
+
+Now, instead of creating new chats through the normal New Chat button, I create all of them inside 00 - Inbox.
+
+Later, when I’m ready to organize things, I just open that project and decide what to do with each chat, whether that be move it to the appropriate project, archive it, or delete it.
+
+That way I’m not digging through a giant Recent list full of chats that already belong to established projects, and I’m much less likely to accidentally delete or lose track of something while cleaning things up.
+
+It does make the normal Recent Chats view and New Chat button functionally useless for me, but considering the current organizational UI already makes them pretty difficult to use at scale, this at least gives me something resembling an actual inbox.
+
+If you have a ton of chats and projects like I do, 00 - Inbox might save you some headaches.
+
+Hope it helps.",https://www.reddit.com/r/ChatGPT/comments/1wuk4t3/projects_and_recent_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety",True,True,False,False,False,False,False,False
+1m7ndv3,post,ChatGPT,2025-07-23T22:31:25.000Z,4,10.0,positive,Is there any way to organize chats into projects automatically?,"I've just upgraded to plus after some two years or so of using the free version and turning into a power user. I don't pay for shit, not youtube, not netflix, but this tool has been so lifechanging for me that I just had to, and I really never suspected that the difference between the free and the paid version would be this big.
+
+Now, two years of power using have created a chat list long as hell, and I'm in the process of categorizing them by hand into project folders and it's so slow. Suddenly it hit me, what better way to organize them than let chatgpt do it itself, even if it doesn't take like a minute, it may suggest categories which would be also useful. But doing it by hand feels eternal. I've been at it for three days now, doing almost nothing else, and I'm not nearly half way done.",https://www.reddit.com/r/ChatGPT/comments/1m7ndv3/is_there_any_way_to_organize_chats_into_projects/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, memory_clutter_perf",True,False,False,False,True,False,False,False
+1qmm1o0,post,ChatGPT,2026-01-25T15:28:00.000Z,11,15.0,neutral,Impossible to organize chats?,"I use AI for EVERYTHING these days... relationships, projects, work, travel planning, basically all the things. I keep running into the same problem: conversations run long and on tangents. After a while everything just blends together.
+
+I’ll have one chat for a project, then another for a related idea, then a follow-up somewhere else, and a week later I can’t remember which chat had what. Context gets split across multiple places and it feels impossible to “resume” a line of thinking without starting over.
+
+Curious how other people handle this. Do you use the projects feature, rename chats, copy things into notes, or just accept annoying chaos?",https://www.reddit.com/r/ChatGPT/comments/1qmm1o0/impossible_to_organize_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety",True,True,False,False,False,False,False,False
+1usrk9o,post,ChatGPT,2026-07-10T15:52:11.000Z,2,9.0,neutral,Organizing chats,i have a lot of chats. a lot. i want to delete most of the random ones. and organize existing and future ones into folders. is there an efficient way to do this? i dont want to click so many times manually.,https://www.reddit.com/r/ChatGPT/comments/1usrk9o/organizing_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+1isadii,post,ChatGPT,2025-02-18T11:15:13.000Z,0,3.0,uncertain,Do you use projects to organize your chats?,I like ChatGPT has Projects/Folders option. But I can't share the chats I create inside a Project. That's very limiting :(,https://www.reddit.com/r/ChatGPT/comments/1isadii/do_you_use_projects_to_organize_your_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+1wcgdan,post,ChatGPT,2026-09-10T11:22:42.000Z,4,4.0,mixed,Can ChatGPT organize itself somehow?,"Im very busy and have multiple projects going on that ive been using chat to help with for about a year. My chats and project folders, etc are an absolute mess. Is there a way to get chat to organize itself?",https://www.reddit.com/r/ChatGPT/comments/1wcgdan/can_chatgpt_organize_itself_somehow/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+1xcx87o,post,ChatGPT,2026-10-22T22:46:40.000Z,2,5.0,neutral,can't search and load multiple convos at a time anymore? trying to organize old chats into a project..,,https://www.reddit.com/r/ChatGPT/comments/1xcx87o/cant_search_and_load_multiple_convos_at_a_time/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, library_files_search",True,False,False,False,False,True,False,False
+1rx70wg,post,ChatGPT,2026-03-18T15:29:37.000Z,9,19.0,positive,Folders to organize my Chats in ChatGPT,"Is there a way to create folders and organize by topic, in ChatGPT?
+
+Seems like a very basic feature that I see it lacking. 
+
+Newbie here, so pardon me if I missed it but I looked everywhere and don't see any way to create folders and organize chats.",https://www.reddit.com/r/ChatGPT/comments/1rx70wg/folders_to_organize_my_chats_in_chatgpt/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+1rg5e6b,post,ChatGPT,2026-02-27T12:30:13.000Z,3,4.0,positive,How do you organize your chats?,"I use ChatGPT pretty extensively and have a lot of threads going on various topics. Searching works fairly well, but it doesn’t feel like the most efficient or intentional way to keep things organized. I’ve experimented with folders, but shockingly threads inside of folders can’t use external connectors, which I use often. Any brilliant tips at keeping things organized inside of ChatGPT?",https://www.reddit.com/r/ChatGPT/comments/1rg5e6b/how_do_you_organize_your_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety",True,True,False,False,False,False,False,False
+1xzfsvi,post,ChatGPT,2026-11-18T13:55:10.000Z,15,47.0,mixed,ChatGPT convo organization is kind of awful. How are you keeping everything organized?,"I use ChatGPT all day long, every day for many purposes. Business admin. Client projects. Personal projects. One-off educational convos.
+
+I make use of all the organizational tools offered (pinned convos, projects, sidebar sections in the desktop app). But the amount of content and open threads I have on a daily basis is getting overwhelming, and I'm finding the native organizational tools frustrating.
+
+**Biggest problem:** There doesn't seem to be any way to implement the concept of ""tags"" to convos so that they can live in and be accessed from multiple places/filters. The native structure is very binary.
+
+A convo starts it's life with no organization. Then maybe you put it in a project. Great. But now it's not in the ""recents"" lists anymore. And now that convo is important and ongoing, so you pin it. Also great, but now it's not in the expandable projects list anymore.
+
+I understand the hierarchy and how I'm expected to use ut, but it really doesn't work for me. And it's getting worse as the amount of content expands.
+
+I really just want to be able to look in all the different places my brain can think of to find a convo and be able to find it there. Alas, I cannot.
+
+**Do you have this problem? Are you doing anything clever to deal with it?**",https://www.reddit.com/r/ChatGPT/comments/1xzfsvi/chatgpt_convo_organization_is_kind_of_awful_how/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, memory_clutter_perf, cross_platform",True,True,False,False,True,False,True,False
+1ymejxv,post,ChatGPT,2026-12-16T16:59:30.000Z,24,24.0,mixed,ChatGPT has no proper chat organization system and rate-limits users who try to organize their own chat history.,"As if ChatGPT's lack of chat organization wasn't bad enough, it actively gets in the way of doing it yourself
+
+I've been using ChatGPT for years, and it's ridiculous that we still don't have basic features like folders, subfolders, tags, bulk actions, and decent search.
+
+I've been trying to organize my chat history manually, going through old conversations and asking ChatGPT to generate descriptive titles so I can actually find things later.
+
+But open too many conversations in a short period of time, and you get this:
+
+""A temporary limit is preventing this chat from loading. Please try again later.""
+
+Seriously? I'm being rate-limited for accessing my own conversation history?
+
+These aren't groundbreaking features we're asking for. They've existed in productivity software for decades. How does OpenAI expect long-term users to manage thousands of conversations?
+
+At the very least, if you're not going to give us proper organization tools, stop getting in the way of those of us trying to do it ourselves.",https://www.reddit.com/r/ChatGPT/comments/1ymejxv/chatgpt_has_no_proper_chat_organization_system/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, bulk_multiselect_delete, extensions_workarounds, memory_clutter_perf, library_files_search",True,False,True,True,True,True,False,False
+nt7rn4g,comment,ChatGPT,2025-12-10T01:31:35.000Z,2,,negative,,"Yup! I even had it delete an entire chat as I attempted to move it into a project.   Days of programming discussion lost, all because it lost track of the chat during move.
+
+The getting it up to speed after that was a frustrating experience.  Going back over the nomenclature, the variable and function names, the file structure and organization etc.  what a mess.",https://www.reddit.com/r/ChatGPT/comments/1pi4ec0/ai_this_ai_that_but_i_have_to_delete_every_chat/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+m831u6s,comment,ChatGPT,2025-01-20T01:05:59.000Z,3,,neutral,,"If you use Chrome, look for the ChatGPT Bulk Delete extension in the app marketplace. I used it recently. Saved me a ton of time.",https://www.reddit.com/r/ChatGPT/comments/1i5dxhu/easy_method_to_delete_all_chats_except_a_small/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","bulk_multiselect_delete, extensions_workarounds, cross_platform",False,False,True,True,False,False,True,False
+m83asyb,comment,ChatGPT,2025-01-20T01:55:46.000Z,2,,positive,,Yeah I’m a Plus subscriber just never noticed the option. Can you save your Chats from a Project but bulk delete the rest?,https://www.reddit.com/r/ChatGPT/comments/1i5dxhu/easy_method_to_delete_all_chats_except_a_small/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","folders_projects_org, bulk_multiselect_delete",True,False,True,False,False,False,False,False
+m83bbem,comment,ChatGPT,2025-01-20T01:58:41.000Z,2,,neutral,,"Yes.  Projects are essentially folders with multiple chats. You can create custom instructions per project, which is huge.",https://www.reddit.com/r/ChatGPT/comments/1i5dxhu/easy_method_to_delete_all_chats_except_a_small/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+pczu1m1,comment,ChatGPT,2026-09-30T12:59:54.000Z,1,,negative,,"For a one-off, the least risky route is ChatGPT's own Settings → Data Controls → Export Data; it gives you conversations.json and avoids extension permission concerns. If you need one chat at a time, inspect an open-source exporter's permissions and source before installing, and test it on a non-sensitive chat.
+
+Disclosure: I built WA Folders for the same mess on WhatsApp Web in Chrome (not the phone app) — local folders, notes, search, and export of the open chat. Data stays in chrome.storage.local. Not a CRM, no bulk send, no auto-replies. Updated to 1.1.
+
+https://chromewebstore.google.com/detail/wa-folders/hahfpdlfieloofgjhanljbbnakinfhil
+
+If it helped, a Chrome review would mean a lot.",https://www.reddit.com/r/ChatGPT/comments/1wthq9j/free_way_to_export_individual_chatgpt_chats_to/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, bulk_multiselect_delete, extensions_workarounds, library_files_search, cross_platform, temp_chat_privacy",True,True,True,True,False,True,True,True
+1s7ns16,post,ChatGPTPro,2026-03-30T11:22:53.000Z,12,7.0,neutral,I made a Chrome + Firefox extension to bulk delete ChatGPT chats safely,"I built a small browser extension called **ChatGPT Bulk Delete** for **Chrome and Firefox**.
+
+GitHub: [https://github.com/johnvouros/ChatGPT-bulk-delete-chats](https://github.com/johnvouros/ChatGPT-bulk-delete-chats)
+
+It lets you:
+
+* sync your full ChatGPT chat list into a local cache
+* search chats by keyword or exact word
+* open a chat in a new tab before deleting it
+* select multiple chats and delete them in bulk
+
+I made it because deleting old chats one by one was painful.
+
+Privacy/safety:
+
+* no third-party server
+* no analytics or trackers
+* local-only cache in your browser
+* it only talks to ChatGPT/OpenAI endpoints already used by the site
+* confirmation warning before delete
+
+The source code is available in the above link on github.
+
+[](https://www.reddit.com/submit/?source_id=t3_1s7npiy&composer_entry=crosspost_prompt)",https://www.reddit.com/r/ChatGPTPro/comments/1s7ns16/i_made_a_chrome_firefox_extension_to_bulk_delete/,"https://www.reddit.com/r/ChatGPTPro/search/?q=""bulk+delete""+OR+""multi-select""+OR+organize+chats&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, bulk_multiselect_delete, extensions_workarounds, library_files_search, temp_chat_privacy",False,True,True,True,False,True,False,True
+1ydqce0,post,ChatGPTPro,2026-12-05T19:42:46.000Z,26,35.0,positive,Better ways of organizing and retrieving data from very long form discussions?,"Moderately heavy ChatGPT user. It's absolutely fascinating how ChatGPT works. I mostly use it for long form discussion that can last months: brainstorming ideas, organizing projects, outlining manuscripts, some deep conversation back and forth, research and project management.  
+I have found it challenging to organize and retrieve our work for later use. I find myself scrolling back through months long conversations looking for bits I want to revisit. Of course I can copy and paste out sections to save. But ChatGPT cannot export an entire chat word for word. (It can export a document summarizing a conversation.)
+
+My question is, I'm trying to learn new ways of saving and cataloging long form discussions for easy retrieval. Looking for pro tips on organizing large amounts of content and conversation for easy retrieval, within the chat window if possible. Some kind of chapter or bookmarking tool that you can use as you scroll back through two months of project research might be very useful, but it does not have a feature like that.
+
+How can I learn some new ways to do this? What are advanced users are doing around this?
+
+Thanks very much!
+
+\*\*Edit: one of the comments suggested using Codex for archiving. So I asked ChatGPT, and it literally built me an app that can take the data export and turns it into a formatted, browser based transcript that I can scan and search. Walked me through the whole thing pasting in prompts. That appears to be working very smoothly. Absolutely mind boggling.",https://www.reddit.com/r/ChatGPTPro/comments/1ydqce0/better_ways_of_organizing_and_retrieving_data/,"https://www.reddit.com/r/ChatGPTPro/search/?q=""bulk+delete""+OR+""multi-select""+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, extensions_workarounds, library_files_search, cross_platform",True,True,False,True,False,True,True,False
+1ribqvq,post,ChatGPTPro,2026-03-01T22:50:27.000Z,5,16.0,positive,How do you keep long ChatGPT conversations organized?,"ChatGPT was fine for me a year ago when I just used it for short questions - but once I started having 10+ long conversations per day on different topics, they get messy fast:
+
+* Key insights buried mid-thread
+* Rewriting ""perfect"" prompts because I can’t find the old one
+* Search just refuses to work
+
+I tried a few approaches:
+
+* Manual carry forward summaries periodically
+* Copying outputs into a notepad
+* Reusable prompt blocks in a doc
+
+All helped, but none solved navigation friction inside the actual UI.
+
+So I built a lightweight Chrome layer for myself that adds:
+
+* Sidebar nav for scanning / searching for long chats - auto hide and show long messages
+* 1-click save/bookmark for responses I know I'll want to go back to
+* Reusable prompt presets
+
+No new app - just sits on top of ChatGPT.
+
+It’s changed how I use long threads. Feels more like a workspace than a wall of text.
+
+Curious how other heavy users here handle this. Are you:
+
+* Strictly splitting threads?
+* Using an external memory system?
+* Or just tolerating the messiness?
+
+For anyone who wants to see what I built: [https://chromewebstore.google.com/detail/alolgndnbddelpbfifpdnmhfpmabeohb](https://chromewebstore.google.com/detail/alolgndnbddelpbfifpdnmhfpmabeohb)
+
+Would love to learn how others think about managing chats with too many messages to keep track of",https://www.reddit.com/r/ChatGPTPro/comments/1ribqvq/how_do_you_keep_long_chatgpt_conversations/,"https://www.reddit.com/r/ChatGPTPro/search/?q=""bulk+delete""+OR+""multi-select""+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, extensions_workarounds, memory_clutter_perf, library_files_search, cross_platform",True,True,False,True,True,True,True,False
+1r5jedn,post,ChatGPTPro,2026-02-15T16:48:11.000Z,11,7.0,neutral,tool for better chat organization / pruning etc.,"My current ai work has been with gemini and chatgpt via their websites.  This gives a very linear chat experience with the option to output chat transcripts and then reorganize the chat, delete parts etc. Are there tools available which allow you to organize / rearrange parts of the chat in a more interactive way? ",https://www.reddit.com/r/ChatGPTPro/comments/1r5jedn/tool_for_better_chat_organization_pruning_etc/,"https://www.reddit.com/r/ChatGPTPro/search/?q=""bulk+delete""+OR+""multi-select""+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, extensions_workarounds",True,False,False,True,False,False,False,False
+1lnlgms,post,ChatGPTPro,2025-06-29T18:13:57.000Z,17,14.0,neutral,How Do You Organize Your Custom GPT chats?,"I'm new to ChatGPT in general, but I've quickly realized I'm loosing track of my conversations with CustomGPTs. I know you can use folders for GPT ""Projects"", but there doesn't seem to be any organizational method for Custom GPT chats.
+
+How do y'all handle this?",https://www.reddit.com/r/ChatGPTPro/comments/1lnlgms/how_do_you_organize_your_custom_gpt_chats/,"https://www.reddit.com/r/ChatGPTPro/search/?q=""bulk+delete""+OR+""multi-select""+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+17ab8cf,post,ChatGPTPro,2023-10-17T22:53:08.000Z,52,44.0,positive,How in the world do you organize Chat GPT sessions?,"I love Chat GPT, but the UI has given me incredible headaches trying to find past sessions by endlessly scrolling through the left side panel. Has anybody figured out a way to organize and search Chat GPT sessions?   
+ Side note: I don't use Chrome, but I use Firefox",https://www.reddit.com/r/ChatGPTPro/comments/17ab8cf/how_in_the_world_do_you_organize_chat_gpt_sessions/,"https://www.reddit.com/r/ChatGPTPro/search/?q=""bulk+delete""+OR+""multi-select""+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, extensions_workarounds, library_files_search",True,False,False,True,False,True,False,False
+1m2rffa,post,ChatGPTPro,2025-07-18T03:10:32.000Z,52,56.0,positive,"How do you organize your conversations in ChatGPT ? Projects, GPT personalized, other?","Good morning,
+
+I'm trying to better organize my exchanges with ChatGPT so as not to find myself drowned in all my conversations.
+
+Ideally, I would like to be able to classify everything by theme, with for each theme an instruction (or a prompt) so that ChatGPT adapts to my needs.
+
+Until now, I used “projects” (which brings together chats + files + instructions in a dedicated space) for that. But beyond 20 projects, new ones no longer appear in the list.
+
+So I'm wondering if custom GPT might be a better solution. What is the exact difference between custom GPT and projects? Do they have the same functions? Are there any creative limits?
+
+And you, how do you organize your conversations with ChatGPT ?
+
+(I'm on the French interface, so it's possible that some terms are different in English.)",https://www.reddit.com/r/ChatGPTPro/comments/1m2rffa/how_do_you_organize_your_conversations_in_chatgpt/,"https://www.reddit.com/r/ChatGPTPro/search/?q=""bulk+delete""+OR+""multi-select""+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+1wjdqiw,post,ChatGPTPro,2026-09-18T02:27:28.000Z,0,1.0,mixed,Multi-select for chats: Sections,"Does anyone know if there is an option to select multiple chats?
+
+The sections was about a week ago+ and its annoying me so I was hopeful the changed it.
+
+Added a screenshot to show how I get to it.
+
+![img](5mlmicz4w6qh1)
+
+",https://www.reddit.com/r/ChatGPTPro/comments/1wjdqiw/multiselect_for_chats_sections/,"https://www.reddit.com/r/ChatGPTPro/search/?q=""bulk+delete""+OR+""multi-select""+OR+organize+chats&restrict_sr=1&sort=relevance",bulk_multiselect_delete,False,False,True,False,False,False,False,False
+14breug,post,ChatGPTPro,2023-06-17T13:39:32.000Z,4,7.0,positive,Organize Chats,"Hello everyone,
+
+is there a tool or Plugin, that can organize Chats with ChatGPT?
+
+For example to categorize Chats, summarize them, combine them etc.
+
+Would be happy to hear your thoughts about this.",https://www.reddit.com/r/ChatGPTPro/comments/14breug/organize_chats/,"https://www.reddit.com/r/ChatGPTPro/search/?q=""bulk+delete""+OR+""multi-select""+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, extensions_workarounds",True,False,False,True,False,False,False,False
+1jw46pf,post,ChatGPTPro,2025-04-10T17:54:13.000Z,6,8.0,positive,How to Pin & Organize Your Chats for Free,"Hi there! I built a browser extension that lets you pin and organize unlimited chats on ChatGPT, Claude and DeepSeek. Pin unlimited chats for free. No more scrolling endlessly to find past conversations!
+
+Would love your feedback. Install it from here: [Pin GPTs](https://pingpts.com/?utm_source=reddit&utm_medium=social&utm_campaign=chatgptpro)
+
+Let me know what you think!",https://www.reddit.com/r/ChatGPTPro/comments/1jw46pf/how_to_pin_organize_your_chats_for_free/,"https://www.reddit.com/r/ChatGPTPro/search/?q=""bulk+delete""+OR+""multi-select""+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, extensions_workarounds",True,False,False,True,False,False,False,False
+1ggnfk0,post,ChatGPTPro,2024-10-31T19:54:33.000Z,0,3.0,neutral,Organize chats,Does anyone have recommendations on how to organize chats and searchable? ,https://www.reddit.com/r/ChatGPTPro/comments/1ggnfk0/organize_chats/,"https://www.reddit.com/r/ChatGPTPro/search/?q=""bulk+delete""+OR+""multi-select""+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+1pzb1zq,post,ChatGPTPro,2025-12-30T06:44:46.000Z,24,21.0,negative,How do you organize/retain years of ChatGPT Pro output without it turning into chaos?,"I use ChatGPT Pro heavily for engineering / project management work: proposals, planning, structured thinking, drafting, breaking down problems, etc. Over time I’ve produced a ton of prompts, analyses, decision notes, outlines, templates, and drafts… and I’m starting to struggle with organization + retrieval.
+
+I recently went deep trying to design a system around this (high-level):
+
+Treat ChatGPT as the “thinking + drafting engine”
+
+Keep a separate “source of truth” for files and records (docs, folders, notes, project systems)
+
+Use a hub-and-spoke approach (one hub for navigation, links, action logs, decisions; and different storage tools for drafts vs final vs reusable templates)
+
+It makes sense on paper, but I’m curious what actually works in practice.
+
+What do you all do to stay organized long-term when using ChatGPT Pro seriously?
+
+Do you rely on Projects inside ChatGPT, or do you export everything?
+
+Any tools you swear by (Notion / Obsidian / OneNote / Google Docs / etc.)?
+
+Any simple habits that stick (weekly summaries, naming conventions, “one-page project hubs,” tagging, etc.)?
+
+What didn’t work and why?
+
+Would love to hear workflows that are realistic (even if they’re “boring but effective”).",https://www.reddit.com/r/ChatGPTPro/comments/1pzb1zq/how_do_you_organizeretain_years_of_chatgpt_pro/,"https://www.reddit.com/r/ChatGPTPro/search/?q=""bulk+delete""+OR+""multi-select""+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, memory_clutter_perf",True,True,False,False,True,False,False,False
+19rovs5zvfnhf,comment,ChatGPT,2026-10-26T16:51:54.000Z,0,,neutral,,"Por lo que he podido comprobar en la documentación oficial de OpenAI, existe la opción de archivar todas las conversaciones, pero no una equivalente para desarchivarlas en bloque.
+
+La buena noticia es que no has perdido nada: las conversaciones archivadas siguen almacenadas en tu cuenta y también se pueden encontrar mediante la búsqueda.
+
+Si tienes cientos o miles, yo no intentaría recuperarlas mediante endpoints internos no documentados. El riesgo de provocar otro problema no merece la pena.
+
+La alternativa que estudiaría es automatizar la interfaz web con Playwright, pero sin ejecutar nada masivamente desde el principio.
+
+Primero exportaría los datos de la cuenta como medida de precaución. Después probaría una automatización que abra la lista de chats archivados y desarchive uno solo, verificando que reaparece correctamente y que su contenido sigue intacto.
+
+Si funciona, se podría ampliar a pequeños lotes, con pausas, comprobaciones y registro de los chats procesados.
+
+Eso sí, habría que inspeccionar primero la interfaz actual para saber si esa automatización es viable. No tengo un script probado que pueda garantizarte que funcione.
+
+Y coincido contigo en lo fundamental: ofrecer ""Archivar todo"" sin ""Desarchivar todo"" es una decisión de diseño bastante cuestionable.",https://www.reddit.com/r/ChatGPT/comments/1xg21ob/accidentally_archived_all_my_chatgpt_chats_please/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, extensions_workarounds",False,True,False,True,False,False,False,False
+osmka1j,comment,ChatGPT,2026-06-19T18:45:35.000Z,1,,mixed,,"There are two methods you can do this
+1) Using Codex - install Codex, plug your Google Chrome into it (follow the instructions and install the plugin) and ask Codex specifically to do this by using your browser. It will do the work for you while you sit back and relax as you watch it bulk delete your files 
+The in app browser does not work because its only for its own testing purposes, not for the user to use.
+2) Using NanoBrowser - install the nanobrowser extension on chrome and use an intelligent model's API and ask it to do that on your chatgpt page.
+3) Use perplexity comet and ask it to do it on your logged in chatgpt page. You need to log in to the browser too.
+
+Most frictionless path is Perplexity Comet",https://www.reddit.com/r/ChatGPT/comments/1ua4r05/how_to_bulk_delete_storage/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","bulk_multiselect_delete, extensions_workarounds, cross_platform",False,False,True,True,False,False,True,False
+pcbpm0x,comment,ChatGPT,2026-09-27T07:33:35.000Z,2,,mixed,,"Someone here already said the built-in options are one by one or Delete All, and that's right. The reason one by one gets you ""temporarily limited access"" is that every delete makes the sidebar reload your chat list a few times, and that list is what's rate-limited.
+
+I built a free userscript for exactly this (disclosure: I made it, it's open source). How it works:
+
+1. It lists all your chats oldest first, and each one opens in a side panel so you can read it before deciding.  
+2. Press P on the chats you want to keep, so they can't get selected by accident, and D on the ones to delete.  
+3. Hit Run Queue. It deletes one chat every 8 seconds and waits whenever ChatGPT says to slow down. It can save a Markdown backup of those chats first.
+
+Try it on a fake account: [https://nasircissistic.github.io/chatgpt-triage/demo/](https://nasircissistic.github.io/chatgpt-triage/demo/)   
+Code: [https://github.com/NASIRCISSISTIC/chatgpt-triage](https://github.com/NASIRCISSISTIC/chatgpt-triage)",https://www.reddit.com/r/ChatGPT/comments/1vhxjzm/how_can_i_efficiently_delete_old_chatgpt_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, bulk_multiselect_delete, extensions_workarounds, memory_clutter_perf",True,True,True,True,True,False,False,False
+p28un25,comment,ChatGPT,2026-08-07T11:29:20.000Z,3,,neutral,,"Delete them on the mobile app.
+
+For some reason, if you mass delete stuff on a computer or laptop it doesn't like it.",https://www.reddit.com/r/ChatGPT/comments/1vhxjzm/how_can_i_efficiently_delete_old_chatgpt_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","bulk_multiselect_delete, cross_platform",False,False,True,False,False,False,True,False
+p3quyzx,comment,ChatGPT,2026-08-14T23:28:54.000Z,1,,neutral,,Does mass delete remove archive too?,https://www.reddit.com/r/ChatGPT/comments/1vhxjzm/how_can_i_efficiently_delete_old_chatgpt_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, bulk_multiselect_delete",False,True,True,False,False,False,False,False
+p84t6r4,comment,ChatGPT,2026-09-06T09:50:57.000Z,1,,neutral,,"Short version: ChatGPT itself doesn't really do ""efficient."" You either delete chats one at a time from the sidebar, or wipe everything at once under Settings > Data controls > Delete all chats. There's no built-in ""select these old ones."" If you want to clear a big backlog without going all-or-nothing, the efficient route is a browser extension that automates the per-chat deletes, or one of the open-source scripts on GitHub. Pin anything you want to keep first, since delete is permanent and there's no undo.",https://www.reddit.com/r/ChatGPT/comments/1vhxjzm/how_can_i_efficiently_delete_old_chatgpt_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, extensions_workarounds",True,True,False,True,False,False,False,False
+mq1uvch,comment,ChatGPT,2025-05-01T17:21:24.000Z,2,,neutral,,why does no one get this?  There is a bulk delete extension that i downloaded chrome specifically for.,https://www.reddit.com/r/ChatGPT/comments/1k9qx3v/chatgpt_needs_a_bulk_delete_option_for_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","bulk_multiselect_delete, extensions_workarounds",False,False,True,True,False,False,False,False
+mpggyfg,comment,ChatGPT,2025-04-28T09:48:01.000Z,1,,positive,,"""In one go"" means still spending 30 minutes picking, choosing and clicking on each one of your 1000+ chats that you want removed out of your 5000+ total chat history right? This is good idea, tell me more",https://www.reddit.com/r/ChatGPT/comments/1k9qx3v/chatgpt_needs_a_bulk_delete_option_for_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+mpj0khv,comment,ChatGPT,2025-04-28T18:43:59.000Z,1,,uncertain,,">why are you wanting to delete chats
+
+Why not?  Why do they have a 'delete all chats'? Perhaps I want to delete all but still leave a couple highly informative or ChatGPT-customizing chats undeleted.",https://www.reddit.com/r/ChatGPT/comments/1k9qx3v/chatgpt_needs_a_bulk_delete_option_for_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance",all_or_nothing_archive_safety,False,True,False,False,False,False,False,False
+mwk16ol,comment,ChatGPT,2025-06-07T21:35:56.000Z,1,,negative,,"I use this script, install extension tampermonkey and copy paste the script, when it breaks I click update button, is constantly changing which is annoying but does the job  
+  
+ [https://github.com/B1TV-670/bulk\_delete\_chatgpt\_tampermonkey/tree/main](https://github.com/B1TV-670/bulk_delete_chatgpt_tampermonkey/tree/main)",https://www.reddit.com/r/ChatGPT/comments/1k9qx3v/chatgpt_needs_a_bulk_delete_option_for_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","bulk_multiselect_delete, extensions_workarounds, memory_clutter_perf",False,False,True,True,True,False,False,False
+mpgf4vx,comment,ChatGPT,2025-04-28T09:28:38.000Z,3,,uncertain,,I do NOT want to 'delete all'. I want to manually delete mulitple chats at one go.,https://www.reddit.com/r/ChatGPT/comments/1k9qx3v/chatgpt_needs_a_bulk_delete_option_for_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance",all_or_nothing_archive_safety,False,True,False,False,False,False,False,False
+n7yfy3r,comment,ChatGPT,2025-08-10T15:46:43.000Z,1,,neutral,,There already is bulk delete for chats. You go into Settings > Data controls > Delete chats,https://www.reddit.com/r/ChatGPT/comments/1mmk5b7/can_we_please_get_a_bulk_delete_option_for_chat/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance",bulk_multiselect_delete,False,False,True,False,False,False,False,False
+n7ygdyp,comment,ChatGPT,2025-08-10T15:49:00.000Z,1,,neutral,,not all of them some like I have 100 chats and I want to delete 50 so I will not go one by one because it takes time I need a feature to delete them by selecting them multiple at a time not all specific ones,https://www.reddit.com/r/ChatGPT/comments/1mmk5b7/can_we_please_get_a_bulk_delete_option_for_chat/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance",bulk_multiselect_delete,False,False,True,False,False,False,False,False
+n7ygqnk,comment,ChatGPT,2025-08-10T15:50:50.000Z,1,,uncertain,,"Then you archive the ones you want to keep, one by one. Once that's done, you can bulk delete them all and resume the archived ones from the archive.",https://www.reddit.com/r/ChatGPT/comments/1mmk5b7/can_we_please_get_a_bulk_delete_option_for_chat/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, bulk_multiselect_delete",False,True,True,False,False,False,False,False
+n7ygycc,comment,ChatGPT,2025-08-10T15:51:56.000Z,1,,neutral,,that is same as deleting one by one and archiving is more task than simply deleting one by one,https://www.reddit.com/r/ChatGPT/comments/1mmk5b7/can_we_please_get_a_bulk_delete_option_for_chat/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance",bulk_multiselect_delete,False,False,True,False,False,False,False,False
+19ufvad3m2rds,comment,ChatGPT,2026-12-21T04:26:17.000Z,2,,neutral,,"Even if a workaround exists, it's odd for freeing storage to require one. Multi-select by date or type, a preview of what will be deleted, and a recovery window would give people control without making cleanup an all-or-nothing gamble.",https://www.reddit.com/r/ChatGPT/comments/1ypx0vz/8000_library_files_and_no_bulk_delete_option/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, bulk_multiselect_delete",False,True,True,False,False,False,False,False
+19sh53sxcwo0z,comment,ChatGPT,2026-11-11T13:00:27.000Z,1,,negative,,"thanks for that - this works. used web dev tools however - just in case someone is confused why they can´t enter any commands. scroll down to load, enter cmd, be patient.
+
+After: try filter options again to look for trash and repeat process (cause delete all no good) -that´s where they land for 30d otherwise",https://www.reddit.com/r/ChatGPT/comments/1v1gmd0/how_to_selectively_bulk_delete_stored_photos_and/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance",all_or_nothing_archive_safety,False,True,False,False,False,False,False,False
+npbym38,comment,ChatGPT,2025-11-17T15:44:16.000Z,3,,neutral,,Just delete all data if you have that many incriminating chats.,https://www.reddit.com/r/ChatGPT/comments/1ozevf3/delete_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance",all_or_nothing_archive_safety,False,True,False,False,False,False,False,False
+npbxcit,comment,ChatGPT,2025-11-17T15:37:57.000Z,2,,positive,,Good idea but you would still have to move them to the project folder one by one,https://www.reddit.com/r/ChatGPT/comments/1ozevf3/delete_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","folders_projects_org, bulk_multiselect_delete",True,False,True,False,False,False,False,False
+npb2nkm,comment,ChatGPT,2025-11-17T12:39:15.000Z,-20,,uncertain,,"What? You double the Wait… your solution to avoid deleting chats one by one is to first move them one by one into a folder… and then delete the folder? That’s literally doubling the clicks. If I’m already selecting them, that’s exactly the moment bulk-delete should exist.",https://www.reddit.com/r/ChatGPT/comments/1ozevf3/delete_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","folders_projects_org, bulk_multiselect_delete",True,False,True,False,False,False,False,False
+npha585,comment,ChatGPT,2025-11-18T12:10:59.000Z,1,,mixed,,"No need to be such a smartass. If you take this preemptively, you could create the chats IN the project to begin with, and then just delete the project.
+(IF that will delete the chats, i don't know if it will)
+Aka may not be useful until now, but can be useful going forward.",https://www.reddit.com/r/ChatGPT/comments/1ozevf3/delete_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+npcrtho,comment,ChatGPT,2025-11-17T18:07:34.000Z,2,,positive,,I‘d be more interested if we could get the deleted chats back 😅,https://www.reddit.com/r/ChatGPT/comments/1ozevf3/delete_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance",,False,False,False,False,False,False,False,False
+npckc8l,comment,ChatGPT,2025-11-17T17:31:16.000Z,1,,uncertain,,"I agree this should be an option, I have so many old topics I forgot to use the temporary chat toggle on but I do not have the patience to just sit there and delete everything one by one",https://www.reddit.com/r/ChatGPT/comments/1ozevf3/delete_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","bulk_multiselect_delete, temp_chat_privacy",False,False,True,False,False,False,False,True
+1hqb8pa,post,ChatGPT,2024-12-31T09:27:28.000Z,2,7.0,neutral,How can i delete multiple chats at a time I can’t delete one by one i have waaay too many ,,https://www.reddit.com/r/ChatGPT/comments/1hqb8pa/how_can_i_delete_multiple_chats_at_a_time_i_cant/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance",bulk_multiselect_delete,False,False,True,False,False,False,False,False
+m4pzc5r,comment,ChatGPT,2024-12-31T17:34:02.000Z,1,,neutral,,Oh so no need for me to delete the chats?! And if i free memory it won’t affect anything or?!,https://www.reddit.com/r/ChatGPT/comments/1hqb8pa/how_can_i_delete_multiple_chats_at_a_time_i_cant/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance",memory_clutter_perf,False,False,False,False,True,False,False,False
+m4o3xhr,comment,ChatGPT,2024-12-31T09:28:06.000Z,1,,neutral,,I don’t want to delete them all at once i have some chats i need to keep,https://www.reddit.com/r/ChatGPT/comments/1hqb8pa/how_can_i_delete_multiple_chats_at_a_time_i_cant/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance",all_or_nothing_archive_safety,False,True,False,False,False,False,False,False
+m4o6n89,comment,ChatGPT,2024-12-31T09:58:25.000Z,1,,neutral,,Could probably get GPT to create an extension for this to mass delete. But it’s your system instructions memory that message is talking about not your chats,https://www.reddit.com/r/ChatGPT/comments/1hqb8pa/how_can_i_delete_multiple_chats_at_a_time_i_cant/,"https://www.reddit.com/r/ChatGPT/search/?q=bulk+delete+OR+multi-select+OR+""delete+multiple+chats""&restrict_sr=1&sort=relevance","bulk_multiselect_delete, extensions_workarounds, memory_clutter_perf",False,False,True,True,True,False,False,False
+ojqxh8j,comment,ChatGPT,2026-05-03T20:38:55.000Z,2,,neutral,,"I'm having the same issue. I opened ChatGPT today and all my chats were outside their folders/projects, but when I try to put them back they still apparently exist in the folders. I dont know how to fix it, is this an update to the website?",https://www.reddit.com/r/ChatGPT/comments/1t2wpe0/chat_copying_to_projects_instead_of_moving/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+ojr19j8,comment,ChatGPT,2026-05-03T20:57:27.000Z,2,,neutral,,"having the same issues. all chats got 'duplicated' and are in the general chat list, outside of folders",https://www.reddit.com/r/ChatGPT/comments/1t2wpe0/chat_copying_to_projects_instead_of_moving/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+ojsg4ui,comment,ChatGPT,2026-05-04T01:45:19.000Z,1,,mixed,,"This is a Red Alert! THIS IS A RED ALERT! This is not a bug! They did this on purpose! Here’s my response from Support!
+  
+We appreciate you for taking the time to follow up regarding how chats behave after being moved into Project folders. We understand how this can be confusing, especially when you expect chats to disappear from your main view after organizing them, and we sincerely apologize for any frustration this may have caused. Please rest assured that we are here to clarify this for you.
+  
+  
+  
+In the current experience, moving a chat into a Project folder does not automatically remove it from the “Recent” list. The “Recent” section is designed to show chats based on recent activity, meaning any conversation you’ve recently opened, updated, or interacted with may continue to appear there—even if it has already been organized into a folder or Project.
+  
+  
+  
+Because of this design, when you refresh the page, those chats can still appear under “Recent” if they are still considered recently active in your account. This does not mean the chat was not successfully moved; rather, it exists in both contexts:
+  
+Organized within the Project folder
+  
+Visible in “Recent” due to recent interaction
+  
+We hope this information is helpful. If you have any other questions or concerns, please don’t hesitate to reach out — we’ll be happy to assist you further.We need to push back hard, fast, relentlessly, mercilessly, and now!",https://www.reddit.com/r/ChatGPT/comments/1t2wpe0/chat_copying_to_projects_instead_of_moving/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+o9tl9g1,comment,ChatGPT,2026-03-11T08:49:30.000Z,6,,positive,,"If you have a project with multiple chats inside. Once you have more chats than you can comfortably see a glance, create a chat and name it table of contents. For prompt tell chat you will enter the chat name followed immediately by the URL for that particular chat. 
+
+You may ask it to alphabetize. Or order numerically or however, you would like it organized. When you are finished, you will have a one page index you scroll to the NAME of chat you’re looking for click on the hyperlink and it takes you to the correct chat immediately.
+
+I find it useful
+
+",https://www.reddit.com/r/ChatGPT/comments/1rqldcj/how_do_you_organize_your_chatgpt_conversations/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+o9tmn0y,comment,ChatGPT,2026-03-11T09:03:00.000Z,2,,neutral,,I organize them using Projects.    I have about 7 categories then put chats pertaining to each one under that.  Any time we get off topic I ask for a paragraph to sum it up then I c&p it under the category it belongs.  ,https://www.reddit.com/r/ChatGPT/comments/1rqldcj/how_do_you_organize_your_chatgpt_conversations/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+ok4tvre,comment,ChatGPT,2026-05-05T21:13:17.000Z,3,,mixed,,"I have project folders for chats that are related to a single uh... project. Then my recent list is just a catch all for anything that doesn't have a dedicated project folder. It works for me, I'm pulling out the content from responses I like and putting them into a Word doc or Obsidian anyway, so rarely do I need to go back and reference old chats.",https://www.reddit.com/r/ChatGPT/comments/1t4se4c/how_do_you_organize_your_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+ok5gflh,comment,ChatGPT,2026-05-05T23:11:35.000Z,1,,neutral,,Is it possible to move chats into a new project?,https://www.reddit.com/r/ChatGPT/comments/1t4se4c/how_do_you_organize_your_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+nm4zxia,comment,ChatGPT,2025-10-30T04:27:28.000Z,1,,neutral,,I just checked on both my browser and the ChatGPT app on both my iPhone and laptop and the option to move threads to a project was there.,https://www.reddit.com/r/ChatGPT/comments/1ojl29e/move_to_project/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, cross_platform",True,False,False,False,False,False,True,False
+pd796c0,comment,ChatGPT,2026-10-01T13:05:29.000Z,2,,mixed,,"The “00 - Inbox” project is a sensible workaround—I’d pair it with a short weekly triage pass and consistent prefixes so it doesn’t become a second pile. Hopefully OpenAI eventually separates project chats from Recents; until then, your move/archive/delete routine is probably the least painful option.
+
+I built WA Folders for the same mess on WhatsApp Web in Chrome (not the phone app) — local folders, notes, search, and export of the open chat. Data stays in chrome.storage.local. Not a CRM, no bulk send, no auto-replies. Updated to 1.1.
+
+[https://chromewebstore.google.com/detail/wa-folders/hahfpdlfieloofgjhanljbbnakinfhil](https://chromewebstore.google.com/detail/wa-folders/hahfpdlfieloofgjhanljbbnakinfhil)
+
+If it helped, a Chrome review would mean a lot.",https://www.reddit.com/r/ChatGPT/comments/1wuk4t3/projects_and_recent_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, bulk_multiselect_delete, extensions_workarounds, library_files_search, cross_platform",True,True,True,True,False,True,True,False
+pb17r66,comment,ChatGPT,2026-09-20T20:30:57.000Z,5,,mixed,,"I wouldn't spend too much time trying to reorganize all the old chats.
+
+I have a ridiculous number of conversations too, and what ended up working for me was treating Projects as context boundaries rather than folders.
+
+I create one Project for each persistent area of work, then keep separate chats inside it for specific subjects or tasks. Some of those chats become very long because they represent an ongoing topic rather than a disposable conversation.
+
+The old random chats? I mostly leave them alone. If one becomes relevant again, I can move it into the appropriate Project at that point. Organizing hundreds of historical chats manually would be a lot of work for very little practical benefit.
+
+I would also like nested Projects or some kind of hierarchy, though. Once you start using Projects seriously, a completely flat structure becomes limiting pretty quickly.
+
+So my approach is basically: don't clean up the past, organize the future.",https://www.reddit.com/r/ChatGPT/comments/1wlrt62/how_do_you_organize_all_your_chat/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, memory_clutter_perf",True,True,False,False,True,False,False,False
+pb16yuh,comment,ChatGPT,2026-09-20T20:27:39.000Z,2,,negative,,"Poorly. They need a group select and bulk delete option. There are scripts for it, but they'll time you out on too many requests.",https://www.reddit.com/r/ChatGPT/comments/1wlrt62/how_do_you_organize_all_your_chat/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","bulk_multiselect_delete, extensions_workarounds",False,False,True,True,False,False,False,False
+19rks004wc6g3,comment,ChatGPT,2026-10-24T09:38:35.000Z,1,,mixed,,"honestly I just gave up on the old ones. what helped going forward: rename a chat as soon as it turns out to be useful (the auto titles are useless when you search later), archive the throwaways instead of deleting, and one project per ongoing thing. search is fine once the titles actually mean something",https://www.reddit.com/r/ChatGPT/comments/1wlrt62/how_do_you_organize_all_your_chat/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, library_files_search",True,True,False,False,False,True,False,False
+19s4c0pafs141,comment,ChatGPT,2026-11-04T08:42:49.000Z,1,,positive,,"I'd stop trying to clean up the old ones. Pick a date, leave everything before it archived or untouched, and only organize what you start from now. If you ever need something old, search for it, don't sort it. The folders within folders thing is what I wanted too, so I'm the founder of ChatOS, where folders can be nested inside folders and chats sit on a canvas as draggable items. It can't import your existing chats though, so it won't fix the old pile, it's for keeping new ones organized from the start. You can try it free without signing up, and if you're still interested after that, I'd be happy to give you 2 weeks of premium for free to see if it helps with the flow. (Added a image of the screenshot.)  
+
+
+![img](9n18klf56kzh1)",https://www.reddit.com/r/ChatGPT/comments/1wlrt62/how_do_you_organize_all_your_chat/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, library_files_search",True,True,False,False,False,True,False,False
+19s8e4do0cvqb,comment,ChatGPT,2026-11-06T15:18:27.000Z,1,,negative,,i stopped fighting the old ones and just name new chats with the topic first. search then finds stuff way faster than scrolling the sidebar ever did,https://www.reddit.com/r/ChatGPT/comments/1wlrt62/how_do_you_organize_all_your_chat/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, library_files_search",True,False,False,False,False,True,False,False
+pcbpt6t,comment,ChatGPT,2026-09-27T07:35:08.000Z,1,,mixed,,"What finally worked for me was cutting the pile down instead of organizing it. The ""scripts exist but they time you out"" comment is spot on: most of them delete as fast as they can, and ChatGPT locks your chat list after a burst like that.
+
+So I made one that goes slow on purpose (disclosure: it's mine, free and open source). You mark chats to delete, archive or rename, and it makes one change every 8 seconds, waiting as long as ChatGPT asks if it still hits the limit. No folders, and it doesn't move chats into Projects, but renaming the vague ones and archiving the throwaways makes the sidebar usable again.
+
+Demo: [https://nasircissistic.github.io/chatgpt-triage/demo/](https://nasircissistic.github.io/chatgpt-triage/demo/)   
+Source: [https://github.com/NASIRCISSISTIC/chatgpt-triage](https://github.com/NASIRCISSISTIC/chatgpt-triage)",https://www.reddit.com/r/ChatGPT/comments/1wlrt62/how_do_you_organize_all_your_chat/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, extensions_workarounds, memory_clutter_perf",True,True,False,True,True,False,False,False
+oo7ntjh,comment,ChatGPT,2026-05-27T17:35:06.000Z,6,,negative,,"i jsut got hit by this and holly clutter and ocd / high cortisol moment. 
+
+what is this update.... its terrible. ill be defs cancelling sub for if they keep it.",https://www.reddit.com/r/ChatGPT/comments/1t32k36/did_chatgpt_suddenly_move_project_chats_into/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","all_or_nothing_archive_safety, memory_clutter_perf",False,True,False,False,True,False,False,False
+ojtdmwr,comment,ChatGPT,2026-05-04T05:40:43.000Z,5,,mixed,,"Yes, and it’s driving me crazy! I want them organized in the Project folder for a reason! ",https://www.reddit.com/r/ChatGPT/comments/1t32k36/did_chatgpt_suddenly_move_project_chats_into/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+ojtq8ik,comment,ChatGPT,2026-05-04T07:32:05.000Z,3,,negative,,"they are still part of your project folders. They also show up as ""recent"" now. Its weird",https://www.reddit.com/r/ChatGPT/comments/1t32k36/did_chatgpt_suddenly_move_project_chats_into/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+oel4c4h,comment,ChatGPT,2026-04-06T09:54:33.000Z,1,,negative,,"
+op nailed it. projects are folders in name only - no subfolders, no cross-chat context, no selective export. it's like they built the folder icon but forgot the file system.
+
+the subfolder thing is the killer for me. managing 6 clients with multiple workstreams each? projects become a flat mess immediately.
+
+ChatGPT Toolbox gives you actual nested folders (up to 5 layers, which is honestly overkill but i use 3). plus you can add custom gpts to folders alongside regular chats. and the selective bulk export per folder to markdown with yaml frontmatter means i can send a client their entire folder as dataview-ready notes in seconds.
+
+the 73% retrieval cut number op mentioned? tested it. went from ~15 mins of scrolling and guessing to ~4 seconds of searching across a folder. the mutationobservers catch everything live so you don't lose context when openai's sidebar decides to forget.
+
+only downside is the learning curve on variables. but if you're already hitting projects' limits, you're the target user,",https://www.reddit.com/r/ChatGPT/comments/1r9uk8s/i_tried_using_chatgpt_projects_to_organize_400/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, bulk_multiselect_delete, extensions_workarounds",True,True,True,True,False,False,False,False
+19rfqa1hmvxvp,comment,ChatGPT,2026-10-21T13:44:22.000Z,2,,negative,,"Projects are a start, but they barely scratch the surface. I use ChatGPT heavily, and finding or organizing old conversations is a fucking mess.
+
+Tags, proper sorting and filtering, and the ability to export conversations from a specific date range should've been basic features ages ago.
+
+And honestly, I wouldn't be comfortable giving some random Chrome extension access to my entire chat history just to get features OpenAI should've built into the app themselves.",https://www.reddit.com/r/ChatGPT/comments/1xbn8iy/chat_organization_i_wish/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, extensions_workarounds, cross_platform",True,True,False,True,False,False,True,False
+19rfq0jz1nl1f,comment,ChatGPT,2026-10-21T13:38:28.000Z,1,,neutral,,"the extension risk is it reads every chat. export instead: the export is one conversations.json where each chat's timestamp is last-update, not start, so sort by earliest message. index it into local sqlite fts once and you get date sorting, tags and search without handing history to an extension.",https://www.reddit.com/r/ChatGPT/comments/1xbn8iy/chat_organization_i_wish/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, extensions_workarounds, library_files_search",True,True,False,True,False,True,False,False
+19rh5uaj5j329,comment,ChatGPT,2026-10-22T09:00:25.000Z,1,,positive,,"Closest native option is Settings > Data controls > Export data, which gives your whole history as one zip, though there's no date range filter. Projects in the sidebar also help a bit with grouping chats. I built a Chrome extension for this, happy to share the link. It exports one chat at a time to PDF, Markdown or TXT, so not bulk, and it needs a free account.",https://www.reddit.com/r/ChatGPT/comments/1xbn8iy/chat_organization_i_wish/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, bulk_multiselect_delete, extensions_workarounds",True,True,True,True,False,False,False,False
+m4ze8qc,comment,ChatGPT,2025-01-02T08:50:24.000Z,2,,neutral,,"I described to him my problem that I use the mobile application and it does not have the function of adding a new project.
+ChatGPT answer is useless:
+
+To create a new project for the ""Move to project"" feature in the ChatGPT mobile app, follow these steps:
+1. Tap on the three dots in the upper right corner of the chat and select ""Move to project.""
+2. In the dialog that appears, tap on the ""New project"" option (this is usually available if there are no existing projects).
+3. Enter a name for the new project and confirm the action.
+4. The selected chat will be moved to the newly created project.
+
+If the ""New project"" option is not available, try:
+
+Updating the app to the latest version.
+
+Checking for this feature in the app settings.
+
+Once the project is created, you can add other chats to it, consolidate ideas, and organize information.
+
+
+So I asking here! Maybe this feature only for paid members. Or it's available only in browser version of ChatGPT.",https://www.reddit.com/r/ChatGPT/comments/1hrp590/move_to_project_how_to_use/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, bulk_multiselect_delete, cross_platform",True,True,True,False,False,False,True,False
+mpjk2an,comment,ChatGPT,2025-04-28T20:22:07.000Z,1,,mixed,,"I did ask ChatGPT:
+
+You're not missing anything — it's an incomplete feature rollout.
+Here’s the real situation:
+
+
+---
+
+Why you're seeing ""Select Project"" but no ""Create New"" option
+
+OpenAI is still rolling out Projects in phases (spring 2025).
+
+In some accounts, the UI button exists (""Move to Project"")
+
+But the Project system itself (the ability to create a new Project) is not enabled yet.
+
+So when you click ""Move to Project,"" it looks for existing Projects… but you have none, and you can’t create one yet.
+
+
+Result: Blank box.
+Feeling: ""Is it broken? Or am I missing a step?""
+
+(Same issue reported by users on OpenAI forums and Discord, April 2025.)",https://www.reddit.com/r/ChatGPT/comments/1hrp590/move_to_project_how_to_use/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+n6ahhhm,comment,ChatGPT,2025-08-01T03:55:05.000Z,1,,uncertain,,"Maybe OpenAI has read this because my ChatGPT is doing this exact thing. I make a new chat write something, chat disappears and I find it in a random project folder
+
+Is it a feature or is it a bug?",https://www.reddit.com/r/ChatGPT/comments/1m7ndv3/is_there_any_way_to_organize_chats_into_projects/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+o1n32d1,comment,ChatGPT,2026-01-25T16:21:52.000Z,2,,neutral,,"I pin chats for casual stuff. I place project-related topics in a project folder 📂. I also label the threads by date and topic, like “2026-01-30 Casual”.",https://www.reddit.com/r/ChatGPT/comments/1qmm1o0/impossible_to_organize_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+o1nbrwd,comment,ChatGPT,2026-01-25T16:59:28.000Z,2,,uncertain,,I rename and set links to specific chats in the project file itself (whatever I’m working on or my notes). I no longer let my chats get long because they go weird after a bit. I copy/paste into Scrivener (free trial and coupons available) where I can organize and have options for what’s included when I compile and print. I use the search feature and ask the chat itself if it remembers where to find what we talked about.,https://www.reddit.com/r/ChatGPT/comments/1qmm1o0/impossible_to_organize_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, library_files_search",True,False,False,False,False,True,False,False
+o559kaz,comment,ChatGPT,2026-02-13T11:18:40.000Z,1,,positive,,"For me though, the problem wasn’t just naming. It was when one project branched into multiple related threads and I wanted to keep them visible at the same time. Even with good names, everything still lived in a vertical list, and I’d lose the bigger picture.
+
+I ended up building ChatOS. I needed conversations to live more like windows on a desktop instead of stacked chats. Being able to see related threads side by side and branch off specific replies without cluttering the main flow made a big difference for longer projects.",https://www.reddit.com/r/ChatGPT/comments/1qmm1o0/impossible_to_organize_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, all_or_nothing_archive_safety, memory_clutter_perf",True,True,False,False,True,False,False,False
+owq0wbj,comment,ChatGPT,2026-07-10T16:04:16.000Z,1,,mixed,,Gpt has “projects” you can organize chats into to maintain cohesion between chats. It’s not perfect but it does help give sources/cross content and context for longer work. ,https://www.reddit.com/r/ChatGPT/comments/1usrk9o/organizing_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
+owq79b7,comment,ChatGPT,2026-07-10T16:31:27.000Z,1,,positive,,I was going to suggest this as well. I wonder if creating a Miscellaneous project folder would help clear some of the clutter? Would it change any context or assumptions?,https://www.reddit.com/r/ChatGPT/comments/1usrk9o/organizing_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance","folders_projects_org, memory_clutter_perf",True,False,False,False,True,False,False,False
+mdf8k1n,comment,ChatGPT,2025-02-18T13:06:26.000Z,1,,neutral,,"you can move conversation from the project folder and share it, I guess ",https://www.reddit.com/r/ChatGPT/comments/1isadii/do_you_use_projects_to_organize_your_chats/,"https://www.reddit.com/r/ChatGPT/search/?q=""move+to+project""+OR+""multiple+chats""+project+OR+organize+chats&restrict_sr=1&sort=relevance",folders_projects_org,True,False,False,False,False,False,False,False
