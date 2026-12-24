@@ -220,8 +220,8 @@ I kept this table strictly focused on the exact things that matter for **ChatSwe
 | **Multi-select checkboxes in sidebar** | No | Yes *(Web & Android; not on iOS)* | No | No *(one menu at a time in Library)* | No |
 | **Bulk delete selected chats** | No *(1-by-1 or Delete all)* | Yes | No *(1-by-1, or date-range delete in Activity)* | No | No *(1-by-1 or Delete all activity)* |
 | **Bulk archive selected chats** | No *(1-by-1 or Archive all)* | No | No | No | No |
-| **Move multiple chats into a Project / Folder / Space** | No *(1-by-1 only)* | No *(1-by-1 only)* | No | No *(1-by-1 only)* | No |
-| **Create a new Project / Folder from selected chats** | No | No | No | No | No |
+| **Move multiple chats into a Project / Folder / Space** | No *(1-by-1 only)* | Yes *(via `/chats` → Select → Move to project)* | No | No *(1-by-1 only)* | No |
+| **Create a new Project / Folder from selected chats** | No | No *(create Project first, then move)* | No | No | No |
 | **Search or filter, then bulk select results** | No | No | No | No | No |
 | **Basic grouping (Projects / Spaces / Notebooks)** | Yes *(flat Projects)* | Yes *(flat Projects)* | Yes *(Notebooks)* | Yes *(Spaces)* | Limited / account-dependent |
 | **Delete all / full wipe option** | Yes *(Settings → Data controls)* | No separate bulk wipe needed if Select all is used | Yes *(via Apps Activity)* | Individual threads / Spaces | Yes *(via Activity history)* |
@@ -229,29 +229,15 @@ I kept this table strictly focused on the exact things that matter for **ChatSwe
 
 ---
 
-### 2.3 What Actually Happens Right Now (Quick Manual Walkthrough)
-
-Instead of guessing or running full timed user tests yet *(I'll measure real user completion time later with Maze in Phases 6–7)*, I walked through the current flow for a simple everyday task: **deleting 5 old chats you don't need anymore**.
-
-- **ChatGPT:** Hover over a chat → click `•••` → click **Delete** → click **Confirm**. Repeat 5 times (**15 clicks total**, plus extra scrolling/hovering). If you try to do dozens quickly, users on Reddit also report hitting temporary *"Too many requests"* rate limits.
-- **Claude (Web):** Open `Recents` → `⋮` → **Select** → tick 5 chats → click **Delete** → **Confirm** (**~10 clicks total**). The big win is how it scales: deleting 50 chats just means ticking more boxes instead of repeating the menu and confirm popup 50 times.
-- **Google Gemini:** Open the chat's `⋮` menu → **Delete** → **Confirm**, repeated 5 times (**15 clicks**)—unless you leave the chat sidebar and go into Google's Activity page to wipe everything from a date range.
-- **Perplexity:** Go to **Library** → open each thread's `•••` menu → **Delete** (**10–15 clicks** depending on confirmation). Same 1-by-1 friction when old searches pile up.
-- **Microsoft Copilot:** Open the sidebar → click `•••` (or right-click on desktop) → **Delete** → repeat for each chat. If you want to clear more at once, the only native shortcut is going to your Microsoft privacy/activity dashboard and wiping all Copilot activity history at once.
-
-*(Because none of these tools—except Claude for deleting—let you select multiple chats natively, users end up leaving clutter alone or installing third-party browser extensions on desktop.)*
-
----
-
 ### 2.4 Main Gaps I Noticed
 
 Putting all five apps side by side made a few clear patterns stand out:
 
-1. **Almost every AI app still forces an "all-or-nothing" choice:** ChatGPT, Gemini, Perplexity, and Copilot all make users choose between deleting chats one by one or wiping large chunks/everything from account settings. Only Claude gives regular users a native multi-select mode right in the sidebar.
-2. **Nobody has solved bulk *organizing* yet:** Even Claude—the best benchmark here—only uses multi-select for **deleting**. None of the five apps let you pick 5 or 10 related chats and **move them into an existing Project/Space** or **create a new one from that selection**.
+1. **Almost every AI app still forces an "all-or-nothing" choice:** ChatGPT, Gemini, Perplexity, and Copilot all make users choose between deleting chats one by one or wiping large chunks/everything from account settings. Only Claude gives users a native multi-select mode to bulk delete and bulk move chats into an existing Project.
+2. **Creating a Project straight from selected chats is still missing:** Even Claude—the best benchmark here—makes you create the Project first and *then* move chats into it. None of the five apps let you tick 5 related chats and click **"New Project from selection"** in one flow.
 3. **No "search first, then clean up" flow:** None of the native apps let you search a keyword (like `"resume"` or `"test"`) and select all matching chats to delete, archive, or group together.
 4. **Mobile parity is lagging:** Even where multi-select exists (Claude on Web and Android), iOS users are still left out—and third-party Chrome extensions only work on desktop browsers anyway.
-5. **Safety matters once you add bulk actions:** Since permanent deletion can't be undone in most of these apps, users understandably hesitate before wiping lots of chats. Confirmation counts and an Archive-first or Undo safety net are important details to design properly.
+5. **Safety & reversibility matter once you add bulk actions:** Since permanent deletion can't be undone in most of these apps (and even Claude's newer beta *Move to project* isn't reversible), users understandably hesitate before acting on lots of chats at once. Confirmation counts and an Archive-first or Undo safety net are important details to design properly.
 
 ---
 
@@ -259,12 +245,10 @@ Putting all five apps side by side made a few clear patterns stand out:
 
 Looking at my Phase 1 research together with this competitor check makes the direction for **ChatSweep** much clearer:
 
-- **The problem isn't just a small quirk:** In Phase 1, active cleaners in my survey averaged **3.44/5 frustration** (vs. **1.33/5** for passive users), 139 Reddit discussions and 9 OpenAI Developer Community threads asked for better bulk control, and the same gap shows up across Gemini, Perplexity, and Copilot too.
-- **Where ChatSweep can genuinely do better:** Instead of stopping at Claude's *bulk delete only* approach, ChatSweep can bring one simple **Select Mode** to ChatGPT that covers **both cleanup and organizing**:
+- **The problem is real and validated across sources:** In Phase 1, active cleaners in my survey averaged **3.44/5 frustration** (vs. **1.33/5** for passive users), 139 Reddit discussions and 9 OpenAI Developer Community threads asked for better bulk control, and the same multi-select gap shows up across Gemini, Perplexity, and Copilot too.
+- **Where ChatSweep can genuinely do better:** Bring Claude-style multi-select directly to ChatGPT—and take it one step further by combining cleanup, organizing, and safety in one simple **Select Mode**:
   1. **Bulk delete** selected chats (with clear count confirmation + safety guardrail)
   2. **Bulk archive** selected chats
   3. **Move multiple selected chats into an existing Project**
   4. **Create a new Project directly from selected chats**
 - **Next Step:** Take these exact findings into **Phase 3 (Product Definition & PRD)** to turn them into clear user stories, edge cases, and a realistic MVP using MoSCoW prioritization.
-
-[↑ Back to Table of Contents](#table-of-contents)
