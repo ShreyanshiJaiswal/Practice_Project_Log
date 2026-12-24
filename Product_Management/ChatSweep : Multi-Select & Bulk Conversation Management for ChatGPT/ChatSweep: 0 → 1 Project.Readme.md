@@ -114,4 +114,78 @@ The raw Apify export had **138 columns**—most of it technical clutter like ima
   - **8 Boolean (`True`/`False`) Theme Columns:** `theme_folders_projects_org`, `theme_all_or_nothing_archive_safety`, `theme_bulk_multiselect_delete`, `theme_extensions_workarounds`, `theme_memory_clutter_perf`, `theme_library_files_search`, `theme_cross_platform`, `theme_temp_chat_privacy`.
 
 **Why Boolean (`True`/`False`) theme flags?**
-A single Reddit post rarely talks about just one problem—for example, a user might complain about having no bulk delete *and* link a Chrome extension workaround *and* mention losing chats in Projects. Putting only one category label per row would hide those secondary issues, while duplicating the row would inflate the sample size. Using `True`/`False` flags lets each record stay **one row** while allowing accurate counts and percentages for every theme (`n = 139`,
+A single Reddit post rarely talks about just one problem—for example, a user might complain about having no bulk delete *and* link a Chrome extension workaround *and* mention losing chats in Projects. Putting only one category label per row would hide those secondary issues, while duplicating the row would inflate the sample size. Using `True`/`False` flags lets each record stay **one row** while allowing accurate counts and percentages for every theme (`n = 139`, overlapping):
+
+- **Folders / Projects / Organization:** 84 (**60.4%**) — 42 posts, 42 comments
+- **All-or-Nothing / Archive / Safety:** 63 (**45.3%**) — 35 posts, 28 comments
+- **Bulk / Multi-Select Delete Friction:** 59 (**42.4%**) — 30 posts, 29 comments
+- **Extensions & 3rd-Party Workarounds:** 42 (**30.2%**) — 23 posts, 19 comments
+- **Memory / Clutter / Performance:** 30 (**21.6%**) — 21 posts, 9 comments
+- **Cross-Platform (Mobile / App):** 22 (**15.8%**) — 13 posts, 9 comments
+- **Library / Files / Search:** 21 (**15.1%**) — 14 posts, 7 comments
+- **Temporary Chat / Privacy:** 6 (**4.3%**) — 3 posts, 3 comments
+
+#### C. OpenAI Developer Community Threads (`n = 9`)
+Nine verified feature-request threads from `community.openai.com` directly confirm the same gaps—including two threads where **OpenAI_Support** explicitly acknowledged there is no native selective bulk-management workflow:
+
+| Thread Title | Date | Core Ask / Key Signal |
+| :--- | :--- | :--- |
+| [Bulk Select / Delete ChatGPT Conversations](https://community.openai.com/t/bulk-select-delete-chatgpt-conversations/1401949) | Sep 2026 | Multi-select checkboxes, bulk delete/archive, *Select all search results*, date-range filter |
+| [Bulk Conversation Deletion and AI-Assisted Chat History Management](https://community.openai.com/t/bulk-conversation-deletion-and-ai-assisted-chat-history-management/1426654) | Dec 2026 | Selective bulk delete + AI-assisted cleanup with user approval |
+| [Feature Request: Select and Bulk Delete Multiple ChatGPT Conversations](https://community.openai.com/t/feature-request-select-and-bulk-delete-multiple-chatgpt-conversations/1405706) | Oct 2026 | Delete selected while keeping others, confirmation count, mobile + desktop parity |
+| [Select multiple chats - should be possible on the side panel](https://community.openai.com/t/select-multiple-chats-should-be-possible-on-the-side-panel/752935) | May 2024 | Multi-year thread (~3,791 views, 14 replies): CTRL/SHIFT or checkbox multi-select |
+| [Enable Multi-Select for Deleting or Archiving Chats in Sidebar](https://community.openai.com/t/enable-multi-select-for-deleting-or-archiving-chats-in-sidebar/1295825) | Jun 2025 | Checkbox selection mode; **OpenAI_Support** (Mar 2026) confirmed no native bulk select |
+| [Bulk Select Conversations for Delete & Archive](https://community.openai.com/t/bulk-select-conversations-for-delete-archive/1397810) | Sep 2026 | Manual checkboxes, date filters (`Last 7 days`, `Older than 1 year`), search + select |
+| [Bulk search, archive, delete and unarchive for ChatGPT Projects and history](https://community.openai.com/t/bulk-search-archive-delete-and-unarchive-for-chatgpt-projects-and-history/1380233) | May 2026 | Bulk actions across history & Projects; **OpenAI_Support** (May 2026) shared internally |
+| [Feature Request: Folders for Organizing ChatGPT Conversations](https://community.openai.com/t/feature-request-folders-for-organizing-chatgpt-conversations/1404317) | Oct 2026 | Drag-and-drop folders, nested subfolders, hesitation paying $10/mo for 3rd-party tools |
+| [Nested Projects and Folder Organization in ChatGPT](https://community.openai.com/t/nested-projects-and-folder-organization-in-chatgpt/1385708) | Jul 2026 | Nested subfolders, pinning, tags, collapsible folders; staff acknowledged & forwarded |
+
+---
+
+### 1.5 Key Findings & Analysis
+
+Combining all three sources—Survey (`n = 27`), Reddit (`n = 139`), and OpenAI Developer Community (`n = 9`)—reveals four clear patterns:
+
+1. **The pain is real, but concentrated among active cleaners—not passive users:**
+   - Overall survey frustration looks moderate (**mean 2.44/5**, **median 2.0/5**) because **33.3% (9/27)** ignore old chats and average only **1.33/5**.
+   - By contrast, users who actually try to delete old chats one by one (**33.3%, 9/27**) average **3.44/5** frustration (**2.6× higher**), and *"deleting old chats one by one takes too long"* is the **#1 complaint (40.7%, 11/27)**.
+   - Even with passive users included, **48.1% (13/27)** rated frustration **3 or higher**, validating that this is a meaningful segmented opportunity worth solving.
+2. **Organization & bulk deletion are two halves of the same problem:**
+   - On Reddit, **Folders / Projects / Organization (60.4%)** leads **Bulk / Multi-Select Delete (42.4%)**, while in the survey **29.6% (8/27)** struggle to find old chats and **11.1% (3/27)** find moving chats into Projects tedious.
+   - Users don't just want bulk delete—they want **multi-select actions** (delete, archive, or move into a Project) in one pass.
+3. **All-or-nothing options push users toward risky workarounds:**
+   - **45.3%** of Reddit records highlight the missing middle ground between deleting one by one and wiping/archiving everything.
+   - **30.2%** of Reddit records and **11.1% (3/27)** of survey respondents use third-party browser extensions or scripts—creating privacy concerns and *"Too many requests"* rate limits.
+4. **Preventative features alone don't fix sidebar clutter:**
+   - **70.4% (19/27)** of survey respondents either never used **Temporary Chat (59.3%)** or didn't know it existed **(11.1%)**, so clutter will continue building up unless native bulk cleanup exists.
+
+---
+
+### 1.6 User Personas & Existing Journey
+
+Based on the survey segmentation (`n = 27`) and Reddit patterns (`n = 139`), three distinct user types emerged:
+
+| Persona | Who They Are | Current Behavior | Core Pain Point | Frustration (Survey) |
+| :--- | :--- | :--- | :--- | :---: |
+| **1. The Active Cleaner** *(Primary Target)* | Daily working professional or student with 50–150+ chats; wants a tidy workspace | Periodically deletes old one-off chats one by one; occasionally tries browser extensions | Tedious 3-click-per-chat deletion, fear of *"Delete all"*, and *"Too many requests"* rate limits | **3.44 / 5** |
+| **2. The Project Organizer** *(Secondary Target)* | Power user juggling multiple clients, courses, or research topics | Groups key chats into Projects and renames threads manually | Moving chats into Projects one at a time is slow; Project chats still clutter Recents | **2.75 / 5** |
+| **3. The Passive Ignorer** *(Out of Scope)* | Casual or busy user who never cleans up the sidebar | Leaves old chats untouched and relies on starting new threads | Low active irritation, though old chats occasionally get hard to find | **1.33 / 5** |
+
+#### Existing Journey (Active Cleaner Trying to Tidy Up)
+1. **Trigger:** Sidebar feels overloaded with old tests, quick questions, and finished work threads.
+2. **Search for a shortcut:** Looks for checkboxes or a multi-select option—finds none natively.
+3. **Confronts the "all-or-nothing" wall:** Sees only *Delete all chats* / *Archive all chats* in Settings—too risky because important chats would be lost.
+4. **Manual grind:** Opens each chat's `•••` menu → clicks **Delete** → confirms—repeating dozens of times.
+5. **Breakdown / Workaround:** Either gives up mid-way, risks privacy by installing a third-party Chrome extension, or hits ChatGPT's temporary rate limit (*"Too many requests"*).
+
+---
+
+### 1.7 Problem Statement & Opportunity
+
+**Problem Statement:**
+Daily ChatGPT users who want to keep their conversation history organized or clean face a stark all-or-nothing gap: they can delete or archive chats **one by one** (3 clicks each, slow, and prone to rate limits) or wipe **everything at once** (too risky when important threads live in the same list). As a result, active cleaners experience disproportionately high frustration (**3.44/5 vs. 1.33/5** for passive users), and power users turn to third-party browser extensions that introduce privacy and reliability risks.
+
+**Product Opportunity (`ChatSweep`):**
+Introduce a lightweight, native **multi-select & bulk-action mode** directly in the ChatGPT sidebar—allowing users to safely select multiple conversations (individually or via filter/search) and **delete, archive, or move them into an existing or new Project** in one pass, with clear confirmation counts and safe undo/guardrails.
+
+[↑ Back to Table of Contents](#table-of-contents)
