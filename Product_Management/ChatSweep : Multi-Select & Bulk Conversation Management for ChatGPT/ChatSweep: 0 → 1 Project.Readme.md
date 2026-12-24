@@ -56,14 +56,62 @@ Within these groups, I also want to notice the difference between **three organi
 
 *Out of scope for research:* First-time or very occasional ChatGPT users with only a handful of conversations, since they haven't had enough history build up to experience conversation-management friction.
 
-### 1.3 Research Questions (Interviews & Survey)
+### 1.3 Research Questions, Survey & Data Strategy
 
-To keep things simple and easy for people to actually finish, I kept the survey short (under 2 minutes) and 100% click-only. I also avoided asking leading questions like *"Would you use a bulk-delete feature?"* since people usually say yes to free hypothetical features.
+#### Why 3 Data Sources (and Why These Sample Sizes Are Enough for a Solo Project)
+Since I am doing this as a solo learning project without a research budget or company panel, no single small source can prove everything on its own. Combining **three complementary sources** solves that:
+1. **Google Form Survey (`n = 27`)** — *Structured behavioral snapshot.* Captures everyday users (including people who *don't* care about clutter) so I avoid confirmation bias. **27 responses** is enough for directional segmentation in a solo project.
+2. **Reddit Discussions (`n = 139`)** — *Unprompted real-world complaints & workarounds.* Unlike a survey where people might just click an option, Reddit users took the time to post or comment on their own across `r/ChatGPT`, `r/OpenAI`, and `r/ChatGPTPro`.
+3. **OpenAI Developer Community (`n = 9` threads)** — *Direct product feature requests.* Confirms the exact bulk-action gaps directly on OpenAI's official forum, including threads where **OpenAI_Support** acknowledged the feature does not currently exist natively.
 
-Instead, the questions focus on three things:
-- **Context:** Who they are, how often they use ChatGPT, and roughly how many chats they've built up.
-- **Current habits & workarounds:** How they handle old chats, whether they use Temporary Chat to avoid clutter, and how often they clean up.
-- **Actual friction:** What bothers them most right now, how frustrating it feels overall (1–5 scale), and whether they've noticed other AI tools handling this better.
+*(Qualitative 1-on-1 interviews were skipped for this solo phase to keep the timeline lean and rely on real behavioral data and public community evidence.)*
 
-- **Survey Form:** [Fill out / View the Google Form](https://forms.gle/SWAhin9jLSojLzCB7)
-- **Qualitative Interviews:** Planning a few quick, casual 10–15 minute chats alongside the survey to dig into the *why* behind people's habits (since most people skip open-ended text boxes on forms).
+#### Structured Survey
+To keep completion high, I kept the survey short (under 2 minutes) and 100% click-only, avoiding leading questions like *"Would you use a bulk-delete feature?"*. It covers:
+- **Context:** Role, ChatGPT usage frequency, and rough number of conversations in the sidebar.
+- **Current habits & workarounds:** How they handle old chats, Temporary Chat usage, and cleanup frequency.
+- **Actual friction:** Biggest annoyance, overall frustration (1–5 scale), and whether they've noticed other AI tools handling this better.
+
+- **Survey Form:** [Fill out / View the Google Form](PASTE_YOUR_GOOGLE_FORM_LINK_HERE)
+- **Survey Responses Dataset (`n = 27`):** [ChatSweep PM project (Responses) - Form Responses 1.csv](https://github.com/ShreyanshiJaiswal/Practice_Project_Log/blob/main/Product_Management/ChatSweep%20%3A%20Multi-Select%20%26%20Bulk%20Conversation%20Management%20for%20ChatGPT/ChatSweep%20PM%20project%20(Responses)%20-%20Form%20Responses%201.csv)
+
+---
+
+### 1.4 Secondary Research
+
+To validate whether bulk-management friction shows up unprompted outside my personal network, I analyzed public discussions from **Reddit** and the **OpenAI Developer Community**.
+
+#### A. Reddit Data Collection & Cleaning Funnel (`671 → 139`)
+- **Tool used:** Apify **Reddit Scraper Search Fast** (`dataset_reddit-scraper-search-fast_2026-12-23_15-27-32-896.csv`), searching across `r/ChatGPT`, `r/OpenAI`, and `r/ChatGPTPro` for terms around bulk delete, archive, multi-select, folders, and Projects.
+- **Final locked-in dataset:** [ChatSweep_Reddit_Cleaned_Final_139.csv](https://github.com/ShreyanshiJaiswal/Practice_Project_Log/blob/main/Product_Management/ChatSweep%20%3A%20Multi-Select%20%26%20Bulk%20Conversation%20Management%20for%20ChatGPT/ChatSweep_Reddit_Cleaned_Final_139.csv) — **139 unique records** (**66 posts**, **73 comments**; `r/ChatGPT`: 110, `r/OpenAI`: 17, `r/ChatGPTPro`: 12).
+
+| Cleaning Step | Records Remaining | What Was Removed & Why |
+| :--- | :---: | :--- |
+| 1. Raw Apify scrape | **671** | Initial pull across `r/ChatGPT`, `r/OpenAI`, and `r/ChatGPTPro` |
+| 2. Keyword & relevance filter | **223** | Removed spam, deleted/empty rows, and off-topic posts unrelated to chat management |
+| 3. Manual pruning | **210** | Removed 13 false positives (unrelated features, general AI chatter) |
+| 4. Exact deduplication | **199** | Removed 11 exact duplicate IDs / repeated rows |
+| 5. Strict core filter | **150** | Removed 49 tangential rows (e.g., Library image/file storage, unrelated UI complaints) |
+| 6. Ultra-clean final pass | **139** | Removed 3 near-duplicate cross-posts, 5 bare promo plugs, and 3 low-signal 1-line replies |
+
+#### B. What Columns We Kept (138 Raw → 20 Final) and Why
+The raw Apify export had **138 columns**—most of it technical clutter like image preview widths, gallery metadata, HTML code, and Reddit awardings. I dropped those and kept only **20 columns** that actually help answer product questions:
+
+- **Identity & Source (4 columns):**
+  - `id` — Unique Reddit ID (used to remove duplicates).
+  - `kind` — Whether the record is a `post` or a `comment`.
+  - `subreddit` — Which community it came from (`r/ChatGPT`, `r/OpenAI`, `r/ChatGPTPro`).
+  - `best_url` — Direct link back to the original discussion for spot-checking.
+- **Timing & Signal (3 columns):**
+  - `created_utc` — When it was posted (helps confirm this is an ongoing problem).
+  - `score` & `num_comments` — Upvotes and reply count (helps gauge how strongly others agreed).
+- **Content & Context (4 columns):**
+  - `title` & `body` — The actual text of the complaint, question, or workaround.
+  - `query` — Which search keyword pulled it in (for auditability).
+  - `sentiment_label` — Auto-tagged tone (`positive`, `neutral`, `mixed`, `negative`, `uncertain`) from the scraper; used to sanity-check borderline rows.
+- **Theme Tagging (1 summary + 8 boolean flags):**
+  - `matched_themes` — A readable list of every theme mentioned in that row.
+  - **8 Boolean (`True`/`False`) Theme Columns:** `theme_folders_projects_org`, `theme_all_or_nothing_archive_safety`, `theme_bulk_multiselect_delete`, `theme_extensions_workarounds`, `theme_memory_clutter_perf`, `theme_library_files_search`, `theme_cross_platform`, `theme_temp_chat_privacy`.
+
+**Why Boolean (`True`/`False`) theme flags?**
+A single Reddit post rarely talks about just one problem—for example, a user might complain about having no bulk delete *and* link a Chrome extension workaround *and* mention losing chats in Projects. Putting only one category label per row would hide those secondary issues, while duplicating the row would inflate the sample size. Using `True`/`False` flags lets each record stay **one row** while allowing accurate counts and percentages for every theme (`n = 139`,
