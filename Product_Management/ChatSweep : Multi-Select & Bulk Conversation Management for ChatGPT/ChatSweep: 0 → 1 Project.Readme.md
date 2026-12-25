@@ -275,13 +275,13 @@ A side-by-side look at only the capabilities that directly matter for **ChatSwee
 
 ### 2.6 Identify Usability Gaps
 
-Putting all five apps side by side highlights four clear gaps:
+Putting all five apps side by side highlights five clear gaps:
 
-1. **All-or-nothing is still the norm:** ChatGPT, Gemini, Perplexity, and Copilot all force users to pick between tedious one-by-one cleanup or wiping large chunks/everything from account settings. Only Claude gives users a native multi-select workflow for deleting and moving chats into Projects.
-2. **Bulk archiving doesn't exist anywhere:** None of the five apps let you select multiple chats and archive them in one pass—so users who want to declutter without permanently deleting have no fast option.
-3. **No "search first, then act on matches" workflow:** None of the native apps let you type a keyword (like `"resume"` or `"test"`) and select all matching chats to delete, archive, or group together.
-4. **Mobile gaps and risky workarounds:** Even Claude leaves out iOS users for multi-select, and third-party browser extensions for ChatGPT only work on desktop browsers while asking for broad access to users' chats.
-5. **Lack of safety nets after bulk actions:** Permanent deletion without an Undo toast or Trash folder makes people nervous about wiping dozens of chats at once.
+1. **ChatGPT, Gemini, and Copilot still force an "all-or-nothing" choice:** While **Claude** and **Perplexity** both prove native multi-select works well for everyday cleanup and manually organizing chats into Projects/Spaces, ChatGPT still makes users choose between tedious one-by-one actions or wiping/archiving everything at once.
+2. **Bulk archiving is still missing across almost every competitor:** Out of the five apps checked, **Perplexity** is the only one that lets you multi-select and archive—ChatGPT, Claude, Gemini, and Copilot all lack bulk archive.
+3. **No "search first, then act on matches" workflow:** None of the five native apps let you type a keyword (like `"resume"` or `"test"`) and select all matching chats in one pass to delete, archive, or manually move them together.
+4. **Mobile parity gaps and risky workarounds:** Even where native multi-select exists (such as Claude on Web and Android), iOS users are still left out—and third-party browser extensions for ChatGPT only work on desktop browsers while asking for broad access to users' chats.
+5. **No Undo / Trash safety net after bulk actions:** Permanent deletion without an Undo toast or Trash folder makes people nervous about wiping dozens of chats at once (and Google Gemini only offers auto-delete rules, not recovery after deletion).
 
 ---
 
@@ -289,11 +289,11 @@ Putting all five apps side by side highlights four clear gaps:
 
 Connecting Phase 1 research with Phase 2 benchmarking gives **ChatSweep** a clear, realistic direction:
 
-- **The problem is validated:** In Phase 1, active cleaners in my survey averaged **3.44/5 frustration** (vs. **1.33/5** for passive users), 139 Reddit posts/comments and 9 OpenAI Developer Community threads asked for better bulk control, and the same gap shows up across Gemini, Perplexity, and Copilot too.
-- **What ChatSweep should solve:** Bring Claude's proven multi-select workflow directly to ChatGPT—while closing the gaps that even Claude misses—inside one simple **Select Mode**:
+- **The problem is validated:** In Phase 1, active cleaners in my survey averaged **3.44/5 frustration** (vs. **1.33/5** for passive users), 139 Reddit posts/comments and 9 OpenAI Developer Community threads asked for better bulk control, and direct competitors like **Claude** and **Perplexity** have already shipped native multi-select workflows.
+- **What ChatSweep should solve:** Bring the proven multi-select workflow seen in **Claude** and **Perplexity** directly to **ChatGPT**—inside one simple **Select Mode** with built-in safety guardrails:
   1. **Bulk delete** selected chats (with a clear confirmation count and Undo/safety guardrail)
-  2. **Bulk archive** selected chats
-  3. **Move multiple selected chats into an existing Project**
+  2. **Bulk archive** selected chats *(matching Perplexity's advantage over Claude)*
+  3. **Move multiple selected chats into an existing Project** *(manually, in one pass)*
   4. **Create a new Project directly from selected chats**
 - **Next step:** Carry these findings into **Phase 3 (Product Definition and PRD)** to turn them into user stories, functional requirements, edge cases, and a realistic MVP using MoSCoW prioritization.
 
