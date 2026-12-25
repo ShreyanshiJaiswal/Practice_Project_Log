@@ -295,7 +295,5 @@ Connecting Phase 1 research with Phase 2 benchmarking gives **ChatSweep** a clea
   2. **Bulk archive** selected chats *(matching Perplexity's advantage over Claude)*
   3. **Move multiple selected chats into an existing Project** *(manually, in one pass)*
   4. **Create a new Project directly from selected chats**
-- **Next step:** Carry these findings into **Phase 3 (Product Definition and PRD)** to turn them into user stories, functional requirements, edge cases, and a realistic MVP using MoSCoW prioritization.
 
-[↑ Back to Table of Contents](#table-of-contents)
 
