@@ -374,7 +374,7 @@ Regular ChatGPT users accumulate dozens or hundreds of conversations quickly, ye
 
 ### 3.6 Define Non-Functional Requirements
 
-- **Performance:** Toggling Select Mode and ticking checkboxes must feel instant (under ~100 ms UI response). Bulk requests should be batched or throttled cleanly on the backend so deleting 20–50 chats doesn't trigger *"Too many requests"* rate-limit errors.
+- **Performance & Selection Limits:** Toggling Select Mode and ticking checkboxes must feel instant (under ~100 ms UI response). For the MVP, users can select **up to 50 chats per bulk action** (**Select all visible** applies only to currently loaded items up to the 50-chat cap), with requests batched or throttled cleanly on the backend to avoid triggering *"Too many requests"* rate-limit errors. If a user tries to select a 51st chat, show a brief inline message (e.g., *"You can select up to 50 chats at a time—complete this action to select more"*).
 - **Usability & Discoverability:** Checkboxes and the bulk-action toolbar stay hidden by default to avoid cluttering the normal ChatGPT sidebar. When active, primary actions (**Delete**, **Archive**, **Move to Project**) should be clearly labeled with recognizable icons and distinct visual hierarchy (destructive **Delete** styled separately from **Archive** and **Move**).
 - **Data Safety & Reliability:** No destructive bulk action executes without an explicit confirmation step showing the exact item count. Partial failures must leave unaffected chats untouched and never silently lose user data.
 - **Accessibility:** Full keyboard navigation (`Tab`, `Space` to toggle, `Esc` to exit), visible focus states, screen-reader labels for checkboxes and selected counts, and sufficient color contrast.
