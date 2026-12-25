@@ -374,7 +374,7 @@ Regular ChatGPT users accumulate dozens or hundreds of conversations quickly, ye
 
 ### 3.6 Define Non-Functional Requirements
 
-- **Performance & Selection Limits:** Toggling Select Mode and ticking checkboxes must feel instant (under ~100 ms UI response). For the MVP, users can select **up to 50 chats per bulk action** (**Select all visible** applies only to currently loaded items up to the 50-chat cap), with requests batched or throttled cleanly on the backend to avoid triggering *"Too many requests"* rate-limit errors. If a user tries to select a 51st chat, show a brief inline message (e.g., *"You can select up to 50 chats at a time—complete this action to select more"*).
+- **Performance & Scalability:** Toggling Select Mode and ticking checkboxes must feel instant (under ~100 ms UI response). There is **no hard user-facing cap** on how many loaded chats a user can select (**Select all visible** selects all currently loaded conversations). For large selections, the system processes requests in throttled background batches so actions complete reliably without triggering *"Too many requests"* rate-limit errors.
 - **Usability & Discoverability:** Checkboxes and the bulk-action toolbar stay hidden by default to avoid cluttering the normal ChatGPT sidebar. When active, primary actions (**Delete**, **Archive**, **Move to Project**) should be clearly labeled with recognizable icons and distinct visual hierarchy (destructive **Delete** styled separately from **Archive** and **Move**).
 - **Data Safety & Reliability:** No destructive bulk action executes without an explicit confirmation step showing the exact item count. Partial failures must leave unaffected chats untouched and never silently lose user data.
 - **Accessibility:** Full keyboard navigation (`Tab`, `Space` to toggle, `Esc` to exit), visible focus states, screen-reader labels for checkboxes and selected counts, and sufficient color contrast.
@@ -387,12 +387,12 @@ Regular ChatGPT users accumulate dozens or hundreds of conversations quickly, ye
 Each functional requirement is considered met when the following conditions pass:
 
 - **FR-1 (Select Mode):** Clicking **Select** displays checkboxes next to listed conversations and opens the bulk-action toolbar; clicking **Cancel** or pressing `Esc` hides checkboxes and clears any selections.
-- **FR-2 (Selection Controls):** Clicking a checkbox updates the selected count immediately; the action buttons (**Delete**, **Archive**, **Move to Project**) remain disabled when `0` chats are selected; **Clear selection** resets the count to `0` without exiting Select Mode.
+- **FR-2 (Selection Controls):** Clicking a checkbox updates the selected count immediately with no arbitrary user-facing cap on loaded conversations; **Select all visible** selects all currently loaded items; action buttons (**Delete**, **Archive**, **Move to Project**) remain disabled when `0` chats are selected; **Clear selection** resets the count to `0` without exiting Select Mode.
 - **FR-3 (Bulk Delete):** Clicking **Delete** opens a confirmation modal displaying the exact number of selected chats; confirming removes only those selected chats from the sidebar; canceling closes the modal and preserves the current selection.
 - **FR-4 (Bulk Archive):** Clicking **Archive** moves all selected chats out of the main sidebar into **Archived Chats** without prompting for destructive deletion, and displays a confirmation toast with an **Undo** option.
 - **FR-5 (Move to Existing Project):** Selecting an existing Project and clicking **Move** reassigns all selected chats to that Project in one pass, updates the sidebar/Project view, and displays a confirmation message (e.g., *"3 chats moved to [Project Name]"*).
 - **FR-6 (Create New Project):** Entering a valid new Project name inside the Move dialog creates the Project, moves all selected chats into it, and prevents blank or duplicate-empty submissions with inline validation.
-- **FR-7 (Error & Partial Failure):** If some selected chats fail to update (e.g., network drop or server error), the UI keeps successful updates, displays the exact count that succeeded vs. failed (e.g., *"3 deleted, 2 failed"*), and provides a **Retry failed** action.
+- **FR-7 (Error & Partial Failure):** Large selections process reliably without rate-limit errors. If some selected chats fail to update (e.g., network drop or server error), the UI keeps successful updates, displays the exact count that succeeded vs. failed (e.g., *"3 deleted, 2 failed"*), and provides a **Retry failed** action.
 - **FR-8 (State Reset):** On full success, the UI clears the selection, exits Select Mode, and reflects the updated conversation list immediately without requiring a manual page refresh.
 
 ---
@@ -401,13 +401,13 @@ Each functional requirement is considered met when the following conditions pass
 
 **Assumptions**
 - Users already understand checkbox-based multi-select from email apps, file managers, Claude, and Perplexity.
-- ChatGPT's backend supports (or can expose) batch endpoints for deleting, archiving, and reassigning conversations to Projects without hitting single-request rate limits.
+- ChatGPT's backend supports (or can expose) queued/batched endpoints for deleting, archiving, and reassigning conversations to Projects without hitting single-request rate limits.
 - Moving conversations into a Project via bulk action follows the same permissions and rules as moving a single conversation today.
 
 **Constraints & Risks**
 - **Portfolio / Prototype Scope:** This is an independent 0-to-1 PM project, not an actual OpenAI production build. Later usability testing uses a **Figma prototype** (evaluating interaction flow, not live backend speed).
-- **Rate Limits:** Current manual rapid deletion on ChatGPT can trigger *"Too many requests"* errors; a real rollout would need queued/batched API handling.
-- **Accidental Mass Deletion:** Lowering the effort to delete many chats also raises the risk of accidental deletion—addressed through explicit count confirmations and nudging users toward **Archive** where appropriate.
+- **Rate Limits on Large Selections:** Current manual rapid deletion on ChatGPT can trigger *"Too many requests"* errors; supporting uncapped user selections in a real rollout depends on throttled background batching so users aren't blocked mid-cleanup.
+- **Accidental Mass Deletion:** Removing selection caps and lowering the effort to delete many chats raises the risk of accidental deletion—addressed through explicit count confirmations and nudging users toward **Archive** where appropriate.
 - **No Native Trash Folder:** Because ChatGPT currently permanently deletes chats with no Trash bin, true post-delete recovery would depend on backend soft-delete support.
 
 ---
