@@ -296,4 +296,61 @@ Connecting Phase 1 research with Phase 2 benchmarking gives **ChatSweep** a clea
   3. **Move multiple selected chats into an existing Project** *(manually, in one pass)*
   4. **Create a new Project directly from selected chats**
 
+## Phase 3: Product Definition and PRD
 
+**Goal:** Turn the research from Phase 1 and competitor findings from Phase 2 into a clear, realistic Product Requirements Document (PRD) and a focused MVP for **ChatSweep**.
+
+---
+
+### 3.1 Finalize the Problem Statement
+
+Regular ChatGPT users accumulate dozens or hundreds of conversations quickly, yet the platform only offers two extremes for managing them: **handling chats one by one** or **wiping/archiving everything at once** from Settings.
+
+- **Who it affects:** People who actively use ChatGPT for ongoing study, coding, writing, or work—and want to keep their sidebar clean and organized.
+- **Why it matters:** In my Phase 1 research, active cleaners reported an average frustration score of **3.44/5** (compared to **1.33/5** for passive users). Across **139 Reddit posts/comments** and **9 OpenAI Developer Community threads**, users repeatedly asked for native bulk control—and **30.2%** of the Reddit dataset mentioned turning to third-party Chrome extensions or scripts to work around the gap.
+- **Market context:** Direct competitors (**Claude** and **Perplexity**) already ship native multi-select workflows for bulk deletion and manually moving chats into Projects/Spaces (with Perplexity also offering selective bulk archive). ChatGPT remains behind on everyday sidebar hygiene.
+
+**Problem Statement:**
+> Active ChatGPT users have no native way to select multiple specific conversations and delete, archive, or manually organize them into Projects in one pass—forcing tedious one-by-one cleanup, all-or-nothing wipes, or reliance on risky third-party extensions.
+
+---
+
+### 3.2 Define Target Users
+
+| Segment | Description | Core Need |
+| :--- | :--- | :--- |
+| **Primary: Active Cleaners & Power Users** | Frequent, heavy ChatGPT users who regularly declutter their sidebar and keep important threads easy to find (high frustration: **3.44/5** in survey). | Fast, safe multi-select to delete junk, archive old work, and clean up without repeating menus. |
+| **Secondary: Project Organizers** | Users juggling ongoing topics who manually organize chats by renaming them or grouping them into Projects (**2.75/5** frustration in survey). | Selecting several related threads at once to move them into an existing Project or create a new Project directly from that selection. |
+| **Secondary: Temporary-Chat / Low-Clutter Users** | Users who already rely on Temporary Chats to avoid cluttering their sidebar but still accumulate occasional regular threads worth cleaning up or saving. | Lightweight, zero-friction bulk cleanup whenever regular chats pile up. |
+
+*(Passive Ignorers who rarely delete or organize history—**1.33/5** frustration in the survey—are out of scope, though the feature stays out of their way unless they enter Select Mode.)*
+
+---
+
+### 3.3 Define Product Goals
+
+1. **Reduce repetitive effort:** Cut the clicks and hovering required to clean up or organize multiple conversations compared to the current one-by-one workflow.
+2. **Prevent "all-or-nothing" anxiety:** Give users selective control (delete, archive, or move *only* the chats they pick) paired with clear confirmation prompts and safety guardrails.
+3. **Match and exceed competitor parity:** Bring Claude- and Perplexity-style multi-select directly to ChatGPT, including selective **bulk archive** (which even Claude currently lacks).
+4. **Stay lightweight and non-intrusive:** Keep the existing sidebar uncluttered—checkboxes and the bulk-action toolbar should only appear when a user explicitly enters **Select Mode**.
+
+---
+
+### 3.4 Define User Stories
+
+**Core Multi-Select**
+- *US-1:* As an active cleaner or power user, I want to enter a **Select Mode** in my chat list so that I can pick multiple conversations at once without opening each menu individually.
+- *US-2:* As a user selecting chats, I want to clearly see how many conversations are selected and easily deselect individual items or clear the entire selection so that I don't accidentally act on the wrong chats.
+
+**Bulk Delete**
+- *US-3:* As an active cleaner, I want to delete multiple selected conversations in one action with a clear confirmation prompt showing the exact count so that I can remove clutter quickly and safely.
+
+**Bulk Archive**
+- *US-4:* As a user who doesn't want to lose past chats permanently, I want to archive multiple selected conversations together so that I can declutter my sidebar without deleting anything.
+
+**Manual Project Organization**
+- *US-5:* As a project organizer, I want to move multiple selected conversations into an **existing Project** in one pass so that I don't have to move them one by one.
+- *US-6:* As a project organizer starting a new topic, I want to create a **new Project** directly from my selected conversations so that I can manually group related threads immediately without creating an empty Project first.
+
+**Feedback & Error Handling**
+- *US-7:* As a user performing a bulk action, I want clear success, Undo (where supported), and partial-failure feedback so that I know exactly which chats were updated and whether anything needs to be retried.
