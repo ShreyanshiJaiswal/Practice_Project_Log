@@ -261,15 +261,15 @@ A side-by-side look at only the capabilities that directly matter for **ChatSwee
 
 | Feature | ChatGPT | Claude | Google Gemini | Perplexity | Microsoft Copilot |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Multi-select checkboxes in sidebar / list** | No | Yes *(Web & Android; not on iOS)* | No | No *(menu per thread)* | No |
-| **Bulk delete selected chats** | No *(1-by-1 or Delete all)* | Yes | No *(1-by-1, or date-range in History)* | No native hand-picked select | No *(1-by-1 or Delete all activity)* |
-| **Bulk archive selected chats** | No *(1-by-1 or Archive all)* | No | No | No | No |
-| **Move multiple chats into an existing Project / Space** | No *(1-by-1 only)* | Yes *(via `claude.ai/recents` → Select → Move to project)* | No | No *(1-by-1 only)* | No |
-| **Create a new Project / Space from selected chats** | No | Yes *(type a new name in the Move dialog)* | No | No | No |
+| **Multi-select checkboxes in sidebar / list** | No | Yes *(Web & Android; not on iOS)* | No | Yes *(Web Library / History)* | No |
+| **Bulk delete selected chats** | No *(1-by-1 or Delete all)* | Yes | No *(1-by-1, or date-range in History)* | Yes | No *(1-by-1 or Delete all activity)* |
+| **Bulk archive selected chats** | No *(1-by-1 or Archive all)* | No | No | Yes | No |
+| **Move multiple chats into an existing Project / Space (manual)** | No *(1-by-1 only)* | Yes *(via `claude.ai/recents` → Select → Move to project)* | No | Yes | No |
+| **Create a new Project / Space from selected chats** | No | Yes *(type a new name in the Move dialog)* | No | Yes | No |
 | **Search or filter, then bulk select results** | No | No | No | No | No |
-| **Grouping feature (Projects / Spaces / Folders)** | Yes *(flat Projects)* | Yes *(flat Projects)* | Yes *(Notebooks)* | Yes *(Spaces)* | Limited / account-dependent |
-| **Delete all / full wipe option** | Yes *(Settings → Data controls)* | No separate wipe needed if Select all is used | Yes *(via Gemini History)* | Individual threads / Spaces | Yes *(Delete all activity history)* |
-| **Safety net (Undo / Trash after bulk delete)** | No | No *(confirmation prompt only)* | Auto-delete rules in History | No | No |
+| **Manual grouping feature (Projects / Spaces / Notebooks)** | Yes *(flat Projects)* | Yes *(flat Projects)* | Yes *(Notebooks)* | Yes *(Spaces / Projects)* | Limited / account-dependent |
+| **Delete all / full wipe option** | Yes *(Settings → Data controls)* | No *(use Select all instead)* | Yes *(via Gemini History)* | Yes *(Delete all sessions)* | Yes *(Delete all activity history)* |
+| **Safety net (Undo / Trash after bulk delete)** | No | No *(confirmation prompt only)* | No *(auto-delete rules only)* | No | No |
 
 ---
 
