@@ -354,3 +354,86 @@ Regular ChatGPT users accumulate dozens or hundreds of conversations quickly, ye
 
 **Feedback & Error Handling**
 - *US-7:* As a user performing a bulk action, I want clear success, Undo (where supported), and partial-failure feedback so that I know exactly which chats were updated and whether anything needs to be retried.
+
+---
+
+### 3.5 Define Functional Requirements
+
+| ID | Requirement | Description |
+| :--- | :--- | :--- |
+| **FR-1** | **Enter / Exit Select Mode** | Users can toggle **Select Mode** from the chat sidebar header (or conversation menu) to display checkboxes next to conversations, and exit cleanly at any time via **Cancel** or `Esc`. |
+| **FR-2** | **Multi-Select & Deselect** | Users can tick/untick individual conversations, use **Select all visible** / **Clear selection**, and see a live count of selected items (e.g., *"5 selected"*) in a contextual bulk-action toolbar. |
+| **FR-3** | **Bulk Delete** | Users can delete all selected conversations in one action after confirming a modal that displays the exact count of chats to be removed. |
+| **FR-4** | **Bulk Archive** | Users can archive all selected conversations in one action, moving them out of the main sidebar into **Archived Chats** without permanently deleting them. |
+| **FR-5** | **Move to Existing Project** | Users can open a **Move to Project** picker from the bulk-action toolbar, choose an existing Project, and manually move all selected conversations into it in one pass. |
+| **FR-6** | **Create New Project from Selection** | Inside the **Move to Project** dialog, users can type a new Project name to create it and immediately move all selected conversations into it. |
+| **FR-7** | **Action Feedback & Error Handling** | After any bulk action, show a clear status message (e.g., *"5 chats archived"*), offer a temporary **Undo** toast for bulk archive (and soft-deleted chats if supported), and clearly report partial failures with a **Retry failed** option. |
+| **FR-8** | **State Reset After Action** | Once a bulk action completes successfully, automatically clear the selection, exit **Select Mode**, and update the sidebar count immediately. |
+
+---
+
+### 3.6 Define Non-Functional Requirements
+
+- **Performance:** Toggling Select Mode and ticking checkboxes must feel instant (under ~100 ms UI response). Bulk requests should be batched or throttled cleanly on the backend so deleting 20–50 chats doesn't trigger *"Too many requests"* rate-limit errors.
+- **Usability & Discoverability:** Checkboxes and the bulk-action toolbar stay hidden by default to avoid cluttering the normal ChatGPT sidebar. When active, primary actions (**Delete**, **Archive**, **Move to Project**) should be clearly labeled with recognizable icons and distinct visual hierarchy (destructive **Delete** styled separately from **Archive** and **Move**).
+- **Data Safety & Reliability:** No destructive bulk action executes without an explicit confirmation step showing the exact item count. Partial failures must leave unaffected chats untouched and never silently lose user data.
+- **Accessibility:** Full keyboard navigation (`Tab`, `Space` to toggle, `Esc` to exit), visible focus states, screen-reader labels for checkboxes and selected counts, and sufficient color contrast.
+- **Cross-Device Consistency (Target):** Designed web-first for the ChatSweep MVP, using interaction patterns that can translate cleanly to desktop and mobile (e.g., long-press to select on touch devices).
+
+---
+
+### 3.7 Define Acceptance Criteria
+
+Each functional requirement is considered met when the following conditions pass:
+
+- **FR-1 (Select Mode):** Clicking **Select** displays checkboxes next to listed conversations and opens the bulk-action toolbar; clicking **Cancel** or pressing `Esc` hides checkboxes and clears any selections.
+- **FR-2 (Selection Controls):** Clicking a checkbox updates the selected count immediately; the action buttons (**Delete**, **Archive**, **Move to Project**) remain disabled when `0` chats are selected; **Clear selection** resets the count to `0` without exiting Select Mode.
+- **FR-3 (Bulk Delete):** Clicking **Delete** opens a confirmation modal displaying the exact number of selected chats; confirming removes only those selected chats from the sidebar; canceling closes the modal and preserves the current selection.
+- **FR-4 (Bulk Archive):** Clicking **Archive** moves all selected chats out of the main sidebar into **Archived Chats** without prompting for destructive deletion, and displays a confirmation toast with an **Undo** option.
+- **FR-5 (Move to Existing Project):** Selecting an existing Project and clicking **Move** reassigns all selected chats to that Project in one pass, updates the sidebar/Project view, and displays a confirmation message (e.g., *"3 chats moved to [Project Name]"*).
+- **FR-6 (Create New Project):** Entering a valid new Project name inside the Move dialog creates the Project, moves all selected chats into it, and prevents blank or duplicate-empty submissions with inline validation.
+- **FR-7 (Error & Partial Failure):** If some selected chats fail to update (e.g., network drop or server error), the UI keeps successful updates, displays the exact count that succeeded vs. failed (e.g., *"3 deleted, 2 failed"*), and provides a **Retry failed** action.
+- **FR-8 (State Reset):** On full success, the UI clears the selection, exits Select Mode, and reflects the updated conversation list immediately without requiring a manual page refresh.
+
+---
+
+### 3.8 Identify Assumptions and Constraints
+
+**Assumptions**
+- Users already understand checkbox-based multi-select from email apps, file managers, Claude, and Perplexity.
+- ChatGPT's backend supports (or can expose) batch endpoints for deleting, archiving, and reassigning conversations to Projects without hitting single-request rate limits.
+- Moving conversations into a Project via bulk action follows the same permissions and rules as moving a single conversation today.
+
+**Constraints & Risks**
+- **Portfolio / Prototype Scope:** This is an independent 0-to-1 PM project, not an actual OpenAI production build. Later usability testing uses a **Figma prototype** (evaluating interaction flow, not live backend speed).
+- **Rate Limits:** Current manual rapid deletion on ChatGPT can trigger *"Too many requests"* errors; a real rollout would need queued/batched API handling.
+- **Accidental Mass Deletion:** Lowering the effort to delete many chats also raises the risk of accidental deletion—addressed through explicit count confirmations and nudging users toward **Archive** where appropriate.
+- **No Native Trash Folder:** Because ChatGPT currently permanently deletes chats with no Trash bin, true post-delete recovery would depend on backend soft-delete support.
+
+---
+
+### 3.9 Define Out-of-Scope Items (MVP)
+
+To keep the first version focused and realistic, the following are intentionally **out of scope** for the ChatSweep MVP:
+
+- **Search-filter then bulk select matching results** (planned as a fast-follow / Could Have).
+- **Auto-grouping or AI-suggested Project categorization** (organization stays manual and user-controlled).
+- **Nested folders / sub-Projects** beyond ChatGPT's current flat Projects structure.
+- **Bulk unarchive** or managing already-archived chats in bulk.
+- **Cross-device / mobile app rollout** (iOS and Android parity noted for post-MVP; MVP focuses on **Web**).
+- **Scheduled auto-delete / auto-archive rules** (e.g., deleting chats older than 30 days).
+
+---
+
+### 3.10 Define Success Metrics
+
+If **ChatSweep** were shipped natively, success would be tracked across adoption, efficiency, safety, and retention:
+
+| Category | Metric | What It Tells Us |
+| :--- | :--- | :--- |
+| **Adoption** | % of active users who enter **Select Mode** at least once per month | Whether users discover and choose to use multi-select. |
+| **Task Completion** | **Bulk Action Completion Rate** (`completed / started`) | Whether users finish deleting, archiving, or moving after entering Select Mode (vs. abandoning). |
+| **Efficiency** | Median **time & clicks** to delete 5 chats or move 3 chats *(tested via comparative usability study in Phases 6–7)* | Whether bulk actions meaningfully cut repetitive effort compared to one-by-one. |
+| **Organization Impact** | Number of **Project moves** and **new Projects created** via bulk select | Whether lower friction drives more users to actually organize history into Projects. |
+| **Safety & Reliability** | **Undo / cancel rate** and **bulk action failure / partial-failure rate** | Whether users make frequent accidental selections or run into backend/rate-limit errors. |
+| **Sentiment / Guardrail** | Reduction in sidebar-cleanup complaints & reliance on 3rd-party extensions | Whether native parity closes the unmet demand and security risk flagged in Phase 1. |
