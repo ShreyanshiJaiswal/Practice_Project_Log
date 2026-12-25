@@ -437,3 +437,70 @@ If **ChatSweep** were shipped natively, success would be tracked across adoption
 | **Organization Impact** | Number of **Project moves** and **new Projects created** via bulk select | Whether lower friction drives more users to actually organize history into Projects. |
 | **Safety & Reliability** | **Undo / cancel rate** and **bulk action failure / partial-failure rate** | Whether users make frequent accidental selections or run into backend/rate-limit errors. |
 | **Sentiment / Guardrail** | Reduction in sidebar-cleanup complaints & reliance on 3rd-party extensions | Whether native parity closes the unmet demand and security risk flagged in Phase 1. |
+
+---
+
+### 3.11 Prioritize Requirements (MoSCoW)
+
+Prioritizing every functional requirement and adjacent idea keeps the first version focused on solving the validated core pain without feature bloat:
+
+| Priority | Requirement / Capability | Reason |
+| :--- | :--- | :--- |
+| **Must Have** | **FR-1:** Enter / Exit **Select Mode** (`Select`, `Cancel`, `Esc`) | Foundation for every bulk action without cluttering the default sidebar. |
+| **Must Have** | **FR-2:** Multi-select, deselect, **Select all visible**, **Clear selection**, and live selected count *(no hard user-facing cap on loaded chats)* | Directly replaces repetitive one-by-one menu actions. |
+| **Must Have** | **FR-3:** **Bulk Delete** with explicit count confirmation modal | Top pain point among active cleaners (**40.7%** in survey) and prevents accidental wipes. |
+| **Must Have** | **FR-4:** **Bulk Archive** (selective) | Closes a gap even Claude misses (only Perplexity currently offers selective bulk archive) and gives cautious users a safe alternative to deleting. |
+| **Must Have** | **FR-5:** **Move multiple chats into an existing Project** (manual) | Directly serves Project Organizers and speeds up organizing related threads. |
+| **Must Have** | **FR-6:** **Create a new Project from selected chats** | Removes the extra step of creating an empty Project first (matches Claude & Perplexity parity). |
+| **Must Have** | **FR-8:** Automatic state reset after full success | Keeps the UI clean and immediately reflects updated lists without refreshing. |
+| **Should Have** | **FR-7:** Clear status toast, **Undo** toast (for archive / soft-delete where supported), and partial-failure reporting with **Retry failed** | Critical for user trust and handling real-world backend/network failures cleanly. |
+| **Should Have** | Throttled background batching for large selections | Prevents *"Too many requests"* rate-limit errors without imposing an arbitrary UI cap. |
+| **Could Have** | **Search / filter, then bulk select matching results** | High-value differentiator (none of the 5 competitors offer it natively yet), ideal for a fast-follow release. |
+| **Could Have** | Keyboard range-selection (`Shift + Click`) | Nice efficiency boost for power users cleaning large histories. |
+| **Could Have** | **Bulk unarchive** / managing archived chats in bulk | Helpful for users who already archived chats and want to restore or clear them later. |
+| **Won't Have *(this release)*** | Auto-grouping / AI-suggested Project categorization | Organization stays manual and user-controlled for MVP. |
+| **Won't Have *(this release)*** | Nested folders / sub-Projects | Beyond ChatGPT's current flat Projects architecture. |
+| **Won't Have *(this release)*** | Scheduled auto-delete / auto-archive rules | Adds settings complexity outside the core Select Mode workflow. |
+| **Won't Have *(this release)*** | Mobile apps (iOS / Android) rollout | MVP focuses on **Web** first to keep design and usability testing focused. |
+
+---
+
+### 3.12 Finalize the MVP
+
+The **ChatSweep v1 MVP (Web)** ships all **Must Have** and **Should Have** items above inside one cohesive **Select Mode**:
+
+- **Scope:** Desktop **Web** chat sidebar.
+- **Core Capabilities:**
+  1. Toggle **Select Mode** on/off cleanly without altering the default sidebar view.
+  2. Pick any number of loaded conversations (no hard UI cap), see a live count, and use **Select all visible** or **Clear selection**.
+  3. **Bulk Delete** selected chats behind a confirmation modal showing the exact count.
+  4. **Bulk Archive** selected chats with a confirmation toast and **Undo** option.
+  5. **Move to Project** picker to either move selected chats into an **existing Project** or **create a new Project** directly from the selection.
+  6. Clear success feedback, throttled background batching for large selections, and **partial-failure reporting + Retry failed**.
+- **Explicitly Deferred to Post-MVP:** Search-then-bulk-select, `Shift + Click` range selection, bulk unarchive, and iOS/Android mobile parity.
+
+---
+
+### 3.13 Finalize the PRD
+
+**Document Summary — ChatSweep PRD (v1.0)**
+
+| Field | Details |
+| :--- | :--- |
+| **Product / Feature** | **ChatSweep** — Native Multi-Select & Bulk Conversation Management for ChatGPT |
+| **Platform (MVP)** | Desktop Web |
+| **Primary Users** | Active Cleaners & Power Users (`3.44/5` frustration in Phase 1 survey) |
+| **Secondary Users** | Project Organizers (`2.75/5` frustration) & Temporary-Chat / Low-Clutter Users |
+| **Out of Scope** | Passive Ignorers (`1.33/5`), AI auto-grouping, nested folders, auto-delete rules, mobile parity |
+| **Validated By** | Survey (`n = 27`), Reddit dataset (`n = 139`), OpenAI Developer Community (`n = 9`), and 5-app competitive benchmark (ChatGPT, Claude, Gemini, Perplexity, Copilot) |
+| **Status** | Ready for **Phase 4: User Flows & Information Architecture** |
+
+**PRD Readiness Checklist**
+- [x] Problem statement grounded in Phase 1 data and Phase 2 benchmarking (`3.1`)
+- [x] Target segments aligned with Phase 1 personas (`3.2`)
+- [x] Product goals and user stories defined (`3.3`–`3.4`)
+- [x] Functional, non-functional requirements, and acceptance criteria documented (`3.5`–`3.7`)
+- [x] Assumptions, constraints, out-of-scope items, and success metrics locked (`3.8`–`3.10`)
+- [x] MoSCoW prioritization and final Web MVP scope confirmed (`3.11`–`3.12`)
+
+[↑ Back to Table of Contents](#table-of-contents)
