@@ -205,7 +205,7 @@ I picked five major AI chat apps that people use regularly for ongoing work, whe
 - **ChatGPT:** The product this project is built around, used here as the starting point to see what users can and cannot do right now.
 - **Claude:** The closest benchmark because it actually has native multi-select features for deleting and organizing chats into Projects.
 - **Google Gemini:** Another widely used assistant that takes a different approach by handling bulk cleanup through Google's History/Activity page instead of sidebar checkboxes.
-- **Perplexity:** Stores searches as threads in a **Library** and groups them into **Spaces**, which is a good comparison since users build up lots of quick one-off searches there too.
+- **Perplexity:** Stores searches as sessions inside **Library / History**, where you can manually organize them into **Spaces / Projects**—and like Claude, it supports multi-select session management (including bulk archive).
 - **Microsoft Copilot:** A mainstream assistant used across personal and work accounts, showing how another big platform manages chat history and cleanup.
 
 *(I also kept track of third-party Chrome extensions for ChatGPT—like GPT Master and ConvoBay—since 30.2% of my Reddit dataset mentioned people installing extensions or scripts just to work around the lack of native bulk actions.)*
@@ -219,7 +219,7 @@ Before looking at bulk actions, I checked how each app normally lets you store, 
 - **ChatGPT:** Lists past chats in a sidebar alongside flat **Projects** for grouping related threads. You can search, rename, archive, or delete chats one at a time, or use **Settings → Data controls** to wipe or archive everything at once.
 - **Claude:** Shows recent chats in the sidebar and your full list under **Chats** (`claude.ai/recents`), with **Projects** for grouping related threads. You can rename or delete individual chats, and on **web** you can also select multiple chats at once to bulk delete them, move them into an existing Project, or create a new Project right from that move dialog.
 - **Google Gemini:** Keeps recent chats in the left sidebar and supports deleting individual chats from the side panel. Any broader history control lives outside the sidebar on the **Gemini History** (formerly Gemini Apps Activity) page, where users can delete by time range or set auto-delete rules (3, 18, or 36 months, or off).
-- **Perplexity:** Saves every search as a thread inside a searchable **Library** and lets you group threads inside **Spaces**. Individual threads can be opened and deleted from their `•••` menu.
+- **Perplexity:** Saves every search as a session inside **Library / History**, where you can manually organize sessions into **Spaces / Projects**. You can manage individual sessions via `•••`, or use multi-select to delete, archive, or add multiple sessions to an existing or new Project/Space.
 - **Microsoft Copilot:** Shows conversation history in the left sidebar on web, desktop (Windows/macOS), and inside the mobile app menu. You can delete individual chats via `•••` (or right-click on desktop), and clearing everything at once requires going into account privacy/activity history (**Delete all activity history**).
 
 ---
@@ -235,7 +235,8 @@ Next, I looked specifically at whether each app lets you select multiple chats a
   - On **iOS**, multi-select is **not available**—users can only delete or rename one chat at a time.
   - **Bulk archive** and **search-filter then select matching results** are still not supported natively.
 - **Google Gemini:** **No sidebar multi-select.** You cannot tick hand-picked chats in the sidebar to delete or organize them together. The closest built-in bulk option is deleting by **date range** (last hour, last day, custom range, or all time) inside Gemini History.
-- **Perplexity:** **No consistent multi-select for organizing or bulk-moving into Spaces.** While individual threads are managed from the Library menu, users who want mass cleanup with keyword/date filters still turn to third-party tools.
+- **Perplexity:** **Yes—matches Claude and adds bulk archive.**
+  - On **web** (**Library / History**), users can multi-select sessions to **bulk delete**, **bulk archive**, **manually add them to an existing Project/Space**, or **create a new Project/Space** from the selected sessions.
 - **Microsoft Copilot:** **No native bulk delete or bulk archive.** On Microsoft's own Q&A forum, users actively ask how to delete multiple chats without going one by one, and the confirmed options remain single-chat deletion or wiping all activity history.
 
 ---
@@ -247,7 +248,7 @@ To see how much effort the current experience takes before doing real timed test
 - **ChatGPT:** Hover over a chat → click `•••` → click **Delete** → click **Confirm**. Repeat 5 times (**15 clicks total**, plus extra scrolling/hovering). Heavy manual deletion can also trigger temporary *"Too many requests"* rate limits.
 - **Claude (Web):** Open `Recents` → `⋮` → **Select** → tick 5 chats → click **Delete** → **Confirm** (**~10 clicks total**). More importantly, it scales well: deleting 50 chats just means ticking more boxes instead of repeating the menu and confirm popup 50 times.
 - **Google Gemini:** Hover over a chat in the side panel → click **More (`⋮`)** → **Delete** → **Confirm**. Repeat 5 times (**15 clicks total**), unless you leave the sidebar to wipe an entire date range in Gemini History.
-- **Perplexity:** Open **Library** → click `•••` on a thread → **Delete** (repeat for each thread, roughly **10–15 clicks** depending on confirmation).
+- **Perplexity:** Open **Library / History** → click **Select** → tick 5 sessions → click **Delete** → **Confirm** (**~9–10 clicks total**). Like Claude, it scales cleanly for large cleanups.
 - **Microsoft Copilot:** Click `•••` (or right-click on desktop) → **Delete**, repeated 5 times (**10–15 clicks**), with no built-in way to tick a few chats at once.
 
 *(Discoverability matters too: in ChatGPT, Gemini, and Copilot, users expect checkboxes or Shift+Click behavior like email apps—so hitting the wall of one-by-one menus is what pushes them to stop cleaning or install extensions.)*
