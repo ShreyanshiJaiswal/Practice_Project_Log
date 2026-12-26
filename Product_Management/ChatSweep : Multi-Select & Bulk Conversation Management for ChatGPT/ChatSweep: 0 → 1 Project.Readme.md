@@ -558,7 +558,7 @@ flowchart TD
 
 ### 4.4 Design the Selection Flow
 
-Instead of crowding the narrow sidebar, users can open the full **All Chats** view (or enter Select Mode directly from the `•••` menu), pick individual chats, or select their entire history without scroll confusion:
+Instead of crowding the narrow sidebar, users open the **All Chats** view, enter Select Mode from the `•••` menu, pick individual chats, or select their entire history and optionally untick chats to exclude them:
 
 ```mermaid
 flowchart TD
@@ -569,21 +569,17 @@ flowchart TD
     E --> F{User Action}
 
     F -->|Tick / untick individual chat| G[Toggle chat ON/OFF → live count updates]
-    G --> H[Scrolling loads more chats UNCHECKED]
-    H --> I{Count > 0?}
-
-    F -->|Click 'Select all'| J[All chats in history selected]
-    J --> K[Scrolling loads more chats CHECKED; unticking excludes that chat]
-    K --> I
-
+    F -->|Click 'Select all'| H[All chats selected — untick any to exclude]
     F -->|Click 'Clear' / 'Deselect all'| E
-    F -->|Click '×' Exit or press Esc| L[Hide checkboxes, clear selection & exit Select Mode]
+    F -->|Click '×' Exit or press Esc| I[Hide checkboxes, clear selection & exit Select Mode]
 
-    I -->|Yes| M[Enable action bar: Move to Project, Archive, Delete]
-    I -->|No| E
+    G --> J{Count > 0?}
+    H --> J
+    J -->|Yes| K["Enable action bar: Move to Project (existing / + New), Archive, Delete"]
+    J -->|No| E
 ```
 
-*No hard user-facing cap is imposed; large selections (including **Select all**) are processed in throttled background batches.*
+*No hard user-facing cap is imposed; large selections (including **Select all**) are processed in throttled background batches, and newly loaded rows on scroll match the active selection mode (checked in **Select all** mode, unchecked in manual mode).*
 
 ### 4.5 Design the Deletion Flow
 
