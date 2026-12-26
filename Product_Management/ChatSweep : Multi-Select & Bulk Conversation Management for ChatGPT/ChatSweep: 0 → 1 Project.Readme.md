@@ -558,28 +558,32 @@ flowchart TD
 
 ### 4.4 Design the Selection Flow
 
-Controls how users enter Select Mode, pick/unpick multiple conversations, identify what is selected, and exit cleanly:
+Instead of crowding the narrow sidebar, users can open the full **All Chats** view (or enter Select Mode directly from the `•••` menu), pick individual chats, or select their entire history without scroll confusion:
 
 ```mermaid
 flowchart TD
-    A[Click 'Select' in sidebar header] --> B[Checkboxes appear on loaded rows + Toolbar docks]
-    B --> C[Count shows '0 selected' — action buttons disabled]
-    C --> D{User Action}
-    D -->|Tick checkbox| E[Toggle item ON → live count increments]
-    D -->|Untick checkbox| F[Toggle item OFF → live count decrements]
-    D -->|Click 'Select all visible'| G[All currently loaded chats checked]
-    D -->|Click 'Clear selection'| C
-    D -->|Click 'Cancel' or press Esc| H[Hide checkboxes, clear selection, exit Select Mode]
-    E --> I{Count > 0?}
-    F --> I
-    G --> I
-    I -->|Yes| J[Enable Delete, Archive & Move to Project buttons]
-    I -->|No| C
+    A[Click 'View all' / 'All Chats' in sidebar] --> B[Full Chat History list opens]
+    B --> C[Click '•••' menu → 'Select']
+    C --> D[Select Mode active: checkboxes + floating action bar appear]
+    D --> E[Count shows '0 selected' — action buttons disabled]
+    E --> F{User Action}
+
+    F -->|Tick / untick individual chat| G[Toggle chat ON/OFF → live count updates]
+    G --> H[Scrolling loads more chats UNCHECKED]
+    H --> I{Count > 0?}
+
+    F -->|Click 'Select all'| J[All chats in history selected]
+    J --> K[Scrolling loads more chats CHECKED; unticking excludes that chat]
+    K --> I
+
+    F -->|Click 'Clear' / 'Deselect all'| E
+    F -->|Click '×' Exit or press Esc| L[Hide checkboxes, clear selection & exit Select Mode]
+
+    I -->|Yes| M[Enable action bar: Move to Project, Archive, Delete]
+    I -->|No| E
 ```
 
-*No hard user-facing cap is imposed on loaded chats; large selections are batched cleanly in the background.*
-
----
+*No hard user-facing cap is imposed; large selections (including **Select all**) are processed in throttled background batches.*
 
 ### 4.5 Design the Deletion Flow
 
