@@ -591,13 +591,12 @@ flowchart TD
     B --> C{User Decision}
     C -->|Cancel| D[Close modal & preserve selection]
     C -->|Switch to Archive| E[Move X chats to Archived Chats + Undo toast]
-    C -->|Confirm Delete| F[Process throttled background batch]
+    C -->|Confirm Delete| F[Delete selected chats in background batches]
     F --> G{Result?}
     G -->|All succeeded| H[Update sidebar + Toast: 'X chats deleted' + Exit Select Mode]
     G -->|Partial failure| I[Keep successes + Toast: 'X deleted, Y failed' + 'Retry failed']
+    G -->|All failed| J[Keep chats untouched + Error toast: 'Couldn't delete chats' + 'Retry' / preserve selection]
 ```
-
----
 
 ### 4.6 Design the Existing Project Flow
 
