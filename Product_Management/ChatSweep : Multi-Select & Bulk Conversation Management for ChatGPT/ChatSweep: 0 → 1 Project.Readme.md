@@ -495,12 +495,175 @@ The **ChatSweep v1 MVP (Web)** ships all **Must Have** and **Should Have** items
 | **Validated By** | Survey (`n = 27`), Reddit dataset (`n = 139`), OpenAI Developer Community (`n = 9`), and 5-app competitive benchmark (ChatGPT, Claude, Gemini, Perplexity, Copilot) |
 | **Status** | Ready for **Phase 4: User Flows & Information Architecture** |
 
-**PRD Readiness Checklist**
-- [x] Problem statement grounded in Phase 1 data and Phase 2 benchmarking (`3.1`)
-- [x] Target segments aligned with Phase 1 personas (`3.2`)
-- [x] Product goals and user stories defined (`3.3`–`3.4`)
-- [x] Functional, non-functional requirements, and acceptance criteria documented (`3.5`–`3.7`)
-- [x] Assumptions, constraints, out-of-scope items, and success metrics locked (`3.8`–`3.10`)
-- [x] MoSCoW prioritization and final Web MVP scope confirmed (`3.11`–`3.12`)
+## Phase 4: User Flows and Information Architecture
+
+**Goal:** Map the exact click paths, individual feature flows, edge-case branches, and UI placement for **ChatSweep** before designing wireframes in Figma (Phase 5).
+
+---
+
+### 4.1 Map the Existing Flow
+
+Today, ChatGPT only supports single-item conversation management. Cleaning up or organizing multiple chats requires repeating the same hover-and-menu loop for every thread:
+
+```mermaid
+flowchart LR
+    A[Open Sidebar] --> B[Hover over 1 chat]
+    B --> C[Click ••• menu]
+    C --> D{Choose Action}
+    D -->|Delete| E[Click Delete → Confirm Modal]
+    D -->|Archive| F[Click Archive]
+    D -->|Move to Project| G[Click Move → Pick Project]
+    E --> H{More chats?}
+    F --> H
+    G --> H
+    H -->|Yes — repeat per chat| B
+    H -->|No| I[Done]
+```
+
+---
+
+### 4.2 Identify Friction Points
+
+* **High repetitive effort:** Deleting or moving multiple chats forces users to repeat hover → `•••` → action → confirm for every single conversation.
+* **No middle ground:** Users must choose between tedious one-by-one cleanup or all-or-nothing **Delete all / Archive all** in Settings.
+* **Rate-limit errors:** Rapid manual deletion can trigger *"Too many requests"* errors mid-cleanup.
+* **Extra step for new Projects:** Users cannot group several existing chats directly into a brand-new Project in one pass.
+
+*(Full click-count comparisons and competitor context are documented in Phase 2.)*
+
+---
+
+### 4.3 Create the Proposed Flow
+
+The end-to-end **ChatSweep** workflow brings all bulk actions inside one non-intrusive **Select Mode**:
+
+```mermaid
+flowchart TD
+    A[Open Sidebar] --> B[Click 'Select' trigger]
+    B --> C[Select Mode Active: checkboxes + toolbar appear]
+    C --> D[Select conversations — see 4.4]
+    D --> E{Choose Bulk Action}
+    E -->|Delete| F[Bulk Deletion Flow — see 4.5]
+    E -->|Archive| G[Process batch → Archive + Undo toast]
+    E -->|Move to Existing Project| H[Existing Project Flow — see 4.6]
+    E -->|Create New Project| I[New Project Flow — see 4.7]
+    E -->|Cancel / Esc| J[Clear selection & exit Select Mode]
+    F --> K[Reset & exit Select Mode on full success]
+    G --> K
+    H --> K
+    I --> K
+```
+
+---
+
+### 4.4 Design the Selection Flow
+
+Controls how users enter Select Mode, pick/unpick multiple conversations, identify what is selected, and exit cleanly:
+
+```mermaid
+flowchart TD
+    A[Click 'Select' in sidebar header] --> B[Checkboxes appear on loaded rows + Toolbar docks]
+    B --> C[Count shows '0 selected' — action buttons disabled]
+    C --> D{User Action}
+    D -->|Tick checkbox| E[Toggle item ON → live count increments]
+    D -->|Untick checkbox| F[Toggle item OFF → live count decrements]
+    D -->|Click 'Select all visible'| G[All currently loaded chats checked]
+    D -->|Click 'Clear selection'| C
+    D -->|Click 'Cancel' or press Esc| H[Hide checkboxes, clear selection, exit Select Mode]
+    E --> I{Count > 0?}
+    F --> I
+    G --> I
+    I -->|Yes| J[Enable Delete, Archive & Move to Project buttons]
+    I -->|No| C
+```
+
+*No hard user-facing cap is imposed on loaded chats; large selections are batched cleanly in the background.*
+
+---
+
+### 4.5 Design the Deletion Flow
+
+Because permanent deletion has no native Trash bin in ChatGPT, the flow pairs speed with explicit count confirmation and clear feedback:
+
+```mermaid
+flowchart TD
+    A[Click 'Delete' in bulk toolbar] --> B[Open confirmation modal: 'Delete X chats?']
+    B --> C{User Decision}
+    C -->|Cancel| D[Close modal & preserve selection]
+    C -->|Switch to Archive| E[Move X chats to Archived Chats + Undo toast]
+    C -->|Confirm Delete| F[Process throttled background batch]
+    F --> G{Result?}
+    G -->|All succeeded| H[Update sidebar + Toast: 'X chats deleted' + Exit Select Mode]
+    G -->|Partial failure| I[Keep successes + Toast: 'X deleted, Y failed' + 'Retry failed']
+```
+
+---
+
+### 4.6 Design the Existing Project Flow
+
+Lets Project Organizers move multiple related conversations into an existing Project in one pass:
+
+```mermaid
+flowchart TD
+    A[Click 'Move to Project' in bulk toolbar] --> B[Open Move to Project picker]
+    B --> C[Display list of existing Projects]
+    C --> D[Select target Project]
+    D --> E[Click 'Move X chats']
+    E --> F[Process throttled background batch]
+    F --> G{Result?}
+    G -->|All succeeded| H[Update sidebar/Project + Toast: 'X chats moved to Project Name']
+    G -->|Partial failure| I[Keep successes + Toast: 'X moved, Y failed' + 'Retry failed']
+    H --> J[Reset & exit Select Mode]
+```
+
+---
+
+### 4.7 Design the New Project Flow
+
+Removes the friction of creating an empty Project first before moving threads into it:
+
+```mermaid
+flowchart TD
+    A[Click 'Move to Project' in bulk toolbar] --> B[Open Move to Project picker]
+    B --> C[Click '+ New Project']
+    C --> D[Enter Project name]
+    D --> E{Valid name?}
+    E -->|No — blank/invalid| F[Show inline validation error] --> D
+    E -->|Yes| G[Click 'Create & Move X chats']
+    G --> H[Create new Project + move selected batch]
+    H --> I{Result?}
+    I -->|All succeeded| J[Update sidebar/Project + Toast: 'Created Project & moved X chats']
+    I -->|Partial failure| K[Keep created Project & successes + 'Retry failed']
+    J --> L[Reset & exit Select Mode]
+```
+
+---
+
+### 4.8 Identify Edge Cases
+
+| Edge Case | System Behavior |
+| :--- | :--- |
+| **No chats selected (`0`)** | **Delete**, **Archive**, and **Move to Project** buttons remain disabled. |
+| **Duplicate click on checkbox** | Standard toggle—second click deselects and updates the count immediately. |
+| **Accidental deletion** | Blocked by a confirmation modal showing the exact count (**Delete X chats?**), with **Archive** offered as a safer alternative. |
+| **Empty / blank new Project name** | Inline validation blocks submission until a valid name is entered. |
+| **Partial / failed batch** | Keep successful updates, report exact counts (e.g., *"3 deleted, 2 failed"*), and show a **Retry failed** action. |
+| **Large selection (rate limits)** | Processed in throttled background batches so users don't hit *"Too many requests"* errors. |
+| **User changes mind mid-flow** | Clicking **Cancel** or pressing `Esc` clears selections and restores the normal sidebar. |
+
+---
+
+### 4.9 Define Navigation and Information Architecture
+
+Defines where every **ChatSweep** element sits inside the desktop **Web** layout without cluttering the default ChatGPT sidebar:
+
+| UI Element | Where It Lives | When It Appears |
+| :--- | :--- | :--- |
+| **`Select` Trigger** | Top-right of the chat history section in the sidebar header | Always visible on Web; replaced by `Cancel` while Select Mode is active. |
+| **Checkboxes** | Left edge of each conversation row in the sidebar | Only while **Select Mode** is active. |
+| **Bulk-Action Toolbar** | Docked at the top or bottom of the sidebar showing `X selected`, **Select all visible**, **Clear**, **Move to Project**, **Archive**, and **Delete** | Only while **Select Mode** is active. |
+| **Delete Confirmation** | Centered modal overlay | When user clicks **Delete** (destructive action). |
+| **Move / Create Project Picker** | Compact modal/popover anchored near the toolbar (existing Projects list + inline **+ New Project** input) | When user clicks **Move to Project**. |
+| **Status / Undo Toast** | Bottom-center floating toast | After any bulk action completes or partially fails. |
 
 [↑ Back to Table of Contents](#table-of-contents)
