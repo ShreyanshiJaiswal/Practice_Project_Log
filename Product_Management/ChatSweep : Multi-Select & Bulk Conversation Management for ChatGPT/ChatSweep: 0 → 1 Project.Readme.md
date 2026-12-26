@@ -630,14 +630,15 @@ flowchart TD
 | Edge Case | System Behavior |
 | :--- | :--- |
 | **No chats selected (`0`)** | **Delete**, **Archive**, and **Move to Project** buttons remain disabled. |
-| **Duplicate click on checkbox** | Standard toggle—second click deselects and updates the count immediately. |
+| **Duplicate click on checkbox** | Standard toggle—second click deselects the chat and updates the count immediately. |
+| **Scrolling while selecting** | Newly loaded rows match the current mode: **unchecked** during manual picking, or **checked** when **Select all** is active (unticking excludes that chat). |
 | **Accidental deletion** | Blocked by a confirmation modal showing the exact count (**Delete X chats?**), with **Archive** offered as a safer alternative. |
 | **Empty / blank new Project name** | Inline validation blocks submission until a valid name is entered. |
-| **Partial / failed batch** | Keep successful updates, report exact counts (e.g., *"3 deleted, 2 failed"*), and show a **Retry failed** action. |
-| **Large selection (rate limits)** | Processed in throttled background batches so users don't hit *"Too many requests"* errors. |
-| **User changes mind mid-flow** | Clicking **Cancel** or pressing `Esc` clears selections and restores the normal sidebar. |
-
----
+| **Partial failure** | Keep successful updates, report exact counts (e.g., *"3 deleted, 2 failed"*), and show a **Retry failed** action. |
+| **All failed (e.g., offline / server error)** | Keep all chats untouched, preserve the user's current selection so they don't have to re-tick, and show an error toast with **Retry**. |
+| **Large selection (rate limits)** | Processed in small, paced background batches so users don't hit *"Too many requests"* errors. |
+| **Cancel during selection (before confirming)** | Clicking **`×` Exit** or pressing `Esc` clears all selections, hides checkboxes, and exits Select Mode with zero chats modified. |
+| **Cancel mid-processing (after confirming)** | Stops remaining queued batches immediately. Already-processed chats stay updated, untouched chats remain intact, and a summary toast reports the exact split (e.g., *"Stopped — 18 deleted, 32 untouched"*). |
 
 ### 4.9 Define Navigation and Information Architecture
 
