@@ -638,7 +638,9 @@ flowchart TD
 | **All failed (e.g., offline / server error)** | Keep all chats untouched, preserve the user's current selection so they don't have to re-tick, and show an error toast with **Retry**. |
 | **Large selection (rate limits)** | Processed in small, paced background batches so users don't hit *"Too many requests"* errors. |
 | **Cancel during selection (before confirming)** | Clicking **`×` Exit** or pressing `Esc` clears all selections, hides checkboxes, and exits Select Mode with zero chats modified. |
-| **Cancel mid-processing (after confirming)** | Stops remaining queued batches immediately. Already-processed chats stay updated, untouched chats remain intact, and a summary toast reports the exact split (e.g., *"Stopped — 18 deleted, 32 untouched"*). |
+| **Cancel mid-processing (after confirming)** | Clicking **Cancel** stops only the remaining queued chats—it **cannot undo** chats already processed. The system reports both numbers explicitly (e.g., *"Stopped: 18 chats already deleted, 32 chats left untouched"* — same pattern for **archived** or **moved**), keeps the already-processed changes reflected, and leaves the untouched chats intact. |
+
+---
 
 ### 4.9 Define Navigation and Information Architecture
 
@@ -646,11 +648,12 @@ Defines where every **ChatSweep** element sits inside the desktop **Web** layout
 
 | UI Element | Where It Lives | When It Appears |
 | :--- | :--- | :--- |
-| **`Select` Trigger** | Top-right of the chat history section in the sidebar header | Always visible on Web; replaced by `Cancel` while Select Mode is active. |
-| **Checkboxes** | Left edge of each conversation row in the sidebar | Only while **Select Mode** is active. |
-| **Bulk-Action Toolbar** | Docked at the top or bottom of the sidebar showing `X selected`, **Select all visible**, **Clear**, **Move to Project**, **Archive**, and **Delete** | Only while **Select Mode** is active. |
-| **Delete Confirmation** | Centered modal overlay | When user clicks **Delete** (destructive action). |
-| **Move / Create Project Picker** | Compact modal/popover anchored near the toolbar (existing Projects list + inline **+ New Project** input) | When user clicks **Move to Project**. |
-| **Status / Undo Toast** | Bottom-center floating toast | After any bulk action completes or partially fails. |
+| **`View all` / `All Chats` Entry** | Sidebar chat history section | Always visible on Web; opens the full chat history list. |
+| **`Select` Trigger** | Inside the `•••` menu in the **All Chats** view header | Always available in **All Chats**; activates Select Mode. |
+| **Checkboxes** | Left edge of each conversation row in **All Chats** | Only while **Select Mode** is active. |
+| **Bulk-Action Bar** | Floating bar showing `X selected`, **Select all**, **Clear**, **Move to Project**, **Archive**, **Delete**, and **`×` Exit** | Only while **Select Mode** is active (action buttons disabled at `0 selected`). |
+| **Delete Confirmation** | Centered modal overlay showing exact count (**Delete X chats?**) + **Archive** option | When user clicks **Delete**. |
+| **Move / Create Project Picker** | Compact modal/popover anchored near the bar (existing Projects list + inline **`+ New Project`** input) | When user clicks **Move to Project**. |
+| **Progress / Result Toast** | Bottom-center floating toast (with **Cancel** mid-batch, **Retry** / **Retry failed**, or **Undo** for Archive) | While batches process and after completion, cancellation, or failure. |
 
 [↑ Back to Table of Contents](#table-of-contents)
