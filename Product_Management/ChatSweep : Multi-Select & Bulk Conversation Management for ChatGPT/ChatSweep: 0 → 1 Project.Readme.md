@@ -598,45 +598,32 @@ flowchart TD
     G -->|All failed| J[Keep chats untouched + Error toast: 'Couldn't delete chats' + 'Retry' / preserve selection]
 ```
 
-### 4.6 Design the Existing Project Flow
+### 4.6–4.7 Move Selected Chats to a Project (Existing or New)
 
-Lets Project Organizers move multiple related conversations into an existing Project in one pass:
+Reuses ChatGPT's familiar **Move to Project** picker—showing existing Projects alongside **`+ New Project`**—so users can organize multiple selected chats in one pass:
 
 ```mermaid
 flowchart TD
-    A[Click 'Move to Project' in bulk toolbar] --> B[Open Move to Project picker]
-    B --> C[Display list of existing Projects]
-    C --> D[Select target Project]
+    A[Click 'Move to Project' in bulk action bar] --> B[Open Move to Project picker]
+    B --> C{Choose Destination}
+
+    C -->|Existing Project| D[Select target Project]
     D --> E[Click 'Move X chats']
-    E --> F[Process throttled background batch]
-    F --> G{Result?}
-    G -->|All succeeded| H[Update sidebar/Project + Toast: 'X chats moved to Project Name']
-    G -->|Partial failure| I[Keep successes + Toast: 'X moved, Y failed' + 'Retry failed']
-    H --> J[Reset & exit Select Mode]
+    E --> F[Move selected chats in background batches]
+
+    C -->|+ New Project| G[Enter Project name]
+    G --> H{Valid name?}
+    H -->|No — blank/invalid| I[Show inline validation error] --> G
+    H -->|Yes| J[Click 'Create & Move X chats']
+    J --> K[Create Project & move chats in background batches]
+
+    F --> L{Result?}
+    K --> L
+
+    L -->|All succeeded| M[Update sidebar/Project + Toast: Success → Exit Select Mode]
+    L -->|Partial failure| N[Keep successes + Toast: 'X moved, Y failed' + 'Retry failed']
+    L -->|All failed| O[Keep chats untouched + Error toast: 'Couldn't move chats' + 'Retry' / preserve selection]
 ```
-
----
-
-### 4.7 Design the New Project Flow
-
-Removes the friction of creating an empty Project first before moving threads into it:
-
-```mermaid
-flowchart TD
-    A[Click 'Move to Project' in bulk toolbar] --> B[Open Move to Project picker]
-    B --> C[Click '+ New Project']
-    C --> D[Enter Project name]
-    D --> E{Valid name?}
-    E -->|No — blank/invalid| F[Show inline validation error] --> D
-    E -->|Yes| G[Click 'Create & Move X chats']
-    G --> H[Create new Project + move selected batch]
-    H --> I{Result?}
-    I -->|All succeeded| J[Update sidebar/Project + Toast: 'Created Project & moved X chats']
-    I -->|Partial failure| K[Keep created Project & successes + 'Retry failed']
-    J --> L[Reset & exit Select Mode]
-```
-
----
 
 ### 4.8 Identify Edge Cases
 
