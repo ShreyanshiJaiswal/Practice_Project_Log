@@ -656,4 +656,28 @@ Defines where every **ChatSweep** element sits inside the desktop **Web** layout
 | **Move / Create Project Picker** | Compact modal/popover anchored near the bar (existing Projects list + inline **`+ New Project`** input) | When user clicks **Move to Project**. |
 | **Progress / Result Toast** | Bottom-center floating toast (with **Cancel** mid-batch, **Retry** / **Retry failed**, or **Undo** for Archive) | While batches process and after completion, cancellation, or failure. |
 
-[↑ Back to Table of Contents](#table-of-contents)
+## Phase 5: UI/UX Design and Prototyping
+
+### 5.1 Pattern Check
+Before designing, I looked at how ChatGPT and Claude handle chats and bulk actions so the new feature feels natural inside ChatGPT:
+- **ChatGPT's existing sidebar:** Kept the same layout (`New chat`, `Images`, `Library`, `Plugins`, `More`, `Pinned`, `Projects`, and `Recents`) and just added a **`View all`** link under `Recents`.
+- **Claude-style library & select mode:** Added a dedicated `Your library / Chats` page where clicking `•••` on a chat shows **`Select`**. Once clicked, checkboxes appear next to every chat along with a top-right action bar (`Select all`, `Move to Project`, `Archive`, `Delete`, `×`).
+- **Clear feedback:** Used confirmation pop-ups before deleting or archiving, progress bars while actions are running, and bottom messages (toasts) when done, including an **`Undo`** option for Archive.
+
+---
+
+### 5.2 Wireframes & UI Screens (01–10)
+Since ChatGPT has a light theme, I built these 10 desktop screens in clean light mode so they work as both wireframes and the final UI screens. All image files are saved in the `Files/` folder.
+
+| # | Screen | What it shows | Preview |
+| :--- | :--- | :--- | :--- |
+| **01** | **ChatGPT Home** | The normal home screen with a `View all` link added under `Recents`. | ![01 ChatGPT Home](https://github.com/ShreyanshiJaiswal/Practice_Project_Log/blob/main/Product_Management/ChatSweep%20%3A%20Multi-Select%20%26%20Bulk%20Conversation%20Management%20for%20ChatGPT/Files/01.%20ChatGPT%20Home.png?raw=true) |
+| **02** | **All chats** | The `Your library → Chats` page with the `•••` menu open and `Select` highlighted. | ![02 All chats](https://github.com/ShreyanshiJaiswal/Practice_Project_Log/blob/main/Product_Management/ChatSweep%20%3A%20Multi-Select%20%26%20Bulk%20Conversation%20Management%20for%20ChatGPT/Files/02%20%C2%B7%20All%20chats.png?raw=true) |
+| **03** | **Select chats** | Select mode active with 3 chats checked and the bulk action bar on the top right. | ![03 Select chats](https://github.com/ShreyanshiJaiswal/Practice_Project_Log/blob/main/Product_Management/ChatSweep%20%3A%20Multi-Select%20%26%20Bulk%20Conversation%20Management%20for%20ChatGPT/Files/03%20%C2%B7%20Select%20chats.png?raw=true) |
+| **04** | **Confirm deletion** | Pop-up asking to confirm deleting 3 chats, with `Cancel`, `Switch to Archive`, and `Delete 3 chats`. | ![04 Confirm deletion](https://github.com/ShreyanshiJaiswal/Practice_Project_Log/blob/main/Product_Management/ChatSweep%20%3A%20Multi-Select%20%26%20Bulk%20Conversation%20Management%20for%20ChatGPT/Files/04%20%C2%B7%20Confirm%20deletion.png?raw=true) |
+| **05** | **Processing** | Bottom progress bar showing `Deleting 2 of 3 chats...` with a `Cancel` button. | ![05 Processing](https://github.com/ShreyanshiJaiswal/Practice_Project_Log/blob/main/Product_Management/ChatSweep%20%3A%20Multi-Select%20%26%20Bulk%20Conversation%20Management%20for%20ChatGPT/Files/05%20%C2%B7%20Processing.png?raw=true) |
+| **06** | **Action completed (Delete)** | The 3 deleted chats are gone from the list, with a `3 chats deleted` message at the bottom. | ![06 Action completed Delete](https://github.com/ShreyanshiJaiswal/Practice_Project_Log/blob/main/Product_Management/ChatSweep%20%3A%20Multi-Select%20%26%20Bulk%20Conversation%20Management%20for%20ChatGPT/Files/06%20%C2%B7%20Action%20completed.png?raw=true) |
+| **07** | **Move to Project** | Pop-up to pick a project (`Work`, `Study`, `Personal`) or create a `+ New Project`, with the moving progress bar below. | ![07 Move to Project](https://github.com/ShreyanshiJaiswal/Practice_Project_Log/blob/main/Product_Management/ChatSweep%20%3A%20Multi-Select%20%26%20Bulk%20Conversation%20Management%20for%20ChatGPT/Files/07%20%C2%B7%20Move%20to%20Project.png?raw=true) |
+| **08** | **Action completed (Move)** | The 3 moved chats are removed from the list, with a `3 chats moved to Work` message at the bottom. | ![08 Action completed Move](https://github.com/ShreyanshiJaiswal/Practice_Project_Log/blob/main/Product_Management/ChatSweep%20%3A%20Multi-Select%20%26%20Bulk%20Conversation%20Management%20for%20ChatGPT/Files/8%20%C2%B7%20Action%20completed.png?raw=true) |
+| **09** | **Confirm archive** | Pop-up saying the 3 chats will be hidden and can be restored in Settings, with `Cancel` and `Archive`. | ![09 Confirm archive](https://github.com/ShreyanshiJaiswal/Practice_Project_Log/blob/main/Product_Management/ChatSweep%20%3A%20Multi-Select%20%26%20Bulk%20Conversation%20Management%20for%20ChatGPT/Files/9%20%C2%B7%20Confirm%20archive.png?raw=true) |
+| **10** | **Action completed (Archive)** | The 3 archived chats are gone from the list, with a `3 chats archived` message and `Undo` button. | ![10 Action completed Archive](https://github.com/ShreyanshiJaiswal/Practice_Project_Log/blob/main/Product_Management/ChatSweep%20%3A%20Multi-Select%20%26%20Bulk%20Conversation%20Management%20for%20ChatGPT/Files/10%C2%B7%20Action%20completed.png?raw=true) |
