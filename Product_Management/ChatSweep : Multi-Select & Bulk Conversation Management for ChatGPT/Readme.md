@@ -73,7 +73,7 @@ The initial proposed scope focuses on three core bulk actions:
 
 ---
 
-## Phase 5: UI/UX Design and Prototyping ✅
+## Phase 5: UI/UX Design and Prototyping
 **Objective:** Convert proposed user flows into an interactive desktop web prototype that users can test.  
 **Deliverable:** Clickable 17-screen Figma prototype ([open prototype](https://www.figma.com/proto/AYiUNp2t4uo3nRCvpNj5Kj/Chatsweep?node-id=0-1&t=GgMNuANNkGF42XOM-1)).
 
