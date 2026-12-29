@@ -73,88 +73,76 @@ The initial proposed scope focuses on three core bulk actions:
 
 ---
 
-### Phase 5: UI/UX Design and Prototyping
-**Objective:** Convert proposed user flows into an interactive prototype that users can test.  
-**Deliverable:** Clickable interactive prototype.
+## Phase 5: UI/UX Design and Prototyping ✅
+**Objective:** Convert proposed user flows into an interactive desktop web prototype that users can test.  
+**Deliverable:** Clickable 17-screen Figma prototype ([open prototype](https://www.figma.com/proto/AYiUNp2t4uo3nRCvpNj5Kj/Chatsweep?node-id=0-1&t=GgMNuANNkGF42XOM-1)).
 
-* Review core UI design principles (consistency, hierarchy, affordances, feedback, accessibility) and existing ChatGPT interaction patterns.
-* Create low-fidelity wireframes for the core screens.
-* Design interfaces for conversation selection, bulk deletion, moving to an existing Project, and creating a new Project.
-* Design empty, loading, success, error, and confirmation states.
-* Refine into high-fidelity designs and connect interactive flows.
-* Test the prototype internally across three complete user scenarios:
-  * Select and delete five conversations.
-  * Select three conversations and move them into an existing Project.
-  * Select four conversations and create a new Project.
+- Review core UI design principles (consistency, hierarchy, affordances, feedback, accessibility) alongside ChatGPT's native sidebar and Claude-style library/bulk actions.
+- Build a unified `1440×900` light-mode desktop flow (`01–17`) covering Home, All chats, Select mode, bulk deletion, move to existing Project, create new Project, archive/undo, processing, cancellation, and deselected states.
+- Connect interactive bulk-action happy paths and edge cases in Figma (leaving native single-chat `•••` actions visible for UI realism but unwired).
+- Test the prototype internally across key scenarios (`Delete 3`, `Move 3`, `Create & Move`, `Archive + Undo`, and `Select all 10 → Cancel midway`), modal `Cancel` retention, and Incognito view-only access.
 
 ---
 
-### Phase 6: Usability Testing
+## Phase 6: Usability Testing
 **Objective:** Test whether real users can understand and successfully interact with the proposed solution.  
 **Deliverable:** Usability-testing dataset and findings.
 
-* Define testing objectives, target participant criteria, realistic task scenarios, and measurement criteria (completion time, success, errors, assistance needed).
-* Prepare pre-test and post-test questionnaires to capture baseline habits, ease of use, satisfaction, and perceived usefulness.
-* Run a pilot test with a small group to catch confusing instructions or prototype issues, then refine before the main study.
-* Conduct moderated usability tests and record quantitative and qualitative observations.
-* Consolidate observations and questionnaire responses into one structured dataset.
+- Define testing objectives, target participant criteria, and measurement criteria (completion time, task success, error counts, and assistance needed).
+- Prepare pre-test questions, realistic task scenarios, and post-test questions (ease of use, satisfaction, perceived usefulness) in one combined test flow.
+- Run a pilot test to catch confusing instructions or prototype issues, then refine before the main study.
+- Conduct usability tests, record quantitative and qualitative observations, and collect post-test responses.
+- Consolidate observations and responses into one structured dataset ready for Phase 7.
 
 ---
 
-### Phase 7: Comparative Analysis and Statistical Testing
+## Phase 7: Comparative Analysis and Statistical Testing
 **Objective:** Evaluate whether the proposed workflow performs better than the existing workflow in controlled tasks.  
 **Deliverable:** Statistical analysis and product validation report.
 
-* Define hypotheses around task completion time, errors, and task success.
-* Design a **within-subject comparative usability study** comparing the existing ChatGPT workflow (baseline) against the proposed prototype under standardized conditions with counterbalanced task order.
-* Collect paired performance data across both workflows and clean the dataset.
-* Run descriptive analysis (averages, medians, completion rates, error counts) and compare paired participant performance.
-* Apply appropriate statistical tests (e.g., paired t-test or Wilcoxon signed-rank test for task time; McNemar's test for paired binary success outcomes where applicable).
-* Interpret effect sizes, uncertainty, and significance.
-* Document methodological limitations (sample size, recruitment bias, prototype vs. production environment) and outline product recommendations.
+- Define hypotheses around task completion time, errors, and success; design a within-subject study comparing the existing ChatGPT workflow (**Baseline**) against **ChatSweep** under standardized conditions with counterbalanced task order.
+- Collect paired performance data for the baseline one-by-one workflow and reuse Phase 6 prototype data for **ChatSweep**.
+- Clean the dataset, run descriptive analysis (averages, medians, completion rates, error counts), and compare paired participant performance.
+- Apply appropriate statistical tests (e.g., paired t-test or Wilcoxon signed-rank test for task time; McNemar's test for paired binary success outcomes where applicable).
+- Interpret effect sizes, uncertainty, and significance; document limitations (sample size, recruitment bias, prototype vs. production environment); and outline product recommendations.
 
-*Note: This is a controlled comparative usability study, not a live production A/B test. Faster interaction times reflect workflow efficiency rather than backend processing speed.*
+> *Note: This is a controlled comparative usability study, not a live production A/B test. Faster interaction times reflect workflow efficiency rather than backend processing speed.*
 
 ---
 
-### Phase 8: Product Analytics and Event Tracking
-**Objective:** Define what data a product team would need to collect if the feature were launched.  
-**Deliverable:** Product analytics tracking plan and synthetic event dataset.
+## Phase 8: Product Analytics and Event Tracking
+**Objective:** Define what data a product team would need to collect if the feature were launched natively.  
+**Deliverable:** Product analytics tracking plan and clearly labeled synthetic event dataset.
 
-* Identify core product events (e.g., `bulk_selection_started`, `conversation_selected`, `bulk_delete_clicked`, `bulk_move_clicked`, `project_created`, `bulk_action_completed`, `bulk_action_failed`).
-* Define event properties (action type, number of conversations selected, action status) and organize them into a structured event taxonomy.
-* Define product KPIs covering adoption, completion, abandonment, and failure rates.
-* Map each event to its corresponding KPI in a tracking plan.
-* Generate a clearly labeled **synthetic/simulated event dataset** to model post-launch usage.
+- Define product KPIs covering feature adoption, completion, abandonment, and failure rates.
+- Identify core product events (`bulk_selection_started`, `conversation_selected`, `bulk_delete_clicked`, `bulk_move_clicked`, `project_created`, `bulk_action_completed`, `bulk_action_failed`), define event properties (action type, selected count, status), and map each event to its KPI in a tracking plan.
+- Generate a clearly labeled synthetic/simulated event dataset to model post-launch usage.
 
 ---
 
-### Phase 9: SQL Analysis and BI Dashboard
+## Phase 9: SQL Analysis and BI Dashboard
 **Objective:** Analyze simulated product-event data and communicate product performance through a dashboard.  
-**Deliverable:** SQL analysis and interactive BI dashboard.
+**Deliverable:** SQL analysis scripts and interactive BI dashboard.
 
-* Design the relational data structure (users, conversations, Projects, product events), populate it with synthetic records, and validate data quality.
-* Write basic and intermediate SQL queries (joins, CTEs, subqueries, window functions) to analyze event counts, user behavior, and success rates.
-* Calculate core product metrics (adoption, completion, failure, and abandonment rates).
-* Build a data model, KPI measures, and dashboard visuals covering:
-  * Feature adoption and usage trends
-  * Bulk-action breakdown by action type
-  * Successful vs. failed actions
-  * Conversations selected per operation
-  * Action abandonment
-* Interpret dashboard findings and translate them into product recommendations.
+- Design the relational schema (`users`, `conversations`, `projects`, `product_events`), populate it with synthetic records, and validate data quality.
+- Write SQL queries (joins, CTEs, subqueries, window functions) to calculate adoption, completion, failure, and abandonment rates.
+- Build a Power BI data model, DAX KPI measures, and dashboard visuals covering:
+  - Feature adoption and usage trends
+  - Bulk-action breakdown by action type
+  - Successful vs. failed actions
+  - Conversations selected per operation
+  - Action abandonment
+- Interpret dashboard findings and translate them into product recommendations.
 
 ---
 
-### Phase 10: Final Product Case Study and Portfolio Presentation
+## Phase 10: Final Product Case Study and Portfolio Presentation
 **Objective:** Bring together the entire project to demonstrate end-to-end product thinking.  
-**Deliverable:** Complete portfolio case study.
+**Deliverable:** Complete portfolio case study published on GitHub.
 
-* Consolidate research insights, competitor benchmarking, final PRD, user flows, prototype links, usability findings, statistical results, analytics/SQL work, dashboard visuals, and next-step recommendations.
-* Structure the final narrative clearly from problem discovery to proposed solution and validation.
-* Publish everything cleanly in this repository.
-
----
+- Consolidate and link all phase deliverables (research, competitor benchmarking, PRD, user flows, Figma prototype, usability findings, statistical results, analytics/SQL work, and dashboard visuals) into one cohesive narrative.
+- Add an Executive Summary, next-step recommendations, and key takeaways from **Retro & Learnings**.
+- Perform final QA on all links, images, headings, and formatting across the repository.
 
 ## Disclaimer
 
