@@ -666,8 +666,8 @@ Before designing, I looked at how ChatGPT and Claude handle chats and bulk actio
 
 ---
 
-### 5.2 Wireframes & UI Screens (01–10)
-Since ChatGPT has a light theme, I built these 10 desktop screens in clean light mode so they work as both wireframes and the final UI screens. All image files are saved in the `Files/` folder.
+### 5.2 Wireframes & UI Screens (01–17)
+Since ChatGPT has a light theme, I built these 17 desktop screens in clean light mode so they work as both wireframes and the final UI screens. All image files are saved in the `Files/` folder.
 
 | # | Screen | What it shows | Preview |
 | :--- | :--- | :--- | :--- |
@@ -688,3 +688,30 @@ Since ChatGPT has a light theme, I built these 10 desktop screens in clean light
 | **15** | **Processing delete 10 chats (Edge Case)** | Shows `Deleting 1 of 10 chats...` with a 10% filled progress bar and a `Cancel` button to stop the action midway. | ![15 Processing Delete 10 chats Edge Case](https://github.com/ShreyanshiJaiswal/Practice_Project_Log/blob/main/Product_Management/ChatSweep%20%3A%20Multi-Select%20%26%20Bulk%20Conversation%20Management%20for%20ChatGPT/Files/15%20%C2%B7%20Processing%20Delete%2010%20chats%20(Edge%20Case).png?raw=true) |
 | **16** | **Cancelled midway (Edge Case)** | Returns to the clean list with 9 chats remaining after cancelling the 10-chat delete, with a `1 of 10 chats deleted, 9 kept` toast. | ![16 Cancelled Midway](https://github.com/ShreyanshiJaiswal/Practice_Project_Log/blob/main/Product_Management/ChatSweep%20%3A%20Multi-Select%20%26%20Bulk%20Conversation%20Management%20for%20ChatGPT/Files/16%20%C2%B7%20Cancelled%20Midway.png?raw=true) |
 | **17** | **Deselected All chats** | Clean chat list state after clicking **Deselect all**, **×**, or **Undo**, with a hover state on a row (`•••`) to re-open the menu. | ![17 · Deselected All chats](https://github.com/ShreyanshiJaiswal/Practice_Project_Log/blob/main/Product_Management/ChatSweep%20%3A%20Multi-Select%20%26%20Bulk%20Conversation%20Management%20for%20ChatGPT/Files/17%20%C2%B7%20Deselected%20All%20chats.png?raw=true) |
+
+---
+
+### 5.3 Connect Prototype and Interactions in Figma
+- **Figma Prototype (View-only):** [Click here to try the interactive ChatSweep prototype](https://www.figma.com/proto/AYiUNp2t4uo3nRCvpNj5Kj/Chatsweep?node-id=0-1&t=GgMNuANNkGF42XOM-1)
+- **Display Size:** Standardized to `1440×900` (`Custom size`) with **Fit screen** enabled.
+
+> *Note: Single-chat menu options (`Rename`, `Archive`, `Move to Project`, `Delete`) already exist in ChatGPT and are shown for UI realism only; interactive flows focus exclusively on the new **Select** / bulk-action workflow.*
+
+#### Key Wired Flows (17 Screens)
+- **Entry:** `01 · ChatGPT Home` (`View all` or `Library`) → `02 · All chats` (`•••` → `Select`) → `03 · Select chats` (3 selected)
+- **Delete path (Happy path):** `03` (`Delete`) → `04 · Confirm deletion` (`Delete 3 chats`) → `05 · Processing` *(auto-advances via `After delay`)* → `06 · Action completed`
+- **Move to existing Project:** `03` (`Move to Project`) → `07 · Move to Project` (`Move 3 chats`) → `08 · Action completed` (`Work`)
+- **Create & Move to new Project:** `07` (`+ New Project`) → `11 · Create & Move to Project` (`Portfolio`) → `12 · Action completed`
+- **Archive & Undo:** `03` (`Archive`) or `04` (`Switch to Archive`) → `09 · Confirm archive` (`Archive`) → `10 · Action completed` (`Undo` → `17 · Deselected All chats`)
+- **Select all & Bulk Delete (Edge Case):** `03` (`Select all`) → `13 · Select all chats` (`Delete`) → `14 · Confirm Delete 10 chats` (`Delete 10 chats`) → `15 · Processing` (`Cancel`) → `16 · Cancelled Midway`
+- **Modal Cancel & Reset:** Clicking `Cancel` on any modal (`04`, `07`, `09`, `11`, `14`) returns to the active selection state (`03` or `13`). Clicking `Deselect all` or `×` lands on `17 · Deselected All chats` (where clicking `•••` on `Recent chat 2` re-opens `02 · All chats`). Clicking `View all` or `Library` in the sidebar on any completion/cancelled screen (`06`, `08`, `10`, `12`, `16`) returns to `02 · All chats`.
+
+---
+
+### 5.4 Test the prototype internally
+- [x] `01` → `02` → `03` entry flow works smoothly at a uniform `1440×900` size
+- [x] All modal `Cancel` buttons (`04`, `07`, `09`, `11`, `14`) preserve active selections (`03` or `13`)
+- [x] `05 · Processing` is the only screen using an `After delay` auto-advance transition
+- [x] `Deselect all`, `×`, and `Undo` land on `17 · Deselected All chats`, where `•••` re-opens `02 · All chats`
+- [x] Completion and cancelled screens (`06`, `08`, `10`, `12`, `16`) stay visible until `View all` / `Library` (or `Undo` on `10`) is clicked
+- [x] Shared Figma prototype link opens cleanly in an Incognito window with `Fit screen` scaling and view-only access
