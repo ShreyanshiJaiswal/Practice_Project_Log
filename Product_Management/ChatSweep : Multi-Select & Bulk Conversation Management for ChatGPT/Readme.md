@@ -96,27 +96,26 @@ The initial proposed scope focuses on three core bulk actions:
 
 ---
 
-## Phase 7: Comparative Analysis and Statistical Testing
-**Objective:** Evaluate whether the proposed workflow performs better than the existing workflow in controlled tasks.  
-**Deliverable:** Statistical analysis and product validation report.
+---
 
-- Define hypotheses around task completion time, errors, and success; design a within-subject study comparing the existing ChatGPT workflow (**Baseline**) against **ChatSweep** under standardized conditions with counterbalanced task order.
-- Collect paired performance data for the baseline one-by-one workflow and reuse Phase 6 prototype data for **ChatSweep**.
-- Clean the dataset, run descriptive analysis (averages, medians, completion rates, error counts), and compare paired participant performance.
-- Apply appropriate statistical tests (e.g., paired t-test or Wilcoxon signed-rank test for task time; McNemar's test for paired binary success outcomes where applicable).
-- Interpret effect sizes, uncertainty, and significance; document limitations (sample size, recruitment bias, prototype vs. production environment); and outline product recommendations.
+## Phase 7: Comparative Analysis
+**Objective:** Compare the existing ChatGPT one-by-one workflow (**Baseline**) against **ChatSweep** across controlled tasks.  
+**Deliverable:** Baseline vs. ChatSweep comparison summary.
+
+- Define comparison criteria covering task completion time, click count, and completion rate.
+- Compare paired **Baseline** vs. **ChatSweep** performance using a side-by-side summary table (reusing Phase 6 prototype data from the same participants).
+- Summarize efficiency gains, document honest limitations (small sample size, prototype vs. production environment), and outline product recommendations.
 
 > *Note: This is a controlled comparative usability study, not a live production A/B test. Faster interaction times reflect workflow efficiency rather than backend processing speed.*
 
 ---
 
 ## Phase 8: Product Analytics and Event Tracking
-**Objective:** Define what data a product team would need to collect if the feature were launched natively.  
-**Deliverable:** Product analytics tracking plan and clearly labeled synthetic event dataset.
+**Objective:** Define how product success would be measured if the feature were launched natively.  
+**Deliverable:** KPI definitions and event tracking plan table.
 
-- Define product KPIs covering feature adoption, completion, abandonment, and failure rates.
-- Identify core product events (`bulk_selection_started`, `conversation_selected`, `bulk_delete_clicked`, `bulk_move_clicked`, `project_created`, `bulk_action_completed`, `bulk_action_failed`), define event properties (action type, selected count, status), and map each event to its KPI in a tracking plan.
-- Generate a clearly labeled synthetic/simulated event dataset to model post-launch usage.
+- Define core product KPIs covering feature adoption, task completion, abandonment, and failure rates.
+- Create a structured event tracking plan table mapping core events (`bulk_selection_started`, `conversation_selected`, `bulk_delete_clicked`, `bulk_move_clicked`, `project_created`, `bulk_action_completed`, `bulk_action_failed`), properties (action type, selected count, status), and triggers directly to their corresponding KPIs.
 
 ---
 
@@ -124,10 +123,11 @@ The initial proposed scope focuses on three core bulk actions:
 **Objective:** Bring together the entire project to demonstrate end-to-end product thinking.  
 **Deliverable:** Complete portfolio case study published on GitHub.
 
-- Consolidate and link all phase deliverables (research, competitor benchmarking, PRD, user flows, Figma prototype, usability findings, statistical results, analytics/SQL work, and dashboard visuals) into one cohesive narrative.
+- Consolidate and link all phase deliverables (research, competitor benchmarking, PRD, user flows, Figma prototype, usability findings, comparative analysis, and event tracking plan) into one cohesive narrative.
 - Add an Executive Summary, next-step recommendations, and key takeaways from **Retro & Learnings**.
 - Perform final QA on all links, images, headings, and formatting across the repository.
 
-## Disclaimer
+---
 
-This is an independent portfolio project created for educational purposes and is not affiliated with or endorsed by OpenAI. All product-event analytics used in Phases 8 are **synthetic/simulated data** and do not represent actual ChatGPT usage data.
+## Disclaimer
+This is an independent portfolio project created for educational purposes and is not affiliated with or endorsed by OpenAI.
