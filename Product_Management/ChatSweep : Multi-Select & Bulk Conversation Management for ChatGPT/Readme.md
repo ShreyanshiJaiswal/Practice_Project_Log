@@ -120,23 +120,7 @@ The initial proposed scope focuses on three core bulk actions:
 
 ---
 
-## Phase 9: SQL Analysis and BI Dashboard
-**Objective:** Analyze simulated product-event data and communicate product performance through a dashboard.  
-**Deliverable:** SQL analysis scripts and interactive BI dashboard.
-
-- Design the relational schema (`users`, `conversations`, `projects`, `product_events`), populate it with synthetic records, and validate data quality.
-- Write SQL queries (joins, CTEs, subqueries, window functions) to calculate adoption, completion, failure, and abandonment rates.
-- Build a Power BI data model, DAX KPI measures, and dashboard visuals covering:
-  - Feature adoption and usage trends
-  - Bulk-action breakdown by action type
-  - Successful vs. failed actions
-  - Conversations selected per operation
-  - Action abandonment
-- Interpret dashboard findings and translate them into product recommendations.
-
----
-
-## Phase 10: Final Product Case Study and Portfolio Presentation
+## Phase 9: Final Product Case Study and Portfolio Presentation
 **Objective:** Bring together the entire project to demonstrate end-to-end product thinking.  
 **Deliverable:** Complete portfolio case study published on GitHub.
 
@@ -146,4 +130,4 @@ The initial proposed scope focuses on three core bulk actions:
 
 ## Disclaimer
 
-This is an independent portfolio project created for educational purposes and is not affiliated with or endorsed by OpenAI. All product-event analytics used in Phases 8–9 are **synthetic/simulated data** and do not represent actual ChatGPT usage data.
+This is an independent portfolio project created for educational purposes and is not affiliated with or endorsed by OpenAI. All product-event analytics used in Phases 8 are **synthetic/simulated data** and do not represent actual ChatGPT usage data.
