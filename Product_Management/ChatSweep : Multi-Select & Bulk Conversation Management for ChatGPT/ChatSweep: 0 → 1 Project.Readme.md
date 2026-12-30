@@ -715,3 +715,98 @@ Since ChatGPT has a light theme, I built these 17 desktop screens in clean light
 - [x] `Deselect all`, `×`, and `Undo` land on `17 · Deselected All chats`, where `•••` re-opens `02 · All chats`
 - [x] Completion and cancelled screens (`06`, `08`, `10`, `12`, `16`) stay visible until `View all` / `Library` (or `Undo` on `10`) is clicked
 - [x] Shared Figma prototype link opens cleanly in an Incognito window with `Fit screen` scaling and view-only access
+
+---
+
+### Why the Prototype Works the Way It Does (Things I Intentionally Didn't Wire Up)
+
+Since this is a static Figma prototype and not a real coded app with a database, every screen is fixed in advance. If I tried to make every single button, checkbox, and chat row clickable on every screen, it would actually break the flow and look like a buggy app to testers. Here is the exact situation behind the things I chose **not** to build:
+
+#### 1. Why I ended each task on the "Done" screen instead of going back to the start
+Take **Move multiple chats to an existing project** as an example. Here is what happens step by step:
+1. You open **View all** to see your full chat list (**Your library**).
+2. You enter Select mode and **3 chats (`Earlier chat 1–3`)** get selected.
+3. You pick an existing project (**Work**) and click **Move 3 chats**.
+4. The flow ends on the confirmation screen saying **"3 chats moved to Work."**
+
+I thought about whether it should jump back to the starting page (the one with the `•••` hover icon and the **Select** dropdown) after finishing the task. The same question came up for **Create a new project & move**, **Archive multiple chats**, and **Select All & cancel midway**.
+
+Here is why sending the user back to that starting page would cause a big problem:
+* Since those 3 chats (`Earlier chat 1–3`) were **already moved, deleted, or archived**, they shouldn't have the hover icon on them anymore.
+* That means I would have to put the `•••` hover icon on one of the remaining chats instead (one of **Recent chat 1–7**).
+* But when a tester clicks **Select** from that recent chat, Figma would have to jump into the **Your library** flow where the hover icon and **Select** dropdown are hardcoded onto **`Earlier chat 1`**.
+* To a real user, clicking one chat and suddenly watching a completely different chat light up looks like a broken UI bug.
+* On top of that, jumping straight back to the starting screen takes away the clear "3 chats moved to Work" feedback. So ending on the confirmation screen keeps every task clean, honest, and easy to understand.
+
+#### 2. Why I didn't put checkboxes on every row (`Frame 17`) or a `•••` hover menu on every chat in **Your library**
+In a real app, every chat row has its own `•••` hover menu—and when you click **Deselect all**, empty checkboxes stay visible next to every chat so you can freely pick whichever ones you want.
+
+I intentionally left both of those off in Figma for two main reasons:
+* **Every combination would require rebuilding every flow:** Even if I tried creating extra wireframes, letting users pick any random chats (say, a few from **`Recent chat 1–7`**) or a different number of chats (like **5** instead of **3**) means I would have to recreate the *entire* set of downstream screens—**Archive, Move to Project, Create & Move, Delete, Deselect, and Cancel**—for every single combination. That would flood the prototype with endless wireframes just to handle dynamic counts that only a real database should track.
+* **Spatial mismatch (looks like a bug):** Since the downstream screens are fixed to **`Earlier chat 1–3`**, clicking a checkbox or `•••` menu on **`Recent chat 1–7`** would either do nothing or jump to a screen where `Earlier chat 1–3` suddenly light up instead—which looks broken to a tester.
+
+The goal of this prototype was never to simulate every possible combination of selected chats; it was simply to test whether the **bulk-action workflow itself** is clear, discoverable, and easy to use.
+
+#### 3. Why all 10 chats stay visible while deleting (Frame 15)
+While the progress popup says chats are actively being deleted (`Deleting 1 of 10 chats`), all 10 rows stay visible behind it. In a real app, rows should only disappear *after* the deletion finishes—not while it's still running—so the screen doesn't jump around.
+
+#### 4. Why deleted or archived chats reappear if you restart from "View all"
+Because there is no real backend database behind Figma, starting the flow over resets the list back to its default state. That is a normal limit of testing a static prototype.
+
+
+## Phase 6: Usability Testing
+
+**Goal:** Check if real users can find and use the **ChatSweep** bulk actions smoothly using the Figma prototype in **Maze**.  
+**Live Maze Link:** [ChatSweep Usability Test](https://t.maze.co/623561652)  
+**Prototype Setup:** Desktop web Figma prototype (`1440 × 900`, scaling set to **Fit**).
+
+---
+
+### 6.1 Test Plan
+
+* **What I'm testing:**
+  * Can users find **`View all`** on `01 · ChatGPT Home` on their own without any hint?
+  * Do they understand how to open **`•••` → `Select`** and complete **Delete**, **Move to existing project**, **Create new project & move**, **Archive**, and **Select All & cancel midway**?
+  * Are the selection counts, popups, and confirmation messages clear?
+* **Note on timing:** I won't compare raw Maze seconds directly against live ChatGPT because `3 selected` is already pre-filled in Figma and there's no real loading time. The click-count comparison is already covered earlier; Maze is mainly here to test **if people can find it, finish it, and find it easy to use**.
+* **Participants (`n = 10`):** ChatGPT desktop/web users who have cluttered chat lists (`10+` chats).
+* **Devices allowed:** **Desktop** and **Tablet** only (Mobile is turned off in Maze because the prototype is desktop-sized).
+* **What Maze tracks:** Success/drop-off rate, misclicks, time spent per screen, click heatmaps, ease-of-use rating (Block 12), and written feedback (Block 13).
+
+---
+
+### 6.2 Test Flow in Maze
+
+* **Block 1 — Welcome Screen:** Short intro to the test.
+* **Block 2 — Quick tip before you start:** Tells testers to use a laptop/desktop or tablet with the browser maximized, and that `•••` is only used to enter **Select** mode.
+* **Blocks 3–6 — Starting questions:** Device used (Desktop/Tablet only), how often they use ChatGPT, roughly how many old chats they have, and how messy their sidebar feels.
+* **Blocks 7–11 — Prototype tasks:**
+  * **Block 7 — Delete multiple old chats:** Starts on `01 · ChatGPT Home` (no mention of `View all` in the prompt so I can see if they find it naturally) → Ends on `06 · Action completed`.
+  * **Block 8 — Move multiple chats to an existing project:** Starts on `02 · All chats`.
+  * **Block 9 — Create a new project & move:** Starts on `02 · All chats`.
+  * **Block 10 — Archive multiple chats:** Starts on `02 · All chats`.
+  * **Block 11 — Select All & cancel midway:** Starts on `02 · All chats`.
+* **Block 12 — Opinion Scale:** How easy it was to select and manage chats.
+* **Block 13 — Open Question:** Anything confusing or frustrating.
+* **Block 14 — Thank You Screen.**
+
+---
+
+### 6.3 My Pilot Test & Fixes Before Launching
+
+I tested the full published study myself first and fixed these issues before sharing it:
+* **Removed the premature progress box (`07 · Move to Project`):** Deleted the *"Moving 2 of 3 chats to Work"* box that was showing up *before* the user even clicked **Move 3 chats**.
+* **Matched the starting hover menu (`02 · All chats` & `17 · Deselected All chats`):** Moved the `•••` hover menu down to `Earlier chat 1` so clicking **Select** matches the pre-selected `Earlier chat 1–3` rows on the next screen.
+* **Fixed Maze settings:** Set scaling to **Fit**, turned off **Mobile** in Study Requirements (which cleared the red warnings on Blocks 7–11), removed Mobile from Block 3, and updated the Block 2 Quick tip text.
+* **Note:** I'll exclude my own test run when counting the final 10 responses.
+
+---
+
+### 6.4 Running the Test *(In Progress)*
+
+* **Status:** Live and collecting 10 responses.
+* **Live Link:** https://t.maze.co/623561652
+* **Where I shared the link:** WhatsApp.
+
+
+
