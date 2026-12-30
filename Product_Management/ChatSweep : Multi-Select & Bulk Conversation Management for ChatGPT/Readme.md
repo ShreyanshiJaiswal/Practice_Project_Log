@@ -88,7 +88,7 @@ The initial proposed scope focuses on three core bulk actions:
 **Objective:** Test whether real users can understand and successfully interact with the proposed solution.  
 **Deliverable:** Usability-testing dataset and findings.
 
-- Define testing objectives, target participant criteria, and measurement criteria (completion time, task success, error counts, and assistance needed).
+- Define testing objectives, target participant criteria, and measurement criteria (completion time, click count, task success, error counts, and assistance needed).
 - Prepare pre-test questions, realistic task scenarios, and post-test questions (ease of use, satisfaction, perceived usefulness) in one combined test flow.
 - Run a pilot test to catch confusing instructions or prototype issues, then refine before the main study.
 - Conduct usability tests, record quantitative and qualitative observations, and collect post-test responses.
