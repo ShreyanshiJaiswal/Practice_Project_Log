@@ -848,6 +848,65 @@ I tested the full published study myself first and fixed these issues before sha
 3. **Strong overall satisfaction:** Testers who deal with messy sidebars (**3.6 / 5** clutter) rated the feature **4.6 / 5** for ease of use with zero negative comments.
 4. **Scope reminder:** Raw prototype duration is **not** compared 1:1 against live ChatGPT because `3 selected` was pre-filled in Figma with no loading delay.
 
+## Phase 7: Comparative Analysis
+
+**Objective:** Compare ChatGPT's current one-by-one workflow (**Baseline**) against **ChatSweep** using the earlier click-count check from Phase 2 and the live Maze usability results from Phase 6.  
+**Deliverable:** Baseline vs. ChatSweep comparison summary.
+
+---
+
+### 7.1 Define comparison criteria
+
+To keep the comparison fair and honest, I compared both workflows on three things:
+
+* **Click count (theoretical efficiency):** How many clicks it takes to manage multiple chats in ChatGPT's current one-by-one flow vs. ChatSweep's single **Select Mode** flow.
+* **Usability & completion (from Maze, `n = 11`):** Whether real users could actually finish each ChatSweep task, where they misclicked or dropped off, and how easy they rated it (**4.6 / 5** average).
+* **Important note on task time:** I did **not** compare Maze's raw seconds directly against live ChatGPT. In the static Figma prototype, the **3 chats (`Earlier chat 1–3`)** were already pre-selected and there was no real loading delay, so comparing raw seconds 1:1 would be unfair.
+
+---
+
+### 7.2 Compare Baseline vs. ChatSweep performance
+
+#### 1. Click Count Comparison (Deleting Chats on Web)
+ChatGPT's current flow repeats **Hover → `•••` → Delete → Confirm** (**3 clicks per chat**). ChatSweep opens **Select Mode** once (**`View all` → `•••` → `Select`**), lets you tick your chats, and confirms **once** (**5 setup/confirm clicks + 1 click per chat**).
+
+| Number of Chats Deleted | ChatGPT Baseline (1-by-1) | ChatSweep (Bulk Select Mode) | Clicks Saved |
+| :--- | :---: | :---: | :---: |
+| **5 chats** | 15 clicks | 10 clicks | **5 clicks (33% fewer)** |
+| **10 chats** | 30 clicks | 15 clicks | **15 clicks (50% fewer)** |
+| **50 chats** | 150 clicks | 55 clicks | **95 clicks (63% fewer)** |
+
+*(Same idea applies to **Move to Project**, **Create & Move**, and **Archive**—you only open the menu and confirm once instead of repeating it for every single chat.)*
+
+#### 2. ChatSweep Usability Results (from Phase 6 Maze Test)
+| Task | Responses | Success Rate | Drop-off | Misclick Rate | Avg. Time |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Delete multiple old chats | 11 | 63.6% | 36.4% | 71.9% | 50.5s |
+| Move multiple chats to an existing project | 11 | 63.6% | 36.4% | 71.5% | 11.0s |
+| Create a new project & move | 10 | 80.0% | 20.0% | 32.7% | 15.9s |
+| Archive multiple chats | 10 | 90.0% | 10.0% | 6.9% | 9.9s |
+| Select All & cancel midway | 10 | 90.0% | 10.0% | 28.1% | 23.8s |
+
+---
+
+### 7.3 Summarize efficiency gains, limitations & product recommendations
+
+#### What worked well
+* **Scales much better for real cleanups:** The more chats a user wants to clean up, the bigger the win—dropping 50-chat deletion from **150 clicks down to 55 clicks** while avoiding ChatGPT's repeated manual deletions and *"Too many requests"* rate-limit errors.
+* **Fast to learn once inside the flow:** Success jumped from **63.6%** on the first two tasks to **80.0%** (*Create & move*) and **90.0%** (*Archive* and *Select All & cancel*). Misclicks dropped sharply from **71.9%** down to **6.9%** on *Archive*.
+* **Users genuinely liked it:** Testers rated overall ease of use **4.6 / 5** (**70%** gave it a 5/5) with **zero negative written comments**.
+
+#### Honest limitations
+* **Small sample size (`n = 11`):** Includes 1 self-test pilot run (10 external testers), recruited mainly through WhatsApp.
+* **Static prototype limits:** Only **bulk actions** were clickable; rows stayed fixed at **3 pre-selected chats (`Earlier chat 1–3`)** instead of letting users pick any random combination, and there was no backend database or Retry wireframe wired into Maze.
+* **Tablet inconsistency:** The `1440 × 900` layout worked on laptops and one tester's tablet, but failed to open on a smaller tablet I tried—so I asked later testers to use **Laptop/Desktop only**.
+* **No live production A/B test:** These numbers validate the workflow concept and UX, not live server speed or real-world retention.
+
+#### Product recommendations (what to improve next)
+1. **Make the entry point easier to spot:** Because Task 1 had **71.9% misclicks** and took **50.5s**, hiding Select mode under **`View all` → `•••` → `Select`** creates first-time friction. Add a visible **Select** button (or a short one-time tooltip) so users find it immediately.
+2. **Keep the bulk-action bar & confirmation flow as-is:** Once users found Select mode, the **Move**, **Archive**, **Delete**, and **Cancel** flows hit **80–90%** success and **4.6 / 5** ease of use.
+3. **Add the error/retry toast in real development:** Implement the **Retry** (*all failed*) and **Retry failed** (*partial failure*) states documented in **Phase 4 (Sections 4.5–4.9)** so large batches fail safely in production.
+
 [↑ Back to Table of Contents](#table-of-contents)
 
 
