@@ -21,10 +21,9 @@ I'm treating this as a hands-on learning exercise—from talking to users and ch
 - [Phase 4: User Flows and Information Architecture](#phase-4-user-flows-and-information-architecture)
 - [Phase 5: UI/UX Design and Prototyping](#phase-5-uiux-design-and-prototyping)
 - [Phase 6: Usability Testing](#phase-6-usability-testing)
-- [Phase 7: Comparative Analysis and Statistical Testing](#phase-7-comparative-analysis-and-statistical-testing)
+- [Phase 7: Comparative Analysis](#phase-7-comparative-analysis)
 - [Phase 8: Product Analytics and Event Tracking](#phase-8-product-analytics-and-event-tracking)
-- [Phase 9: SQL Analysis and BI Dashboard](#phase-9-sql-analysis-and-bi-dashboard)
-- [Phase 10: Final Product Case Study and Portfolio Presentation](#phase-10-final-product-case-study-and-portfolio-presentation)
+- [Phase 9: Final Product Case Study and Portfolio Presentation](#phase-9-final-product-case-study-and-portfolio-presentation)
 
 ---
 
