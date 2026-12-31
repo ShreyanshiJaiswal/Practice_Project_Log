@@ -960,16 +960,14 @@ This table maps the exact product events, triggers, and properties needed to cal
 
 | Phase | Core Focus | Main Deliverable |
 | :--- | :--- | :--- |
-| **Phase 1** | Problem Discovery & User Research | Survey (`n = 27`), Reddit dataset (`n = 139`), OpenAI Forum threads (`n = 9`), personas & problem statement |
-| **Phase 2** | Product Analysis & Competitor Benchmarking | Feature & click-count audit across ChatGPT, Claude, Gemini, Perplexity & Copilot |
-| **Phase 3** | Product Definition (PRD) | User stories, functional/non-functional requirements (`FR-1`–`FR-8`), MoSCoW & MVP scope |
-| **Phase 4** | User Flows & Information Architecture | Baseline vs. Select Mode flows, edge cases (*All failed*, cancel mid-batch) & Web IA |
-| **Phase 5** | UI/UX Design & Prototyping | Clickable `1440 × 900` desktop light-mode Figma prototype (`01`–`17`) |
-| **Phase 6** | Usability Testing | Maze test (`n = 11`: 10 external + 1 pilot) & consolidated task/feedback findings |
-| **Phase 7** | Comparative Analysis | Click-count efficiency (`9 / 14 / 54` vs. `15 / 30 / 150`), limitations & recommendations |
-| **Phase 8** | Product Analytics & Event Tracking | Core KPIs & `snake_case` event tracking plan table |
-
-*(Optional: link each phase name above to its `#phase-...` anchor heading in `0-to-1-project.md` so reviewers can jump straight to any section.)*
+| **Phase&nbsp;1** | Problem Discovery & User Research | Survey (`n = 27`), Reddit dataset (`n = 139`), OpenAI Forum threads (`n = 9`), personas & problem statement |
+| **Phase&nbsp;2** | Product Analysis & Competitor Benchmarking | Feature & click-count audit across ChatGPT, Claude, Gemini, Perplexity & Copilot |
+| **Phase&nbsp;3** | Product Definition (PRD) | User stories, functional/non-functional requirements (`FR-1`–`FR-8`), MoSCoW & MVP scope |
+| **Phase&nbsp;4** | User Flows & Information Architecture | Baseline vs. Select Mode flows, edge cases (*All failed*, cancel mid-batch) & Web IA |
+| **Phase&nbsp;5** | UI/UX Design & Prototyping | Clickable `1440 × 900` desktop light-mode Figma prototype (`01`–`17`) |
+| **Phase&nbsp;6** | Usability Testing | Maze test (`n = 11`: 10 external + 1 pilot) & consolidated task/feedback findings |
+| **Phase&nbsp;7** | Comparative Analysis | Click-count efficiency (`9 / 14 / 54` vs. `15 / 30 / 150`), limitations & recommendations |
+| **Phase&nbsp;8** | Product Analytics & Event Tracking | Core KPIs & `snake_case` event tracking plan table |
 
 ---
 
@@ -998,11 +996,11 @@ This table maps the exact product events, triggers, and properties needed to cal
 
 ### 9.3 Final QA (links, images & formatting)
 
-- [ ] All anchor links, GitHub CSV links, Figma link, and Maze link open properly
-- [ ] Mermaid flowcharts in Phase 4 render cleanly on GitHub
-- [ ] Images/screenshots load cleanly with no broken paths
-- [ ] Headings, numbering, and `snake_case` event names are consistent across Phases 1–9
-- [ ] Disclaimer is present at the bottom of the README
+- [x] All anchor links, GitHub CSV links, Figma link, and Maze link open properly
+- [x] Mermaid flowcharts in Phase 4 render cleanly on GitHub
+- [x] Images/screenshots load cleanly with no broken paths
+- [x] Headings, numbering, and `snake_case` event names are consistent across Phases 1–9
+- [x] Disclaimer is present at the bottom of the README
 
 ---
 
@@ -1010,6 +1008,3 @@ This table maps the exact product events, triggers, and properties needed to cal
 This is an independent portfolio project created for educational purposes and is not affiliated with or endorsed by OpenAI.
 
 [↑ Back to Table of Contents](#table-of-contents)
-
-
-
