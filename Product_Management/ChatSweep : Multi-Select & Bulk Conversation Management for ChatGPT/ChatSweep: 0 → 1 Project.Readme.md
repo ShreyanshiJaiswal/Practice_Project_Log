@@ -769,7 +769,7 @@ Because there is no real backend database behind Figma, starting the flow over r
   * Do they understand how to open **`•••` → `Select`** and complete **Delete**, **Move to existing project**, **Create new project & move**, **Archive**, and **Select All & cancel midway**?
   * Are the selection counts, popups, and confirmation messages clear?
 * **Note on timing:** I won't compare raw Maze seconds directly against live ChatGPT because `3 selected` is already pre-filled in Figma and there's no real loading time. The click-count comparison is already covered earlier; Maze is mainly here to test **if people can find it, finish it, and find it easy to use**.
-* **Participants (`n = 10`):** ChatGPT desktop/web users who have cluttered chat lists (`10+` chats).
+* **Participants (`n = 11`):** ChatGPT desktop/web users who have cluttered chat lists (`10+` chats).
 * **Devices allowed:** **Desktop** and **Tablet** only (Mobile is turned off in Maze because the prototype is desktop-sized).
 * **What Maze tracks:** Success/drop-off rate, misclicks, time spent per screen, click heatmaps, ease-of-use rating (Block 12), and written feedback (Block 13).
 
@@ -802,11 +802,53 @@ I tested the full published study myself first and fixed these issues before sha
 
 ---
 
-### 6.4 Running the Test *(In Progress)*
+### 6.4 Run usability tests, record observations & collect responses
 
-* **Status:** Live and collecting 10 responses.
+* **Status:** Completed — **11 total responses** collected (downloaded January 1, 2027). *(Includes 1 self-test run, leaving 10 external testers.)*
 * **Live Link:** https://t.maze.co/623561652
 * **Where I shared the link:** WhatsApp.
+* **Device split (`n = 11`):** 10 Laptop/Desktop (**91%**), 1 Tablet (**9%**).
+* **Observations during rollout:**
+  * The study loaded and finished cleanly on laptops and on at least one tester's tablet, but failed to open on a smaller tablet I tried.
+  * Instead of unpublishing the live study, I kept the same link running and updated my WhatsApp message to ask testers to use a **laptop or desktop only**.
+
+---
+
+### 6.5 Consolidate the dataset & summarize key findings
+
+#### Who took the test (`n = 11`)
+* **Device used:** Laptop/Desktop **91%** (10), Tablet **9%** (1).
+* **How often they use ChatGPT:** Daily **73%** (8), A few times a week **27%** (3), Once a week or less **0%** (0).
+* **Old chats in sidebar:** More than 30 **55%** (6), 10–30 **27%** (3), Under 10 **18%** (2).
+* **How messy their history feels (1–5):** **3.6 / 5** average — **0%** rated 1 (Very clean), **9%** (1) rated 2, **36%** (4) rated 3 (Okay), **36%** (4) rated 4, and **18%** (2) rated 5 (Very messy).
+
+#### Task-by-Task Results
+| Task | Responses | Success Rate | Drop-off | Misclick Rate | Avg. Duration |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Delete multiple old chats | 11 | 63.6% | 36.4% | 71.9% | 50.5s |
+| Move multiple chats to an existing project | 11 | 63.6% | 36.4% | 71.5% | 11.0s |
+| Create a new project & move | 10 | 80.0% | 20.0% | 32.7% | 15.9s |
+| Archive multiple chats | 10 | 90.0% | 10.0% | 6.9% | 9.9s |
+| Select All & cancel midway | 10 | 90.0% | 10.0% | 28.1% | 23.8s |
+
+#### Post-Test Feedback
+* **How easy was it to select and manage multiple chats? (`n = 10`):** **4.6 / 5** average — **0%** rated 1 (Very hard), **0%** rated 2, **10%** (1) rated 3 (Okay), **20%** (2) rated 4, and **70%** (7) rated 5 (Very easy).
+* **Open question (`n = 7` — 5 Positive, 2 Neutral, 0 Negative):**
+  * *"No everything was easy"* (Positive)
+  * *"It was smooth."* (Positive)
+  * *"Nope, it was very easy to do!"* (Positive)
+  * *"no"* (Neutral)
+  * *"Overall, the experience was smooth and easy to use. However, sometimes finding or managing recent chats can be a little confusing. Better organization and easier access to previous conversations would make the experience more convenient."* (Positive)
+  * *"Noting Confusing it's easy"* (Positive)
+  * *"nothing"* (Neutral)
+
+#### Key Findings for Phase 7
+1. **The entry point is the main friction spot:** On the first two tasks (*Delete* and *Move to existing project*), success was **63.6%** with **~72% misclicks**, and *Delete* took **50.5s** on average. Finding **`View all` → `•••` → `Select`** on the first try wasn't immediately obvious.
+2. **Once learned, the flow is fast and clear:** By *Create & move*, success jumped to **80.0%** (**32.7%** misclicks). By *Archive*, success hit **90.0%** with only **6.9%** misclicks in **9.9s**. *Select All & cancel midway* also hit **90.0%** success (**28.1%** misclicks, **23.8s**).
+3. **Strong overall satisfaction:** Testers who deal with messy sidebars (**3.6 / 5** clutter) rated the feature **4.6 / 5** for ease of use with zero negative comments.
+4. **Scope reminder:** Raw prototype duration is **not** compared 1:1 against live ChatGPT because `3 selected` was pre-filled in Figma with no loading delay.
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 
 
