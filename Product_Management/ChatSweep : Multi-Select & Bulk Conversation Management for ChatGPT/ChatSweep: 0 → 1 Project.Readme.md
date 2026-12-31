@@ -911,6 +911,13 @@ In **ChatSweep**, you click **`View all` (1)** → **`•••` (1)** → **`Se
 
 ---
 
+## Phase 8: Product Analytics and Event Tracking
+
+**Objective:** Define how product success would be measured if **ChatSweep** launched natively inside ChatGPT.  
+**Deliverable:** KPI definitions and event tracking plan table.
+
+---
+
 ### 8.1 Define core product KPIs
 
 If **ChatSweep** shipped to all ChatGPT Web users, I would track four core KPIs to measure whether people discover it, finish what they start, and avoid errors:
@@ -918,7 +925,7 @@ If **ChatSweep** shipped to all ChatGPT Web users, I would track four core KPIs 
 | KPI Category | Metric | Formula / How It's Measured | What Good Looks Like |
 | :--- | :--- | :--- | :--- |
 | **Adoption Rate** | % of active users who try Select Mode | `Users who trigger Select Mode ÷ Active Web users` | Steady week-over-week usage among users with **10+ chats** |
-| **Completion Rate** | % of started bulk actions that finish | `bulk_action_completed ÷ (bulk_delete_clicked + bulk_archive_clicked + bulk_move_clicked)` | **> 85%** overall (high confidence, low friction) |
+| **Completion Rate** | % of started bulk actions that finish | `bulk_action_completed ÷ (bulk_delete_clicked [confirmed=true] + bulk_archive_clicked + bulk_move_clicked)` | **> 85%** overall (high confidence, low friction) |
 | **Abandonment Rate** | % of users who exit or cancel before finishing | `(Select Mode exited with 0 actions + bulk_action_cancelled) ÷ bulk_selection_started` | **< 20%** *(spikes mean users are confused or nervous about permanent deletion)* |
 | **Failure Rate** | % of bulk batches that fail partially or fully | `bulk_action_failed ÷ Total bulk batches started` | **< 2%** *(tracked separately for partial vs. all-failed batches)* |
 
@@ -932,7 +939,7 @@ This table maps the exact product events, triggers, and properties needed to cal
 | :--- | :--- | :--- | :--- |
 | `bulk_selection_started` | User clicks **`View all` → `•••` → `Select`** | `entry_point`, `total_chats_loaded` | Adoption Rate, Abandonment Rate |
 | `conversation_selected` | User ticks or unticks a chat (or clicks **Select all**) | `action` (`select` / `deselect` / `select_all`), `selected_count` | Adoption Rate |
-| `bulk_delete_clicked` | User clicks **Delete** in the bulk-action bar (and confirms modal) | `selected_count`, `confirmed` (`true` / `false`) | Completion Rate, Abandonment Rate |
+| `bulk_delete_clicked` | User clicks **Delete** in the bulk-action bar (fires again or sets `confirmed` on modal choice) | `selected_count`, `confirmed` (`true` / `false`) | Completion Rate *(when `confirmed = true`)*, Abandonment Rate *(when `confirmed = false`)* |
 | `bulk_archive_clicked` | User clicks **Archive** in the bulk-action bar | `selected_count`, `source` (`toolbar` / `delete_modal`) | Completion Rate |
 | `bulk_move_clicked` | User confirms moving selected chats to an existing or new Project | `selected_count`, `target_type` (`existing` / `new`) | Completion Rate |
 | `project_created` | User submits a valid name in **`+ New Project`** inside the picker | `initial_chat_count` | Adoption Rate, Completion Rate |
@@ -940,7 +947,67 @@ This table maps the exact product events, triggers, and properties needed to cal
 | `bulk_action_cancelled` | User clicks **Cancel** mid-batch (or exits Select Mode without acting) | `action_type`, `processed_count`, `untouched_count` | Abandonment Rate |
 | `bulk_action_failed` | One or more chats fail to process in a batch | `action_type`, `failure_type` (`partial` / `all`), `failed_count`, `error_code` | Failure Rate |
 | `bulk_action_retried` | User clicks **Retry** or **Retry failed** on an error toast | `action_type`, `retry_count` | Failure Rate *(recovery)* |
-| `bulk_action_undone` | User clicks **Undo** on the **Archive** or **Move** success toast | `action_type`, `selected_count` | Completion Rate *(accidental actions)* |
+| `bulk_action_undone` | User clicks **Undo** on the **Archive** or **Move** success toast | `action_type`, `selected_count` | Completion Rate *(accidental-action / undo signal)* |
+
+## Phase 9: Final Product Case Study and Portfolio Presentation
+
+**Objective:** Bring Phases 1–8 together into one clear, recruiter-ready case study on GitHub.  
+**Deliverable:** Complete portfolio case study in GitHub.
+
+---
+
+### 9.1 Polish & link all phase deliverables (Phases 1–8)
+
+| Phase | Core Focus | Main Deliverable |
+| :--- | :--- | :--- |
+| **Phase 1** | Problem Discovery & User Research | Survey (`n = 27`), Reddit dataset (`n = 139`), OpenAI Forum threads (`n = 9`), personas & problem statement |
+| **Phase 2** | Product Analysis & Competitor Benchmarking | Feature & click-count audit across ChatGPT, Claude, Gemini, Perplexity & Copilot |
+| **Phase 3** | Product Definition (PRD) | User stories, functional/non-functional requirements (`FR-1`–`FR-8`), MoSCoW & MVP scope |
+| **Phase 4** | User Flows & Information Architecture | Baseline vs. Select Mode flows, edge cases (*All failed*, cancel mid-batch) & Web IA |
+| **Phase 5** | UI/UX Design & Prototyping | Clickable `1440 × 900` desktop light-mode Figma prototype (`01`–`17`) |
+| **Phase 6** | Usability Testing | Maze test (`n = 11`: 10 external + 1 pilot) & consolidated task/feedback findings |
+| **Phase 7** | Comparative Analysis | Click-count efficiency (`9 / 14 / 54` vs. `15 / 30 / 150`), limitations & recommendations |
+| **Phase 8** | Product Analytics & Event Tracking | Core KPIs & `snake_case` event tracking plan table |
+
+*(Optional: link each phase name above to its `#phase-...` anchor heading in `0-to-1-project.md` so reviewers can jump straight to any section.)*
+
+---
+
+### 9.2 Executive summary, final recommendations & retro/learning highlights
+
+#### Executive Summary
+**ChatSweep** is an end-to-end 0-to-1 product case study exploring native **multi-select and bulk chat management** for ChatGPT Web.
+
+* **The Problem:** ChatGPT only lets users manage chats one by one or wipe/archive everything at once. Active cleaners in the survey (`n = 27`) averaged **3.44 / 5 frustration** (with **40.7%** flagging one-by-one deletion as their top complaint), backed by **139** cleaned Reddit records and **9** OpenAI Developer Community feature requests.
+* **The Solution:** A single **Select Mode** inside **`All Chats`** that lets users bulk **delete**, **archive**, **move to an existing Project**, or **create a new Project**—paired with count confirmations, **Cancel** mid-batch, and **Undo / Retry** safety guardrails.
+* **Key Validation:**
+  * Cuts deletion effort to **`5 + (N − 1)` clicks**—saving **6 clicks (40%)** on 5 chats, **16 clicks (53%)** on 10 chats, and **96 clicks (64%)** on 50 chats vs. ChatGPT's current 1-by-1 flow.
+  * In Maze usability testing (**`n = 11`**), task success rose from **63.6%** on the first two tasks to **90.0%** by *Archive* (misclicks dropped from **71.9%** to **6.9%**), earning a **4.6 / 5** ease-of-use rating with **zero negative written comments**.
+
+#### Final Recommendations (Next Steps for v1.1+)
+1. **Surface the entry point earlier:** Move **Select** out from behind **`View all` → `•••` → `Select`** (or add a one-time tooltip) to fix first-time discovery friction.
+2. **Ship error/retry recovery in production:** Implement the **Retry** (*all failed*) and **Retry failed** (*partial failure*) toast states scoped in Phase 4 (`4.5`–`4.9`).
+3. **Add mobile parity & search-then-select later:** Expand Select Mode beyond desktop Web and let users filter by keyword before bulk selecting.
+
+#### Retro & Learnings Highlights
+* **Real-world device testing matters:** Keeping both Desktop and Tablet enabled in Maze led to a smaller tablet failing to load; switching WhatsApp instructions to **Laptop/Desktop only** without unpublishing protected live responses.
+* **Scope prototypes for the question you're testing:** Fixing rows at 3 pre-selected chats (`Earlier chat 1–3`) and leaving the Retry error wireframe out of Maze kept the test focused on core flows instead of bloating Figma.
+* **Double-check formulas and eliminate duplication:** Catching the auto-select shortcut on `Select` corrected click math from `5 + N` to **`5 + (N − 1)`**, filtering `confirmed = true` tightened Phase 8's Completion Rate denominator, and trimming redundant Phase 6/7 tables kept the final doc lean.
+
+---
+
+### 9.3 Final QA (links, images & formatting)
+
+- [ ] All anchor links, GitHub CSV links, Figma link, and Maze link open properly
+- [ ] Mermaid flowcharts in Phase 4 render cleanly on GitHub
+- [ ] Images/screenshots load cleanly with no broken paths
+- [ ] Headings, numbering, and `snake_case` event names are consistent across Phases 1–9
+- [ ] Disclaimer is present at the bottom of the README
+
+---
+
+## Disclaimer
+This is an independent portfolio project created for educational purposes and is not affiliated with or endorsed by OpenAI.
 
 [↑ Back to Table of Contents](#table-of-contents)
 
