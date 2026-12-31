@@ -853,6 +853,11 @@ I tested the full published study myself first and fixed these issues before sha
 **Objective:** Compare ChatGPT's current one-by-one workflow (**Baseline**) against **ChatSweep** using the earlier click-count check from Phase 2 and the live Maze usability results from Phase 6.  
 **Deliverable:** Baseline vs. ChatSweep comparison summary.
 
+## Phase 7: Comparative Analysis
+
+**Objective:** Compare ChatGPT's current one-by-one workflow (**Baseline**) against **ChatSweep** using the earlier click-count check from Phase 2 and the live Maze usability findings from Phase 6.  
+**Deliverable:** Baseline vs. ChatSweep comparison summary.
+
 ---
 
 ### 7.1 Define comparison criteria
@@ -860,44 +865,36 @@ I tested the full published study myself first and fixed these issues before sha
 To keep the comparison fair and honest, I compared both workflows on three things:
 
 * **Click count (theoretical efficiency):** How many clicks it takes to manage multiple chats in ChatGPT's current one-by-one flow vs. ChatSweep's single **Select Mode** flow.
-* **Usability & completion (from Maze, `n = 11`):** Whether real users could actually finish each ChatSweep task, where they misclicked or dropped off, and how easy they rated it (**4.6 / 5** average).
-* **Important note on task time:** I did **not** compare Maze's raw seconds directly against live ChatGPT. In the static Figma prototype, the **3 chats (`Earlier chat 1–3`)** were already pre-selected and there was no real loading delay, so comparing raw seconds 1:1 would be unfair.
+* **Usability & completion (from Phase 6 Maze test, `n = 11`):** Whether real users could finish each ChatSweep task, where they misclicked or dropped off, and how easy they rated it (**4.6 / 5** average).
+* **Note on task time:** I did **not** compare Maze's raw seconds directly against live ChatGPT. In the static Figma prototype, the **3 chats (`Earlier chat 1–3`)** were already pre-selected and there was no real loading delay, so comparing raw seconds 1:1 would be unfair.
 
 ---
 
 ### 7.2 Compare Baseline vs. ChatSweep performance
 
-#### 1. Click Count Comparison (Deleting Chats on Web)
-ChatGPT's current flow repeats **Hover → `•••` → Delete → Confirm** (**3 clicks per chat**). ChatSweep opens **Select Mode** once (**`View all` → `•••` → `Select`**), lets you tick your chats, and confirms **once** (**5 setup/confirm clicks + 1 click per chat**).
+ChatGPT's current flow repeats **Hover → `•••` → Delete → Confirm** (**3 clicks per chat**).
+
+In **ChatSweep**, you click **`View all` (1)** → **`•••` (1)** → **`Select` (1, which auto-selects that first chat)** → tick the remaining **`N − 1` chats** → **`Delete` (1)** → **`Confirm Delete` (1)** = **`5 + (N − 1)` clicks**.
 
 | Number of Chats Deleted | ChatGPT Baseline (1-by-1) | ChatSweep (Bulk Select Mode) | Clicks Saved |
 | :--- | :---: | :---: | :---: |
-| **5 chats** | 15 clicks | 10 clicks | **5 clicks (33% fewer)** |
-| **10 chats** | 30 clicks | 15 clicks | **15 clicks (50% fewer)** |
-| **50 chats** | 150 clicks | 55 clicks | **95 clicks (63% fewer)** |
+| **5 chats** | 15 clicks | 9 clicks | **6 clicks (40% fewer)** |
+| **10 chats** | 30 clicks | 14 clicks | **16 clicks (53% fewer)** |
+| **50 chats** | 150 clicks | 54 clicks | **96 clicks (64% fewer)** |
 
-*(Same idea applies to **Move to Project**, **Create & Move**, and **Archive**—you only open the menu and confirm once instead of repeating it for every single chat.)*
-
-#### 2. ChatSweep Usability Results (from Phase 6 Maze Test)
-| Task | Responses | Success Rate | Drop-off | Misclick Rate | Avg. Time |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Delete multiple old chats | 11 | 63.6% | 36.4% | 71.9% | 50.5s |
-| Move multiple chats to an existing project | 11 | 63.6% | 36.4% | 71.5% | 11.0s |
-| Create a new project & move | 10 | 80.0% | 20.0% | 32.7% | 15.9s |
-| Archive multiple chats | 10 | 90.0% | 10.0% | 6.9% | 9.9s |
-| Select All & cancel midway | 10 | 90.0% | 10.0% | 28.1% | 23.8s |
+*(Same idea applies to **Move to Project**, **Create & Move**, and **Archive**—you only open the menu and confirm once instead of repeating it for every single chat. For the task-by-task success, drop-off, misclick, and timing numbers, see **Section 6.5**.)*
 
 ---
 
 ### 7.3 Summarize efficiency gains, limitations & product recommendations
 
 #### What worked well
-* **Scales much better for real cleanups:** The more chats a user wants to clean up, the bigger the win—dropping 50-chat deletion from **150 clicks down to 55 clicks** while avoiding ChatGPT's repeated manual deletions and *"Too many requests"* rate-limit errors.
-* **Fast to learn once inside the flow:** Success jumped from **63.6%** on the first two tasks to **80.0%** (*Create & move*) and **90.0%** (*Archive* and *Select All & cancel*). Misclicks dropped sharply from **71.9%** down to **6.9%** on *Archive*.
+* **Scales much better for real cleanups:** The more chats a user wants to clean up, the bigger the win—dropping 50-chat deletion from **150 clicks down to 54 clicks (64% fewer)** while avoiding ChatGPT's repeated manual deletions and *"Too many requests"* rate-limit errors.
+* **Fast to learn once inside the flow:** As seen in **6.5**, success jumped from **63.6%** on the first two tasks to **80.0%** (*Create & move*) and **90.0%** (*Archive* and *Select All & cancel*), while misclicks dropped from **71.9%** down to **6.9%** on *Archive*.
 * **Users genuinely liked it:** Testers rated overall ease of use **4.6 / 5** (**70%** gave it a 5/5) with **zero negative written comments**.
 
 #### Honest limitations
-* **Small sample size (`n = 11`):** Includes 1 self-test pilot run (10 external testers), recruited mainly through WhatsApp.
+* **Small sample size (`n = 11`):** Includes 1 self-test pilot run (10 external testers), recruited through WhatsApp.
 * **Static prototype limits:** Only **bulk actions** were clickable; rows stayed fixed at **3 pre-selected chats (`Earlier chat 1–3`)** instead of letting users pick any random combination, and there was no backend database or Retry wireframe wired into Maze.
 * **Tablet inconsistency:** The `1440 × 900` layout worked on laptops and one tester's tablet, but failed to open on a smaller tablet I tried—so I asked later testers to use **Laptop/Desktop only**.
 * **No live production A/B test:** These numbers validate the workflow concept and UX, not live server speed or real-world retention.
@@ -906,6 +903,44 @@ ChatGPT's current flow repeats **Hover → `•••` → Delete → Confirm** 
 1. **Make the entry point easier to spot:** Because Task 1 had **71.9% misclicks** and took **50.5s**, hiding Select mode under **`View all` → `•••` → `Select`** creates first-time friction. Add a visible **Select** button (or a short one-time tooltip) so users find it immediately.
 2. **Keep the bulk-action bar & confirmation flow as-is:** Once users found Select mode, the **Move**, **Archive**, **Delete**, and **Cancel** flows hit **80–90%** success and **4.6 / 5** ease of use.
 3. **Add the error/retry toast in real development:** Implement the **Retry** (*all failed*) and **Retry failed** (*partial failure*) states documented in **Phase 4 (Sections 4.5–4.9)** so large batches fail safely in production.
+
+## Phase 8: Product Analytics and Event Tracking
+
+**Objective:** Define how product success would be measured if **ChatSweep** launched natively inside ChatGPT.  
+**Deliverable:** KPI definitions and event tracking plan table.
+
+---
+
+### 8.1 Define core product KPIs
+
+If **ChatSweep** shipped to all ChatGPT Web users, I would track four core KPIs to measure whether people discover it, finish what they start, and avoid errors:
+
+| KPI Category | Metric | Formula / How It's Measured | What Good Looks Like |
+| :--- | :--- | :--- | :--- |
+| **Adoption Rate** | % of active users who try Select Mode | `Users who trigger Select Mode ÷ Active Web users` | Steady week-over-week usage among users with **10+ chats** |
+| **Completion Rate** | % of started bulk actions that finish | `bulk_action_completed ÷ (bulk_delete_clicked + bulk_archive_clicked + bulk_move_clicked)` | **> 85%** overall (high confidence, low friction) |
+| **Abandonment Rate** | % of users who exit or cancel before finishing | `(Select Mode exited with 0 actions + bulk_action_cancelled) ÷ bulk_selection_started` | **< 20%** *(spikes mean users are confused or nervous about permanent deletion)* |
+| **Failure Rate** | % of bulk batches that fail partially or fully | `bulk_action_failed ÷ Total bulk batches started` | **< 2%** *(tracked separately for partial vs. all-failed batches)* |
+
+---
+
+### 8.2 Create event tracking plan table
+
+This table maps the exact product events, triggers, and properties needed to calculate every KPI above *(using consistent `snake_case` naming)*:
+
+| Event Name | When It Fires (Trigger) | Key Properties | Linked KPI |
+| :--- | :--- | :--- | :--- |
+| `bulk_selection_started` | User clicks **`View all` → `•••` → `Select`** | `entry_point`, `total_chats_loaded` | Adoption Rate, Abandonment Rate |
+| `conversation_selected` | User ticks or unticks a chat (or clicks **Select all**) | `action` (`select` / `deselect` / `select_all`), `selected_count` | Adoption Rate |
+| `bulk_delete_clicked` | User clicks **Delete** in the bulk-action bar (and confirms modal) | `selected_count`, `confirmed` (`true` / `false`) | Completion Rate, Abandonment Rate |
+| `bulk_archive_clicked` | User clicks **Archive** in the bulk-action bar | `selected_count`, `source` (`toolbar` / `delete_modal`) | Completion Rate |
+| `bulk_move_clicked` | User confirms moving selected chats to an existing or new Project | `selected_count`, `target_type` (`existing` / `new`) | Completion Rate |
+| `project_created` | User submits a valid name in **`+ New Project`** inside the picker | `initial_chat_count` | Adoption Rate, Completion Rate |
+| `bulk_action_completed` | Background batch finishes processing with zero errors | `action_type`, `selected_count`, `duration_ms` | Completion Rate |
+| `bulk_action_cancelled` | User clicks **Cancel** mid-batch (or exits Select Mode without acting) | `action_type`, `processed_count`, `untouched_count` | Abandonment Rate |
+| `bulk_action_failed` | One or more chats fail to process in a batch | `action_type`, `failure_type` (`partial` / `all`), `failed_count`, `error_code` | Failure Rate |
+| `bulk_action_retried` | User clicks **Retry** or **Retry failed** on an error toast | `action_type`, `retry_count` | Failure Rate *(recovery)* |
+| `bulk_action_undone` | User clicks **Undo** on the **Archive** or **Move** success toast | `action_type`, `selected_count` | Completion Rate *(accidental actions)* |
 
 [↑ Back to Table of Contents](#table-of-contents)
 
