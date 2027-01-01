@@ -948,6 +948,10 @@ This table maps the exact product events, triggers, and properties needed to cal
 | `bulk_action_retried` | User clicks **Retry** or **Retry failed** on an error toast | `action_type`, `retry_count` | Failure Rate *(recovery)* |
 | `bulk_action_undone` | User clicks **Undo** on the **Archive** or **Move** success toast | `action_type`, `selected_count` | Completion Rate *(accidental-action / undo signal)* |
 
+#### Secondary Guardrail Metric (User-Reported Complaints)
+* **Support / Complaint Rate:** Number of support tickets, bug reports, or user feedback submissions citing failed or broken bulk actions per **1,000 completed/attempted bulk actions** (`bulk_action_complaints ÷ total_bulk_attempts × 1,000`).
+  * *Why track it:* Captures silent failures, UI confusion, or unexpected edge cases that automated `bulk_action_failed` telemetry may miss.
+
 ## Phase 9: Final Product Case Study and Portfolio Presentation
 
 **Objective:** Bring Phases 1–8 together into one clear, recruiter-ready case study on GitHub.  
